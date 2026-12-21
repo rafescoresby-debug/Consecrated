@@ -26,6 +26,34 @@
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
+    /* Unlockable Cosmetic Themes */
+    body.theme-emerald {
+      --bg-deep: #041d17;
+      --bg-mid: #07332a;
+      --bg-teal: #0b5244;
+      --glass-bg: rgba(7, 34, 28, 0.74);
+      --glass-border: rgba(72, 214, 172, 0.24);
+      --pillar-spiritual: #48d6ac;
+    }
+
+    body.theme-amethyst {
+      --bg-deep: #140b29;
+      --bg-mid: #231446;
+      --bg-teal: #39206e;
+      --glass-bg: rgba(25, 14, 48, 0.74);
+      --glass-border: rgba(183, 140, 255, 0.25);
+      --pillar-spiritual: #c084fc;
+    }
+
+    body.theme-gold {
+      --bg-deep: #1a1508;
+      --bg-mid: #2e240e;
+      --bg-teal: #4a3a16;
+      --glass-bg: rgba(34, 26, 10, 0.74);
+      --glass-border: rgba(245, 185, 66, 0.28);
+      --pillar-spiritual: #f5b942;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; width: 100%; }
 
@@ -35,6 +63,7 @@
       background: linear-gradient(125deg, var(--bg-deep) 0%, var(--bg-mid) 58%, var(--bg-teal) 100%);
       overflow-x: hidden;
       position: relative;
+      transition: background 0.3s ease;
     }
 
     .bg-refractions {
@@ -117,7 +146,7 @@
     }
     .icon-btn:hover { background: rgba(92, 200, 255, 0.25); }
 
-    /* Date Bar inside Left Panel */
+    /* Date Bar */
     .date-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       padding: 8px 10px; margin-bottom: 12px;
@@ -144,10 +173,7 @@
     .empty-slot-box.compact { min-height: 120px; }
     .col-center { display: flex; flex-direction: column; }
 
-    /* Chart Controls */
-    .chart-controls {
-      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-    }
+    .chart-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .range-btn {
       padding: 4px 9px; border-radius: 6px; border: 1px solid var(--glass-border);
       background: transparent; color: var(--text-muted); font-family: var(--font-mono);
@@ -158,7 +184,6 @@
       border-color: rgba(92, 200, 255, 0.45);
     }
 
-    /* Live Chart Container */
     .chart-wrapper {
       flex: 1; position: relative; min-height: 360px;
       background-color: var(--glass-bg-inner);
@@ -170,13 +195,8 @@
       border-radius: 8px;
       overflow: hidden;
     }
-    .chart-wrapper canvas {
-      width: 100%; height: 100%; display: block;
-    }
-    .chart-meta-pill {
-      font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted);
-      margin-left: 6px;
-    }
+    .chart-wrapper canvas { width: 100%; height: 100%; display: block; }
+    .chart-meta-pill { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); margin-left: 6px; }
 
     .sub-card { flex: 1; display: flex; flex-direction: column; }
     .alert-card {
@@ -186,7 +206,7 @@
     .alert-title { font-size: 0.84rem; font-weight: 700; color: #ff6b61; margin-bottom: 6px; }
     .placeholder-text { color: var(--text-muted); font-size: 0.86rem; line-height: 1.5; }
 
-    /* Habits & Inline Logging */
+    /* Habits */
     .habits-list { flex: 1; display: flex; flex-direction: column; gap: 10px; }
     .habit-card {
       position: relative; padding: 12px 14px; border-radius: 8px;
@@ -205,33 +225,21 @@
       width: 100%; height: 6px; border-radius: 99px;
       background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-top: 2px;
     }
-    .progress-fill {
-      height: 100%; background: var(--pos-green); transition: width 0.25s ease;
-    }
+    .progress-fill { height: 100%; background: var(--pos-green); transition: width 0.25s ease; }
     .progress-fill.neg { background: var(--neg-red); }
 
-    .log-row {
-      display: flex; gap: 5px; margin-top: 4px;
-    }
+    .log-row { display: flex; gap: 5px; margin-top: 4px; }
     .log-input {
       flex: 1; min-width: 0; padding: 6px 8px; border-radius: 6px;
       border: 1px solid var(--glass-border); background: rgba(4, 14, 24, 0.65);
-      color: var(--text-main); font-family: var(--font-mono); font-size: 0.8rem;
-      text-align: center;
+      color: var(--text-main); font-family: var(--font-mono); font-size: 0.8rem; text-align: center;
     }
     .log-btn {
       padding: 6px 9px; border: none; border-radius: 6px;
-      background: var(--pos-green); color: #06182c; font-weight: 700;
-      font-size: 0.78rem; cursor: pointer;
+      background: var(--pos-green); color: #06182c; font-weight: 700; font-size: 0.78rem; cursor: pointer;
     }
-    .log-btn.sub {
-      background: rgba(255, 255, 255, 0.14); color: var(--text-main);
-      border: 1px solid var(--glass-border);
-    }
-    .log-btn.set {
-      background: rgba(92, 200, 255, 0.25); color: var(--text-main);
-      border: 1px solid rgba(92, 200, 255, 0.5);
-    }
+    .log-btn.sub { background: rgba(255, 255, 255, 0.14); color: var(--text-main); border: 1px solid var(--glass-border); }
+    .log-btn.set { background: rgba(92, 200, 255, 0.25); color: var(--text-main); border: 1px solid rgba(92, 200, 255, 0.5); }
     .log-btn.neg { background: var(--neg-red); color: #fff; }
     .log-btn:hover { filter: brightness(1.1); }
 
@@ -242,10 +250,7 @@
     .habit-points-badge { font-weight: 700; color: var(--pos-green); }
     .habit-points-badge.neg { color: var(--neg-red); }
 
-    /* Goal Overview & Scorecard Rows */
-    .overview-list, .scorecard-list {
-      display: flex; flex-direction: column; gap: 8px; font-size: 0.82rem;
-    }
+    .overview-list, .scorecard-list { display: flex; flex-direction: column; gap: 8px; font-size: 0.82rem; }
     .score-row {
       display: flex; justify-content: space-between; align-items: center;
       padding: 6px 8px; border-radius: 6px; background: var(--glass-bg-inner);
@@ -253,6 +258,81 @@
     }
     .score-pos { color: var(--pos-green); font-weight: 700; }
     .score-neg { color: var(--neg-red); font-weight: 700; }
+
+    /* Store Tab Dark Glass Cards */
+    .store-header-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 12px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--glass-border);
+    }
+    .store-wallet {
+      display: flex; gap: 10px; flex-wrap: wrap;
+    }
+    .store-section-title {
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em;
+      color: var(--text-muted); text-transform: uppercase; margin: 18px 0 10px;
+    }
+    .store-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .store-card {
+      background: var(--glass-bg-inner);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .store-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(92, 200, 255, 0.45);
+    }
+    .store-card-top {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+    }
+    .store-icon {
+      font-size: 1.5rem; line-height: 1;
+    }
+    .store-badge {
+      font-family: var(--font-mono); font-size: 0.7rem; padding: 3px 8px;
+      border-radius: 99px; background: rgba(92, 200, 255, 0.14);
+      border: 1px solid rgba(92, 200, 255, 0.35); color: var(--pillar-spiritual);
+    }
+    .store-card h3 {
+      font-size: 0.96rem; color: var(--text-main); margin-bottom: 4px;
+    }
+    .store-card p {
+      font-size: 0.8rem; color: var(--text-muted); line-height: 1.45;
+    }
+    .buy-btn {
+      width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--pos-border);
+      background: var(--pos-bg); color: var(--pos-green);
+      font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; transition: background 0.15s ease, color 0.15s ease;
+    }
+    .buy-btn:hover:not(:disabled) {
+      background: var(--pos-green); color: #06182c;
+    }
+    .buy-btn:disabled {
+      opacity: 0.45; cursor: not-allowed;
+      border-color: var(--glass-border); color: var(--text-muted); background: rgba(255, 255, 255, 0.04);
+    }
+    .buy-btn.equip {
+      border-color: rgba(92, 200, 255, 0.5); color: var(--pillar-spiritual);
+      background: rgba(92, 200, 255, 0.14);
+    }
+    .buy-btn.equipped {
+      border-color: var(--glass-border); color: var(--text-main);
+      background: rgba(255, 255, 255, 0.08); cursor: default;
+    }
+    .store-toast {
+      margin-top: 12px; font-family: var(--font-mono); font-size: 0.8rem;
+      color: var(--pos-green); min-height: 1.2em;
+    }
 
     /* Modal */
     .modal-overlay {
@@ -346,7 +426,6 @@
               <button type="button" class="icon-btn" id="add-habit-btn" title="Add Habit">+</button>
             </div>
 
-            <!-- Date Picker (Today back up to 30 days) -->
             <div class="date-bar">
               <label for="active-date">LOGGING DATE</label>
               <input type="date" id="active-date" class="date-input" />
@@ -419,10 +498,38 @@
           <p class="placeholder-text">Milestones, streaks, and unlockable badges will go here.</p>
         </div>
       </section>
+
+      <!-- STORE TAB -->
       <section id="store" class="tab-panel">
         <div class="panel-card full-panel">
-          <h2>Store</h2>
-          <p class="placeholder-text">Spend earned points to unlock additional habit slots and upgrades here.</p>
+          <div class="store-header-bar">
+            <div>
+              <h2>STORE &amp; UPGRADES</h2>
+              <p class="placeholder-text">Spend your earned points on extra habit slots, boosts, and themes.</p>
+            </div>
+            <div class="store-wallet">
+              <div class="ticker-pill ticker-highlight">
+                <span class="ticker-label">BALANCE</span>
+                <span class="ticker-value" id="store-balance">0 pts</span>
+              </div>
+              <div class="ticker-pill">
+                <span class="ticker-label">FREEZES</span>
+                <span class="ticker-value" id="store-freezes">0</span>
+              </div>
+              <div class="ticker-pill">
+                <span class="ticker-label">MULTIPLIERS</span>
+                <span class="ticker-value" id="store-multipliers">0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="store-section-title">Progression &amp; Boosts</div>
+          <div class="store-grid" id="store-upgrades-grid"></div>
+
+          <div class="store-section-title">Cosmetic Themes</div>
+          <div class="store-grid" id="store-themes-grid"></div>
+
+          <div class="store-toast" id="store-toast"></div>
         </div>
       </section>
     </main>
@@ -508,10 +615,18 @@
   <script>
     const DEFAULT_STATE = {
       totalPoints: 0,
+      totalSpent: 0,
+      bonusPointsEarned: 0,
       maxHabitSlots: 1,
       habits: [],
-      dailyLogs: {}, // Format: { "YYYY-MM-DD": { [habitId]: numericValue } }
-      achievements: []
+      dailyLogs: {},
+      achievements: [],
+      inventory: {
+        streakFreezes: 0,
+        pointMultipliers: 0
+      },
+      unlockedThemes: ["navy"],
+      activeTheme: "navy"
     };
 
     const PILLAR_ICONS = {
@@ -521,7 +636,22 @@
       intellectual: "📖"
     };
 
-    // Format a Date object into local "YYYY-MM-DD"
+    const STORE_THEMES = [
+      { id: "navy", name: "Nasdaq Navy", icon: "🌊", price: 0, desc: "Default deep navy and refracted teal terminal." },
+      { id: "emerald", name: "Emerald Terminal", icon: "🟢", price: 150, desc: "Deep forest green glass with neon mint accents." },
+      { id: "amethyst", name: "Midnight Amethyst", icon: "🔮", price: 200, desc: "Dark royal purple glass with pastel violet glow." },
+      { id: "gold", name: "Solar Gold", icon: "✨", price: 300, desc: "Obsidian dark base with warm amber-gold borders." }
+    ];
+
+    // Slot pricing: 2nd = 25, 3rd = 100, 4th = 250, 5th+ = 1000 each (uncapped)
+    function getNextSlotCost(currentMaxSlots) {
+      const nextSlotNumber = currentMaxSlots + 1;
+      if (nextSlotNumber === 2) return 25;
+      if (nextSlotNumber === 3) return 100;
+      if (nextSlotNumber === 4) return 250;
+      return 1000;
+    }
+
     function toDateKey(dateObj) {
       const y = dateObj.getFullYear();
       const m = String(dateObj.getMonth() + 1).padStart(2, "0");
@@ -535,9 +665,7 @@
       return dt.toLocaleDateString([], { month: "short", day: "numeric" });
     }
 
-    function getTodayKey() {
-      return toDateKey(new Date());
-    }
+    function getTodayKey() { return toDateKey(new Date()); }
 
     function getMinDateKey() {
       const dt = new Date();
@@ -549,20 +677,11 @@
       const saved = localStorage.getItem("consecrated_state");
       const parsed = saved ? { ...DEFAULT_STATE, ...JSON.parse(saved) } : { ...DEFAULT_STATE };
       if (!parsed.dailyLogs) parsed.dailyLogs = {};
-
-      // Migrate any legacy progressToday onto today's date key once
-      const todayKey = getTodayKey();
-      parsed.habits.forEach((h) => {
-        if (h.progressToday && h.progressToday > 0) {
-          if (!parsed.dailyLogs[todayKey]) parsed.dailyLogs[todayKey] = {};
-          if (parsed.dailyLogs[todayKey][h.id] === undefined) {
-            parsed.dailyLogs[todayKey][h.id] = h.progressToday;
-          }
-          delete h.progressToday;
-          delete h.completedToday;
-        }
-      });
-
+      if (!parsed.inventory) parsed.inventory = { streakFreezes: 0, pointMultipliers: 0 };
+      if (!parsed.unlockedThemes) parsed.unlockedThemes = ["navy"];
+      if (!parsed.activeTheme) parsed.activeTheme = "navy";
+      if (typeof parsed.totalSpent !== "number") parsed.totalSpent = 0;
+      if (typeof parsed.bonusPointsEarned !== "number") parsed.bonusPointsEarned = 0;
       return parsed;
     }
 
@@ -574,33 +693,35 @@
     let selectedDate = getTodayKey();
     let chartRangeDays = 7;
 
-    // Get exact logged value for a habit on a specific day
+    function applyTheme(themeId) {
+      document.body.classList.remove("theme-emerald", "theme-amethyst", "theme-gold");
+      if (themeId && themeId !== "navy") {
+        document.body.classList.add(`theme-${themeId}`);
+      }
+    }
+
     function getHabitValue(dateKey, habitId) {
       return (appState.dailyLogs[dateKey] && appState.dailyLogs[dateKey][habitId]) || 0;
     }
 
-    // Calculate points earned/lost for one habit on a specific day
     function getHabitPointsForDay(habit, value) {
       if (habit.polarity === "positive") {
         return value >= habit.goal ? habit.points : 0;
-      } else {
-        return value > 0 ? -habit.points : 0;
       }
+      return value > 0 ? -habit.points : 0;
     }
 
-    // Recompute Total Points cleanly from all daily logs (prevents double-counting or drift)
     function recalculateTotalPoints() {
-      let total = 0;
+      let earned = appState.bonusPointsEarned || 0;
       Object.keys(appState.dailyLogs).forEach((dateKey) => {
         appState.habits.forEach((habit) => {
           const val = getHabitValue(dateKey, habit.id);
-          total += getHabitPointsForDay(habit, val);
+          earned += getHabitPointsForDay(habit, val);
         });
       });
-      appState.totalPoints = total;
+      appState.totalPoints = earned - (appState.totalSpent || 0);
     }
 
-    // Weighted overall completion percentage for a single day
     function getDayPercent(dateKey) {
       if (appState.habits.length === 0) return 0;
       let totalWeight = 0;
@@ -617,14 +738,16 @@
       return Math.round(weightedSum / totalWeight);
     }
 
-    // Update/Overwrite a habit's exact value for the selected date (no duplicate logs!)
     function setHabitValueForDate(dateKey, habitId, rawValue) {
       const habit = appState.habits.find((h) => h.id === habitId);
       if (!habit) return;
 
+      const prevVal = getHabitValue(dateKey, habitId);
+      const prevPts = getHabitPointsForDay(habit, prevVal);
       const cleanVal = Math.max(0, Number(Number(rawValue || 0).toFixed(2)));
-      if (!appState.dailyLogs[dateKey]) appState.dailyLogs[dateKey] = {};
+      const newPts = getHabitPointsForDay(habit, cleanVal);
 
+      if (!appState.dailyLogs[dateKey]) appState.dailyLogs[dateKey] = {};
       if (cleanVal === 0) {
         delete appState.dailyLogs[dateKey][habitId];
         if (Object.keys(appState.dailyLogs[dateKey]).length === 0) {
@@ -634,14 +757,179 @@
         appState.dailyLogs[dateKey][habitId] = cleanVal;
       }
 
+      // If positive habit just crossed 100% and user owns a 2x Point Multiplier, consume 1 for bonus points
+      let bonusMsg = "";
+      if (habit.polarity === "positive" && prevPts === 0 && newPts > 0 && appState.inventory.pointMultipliers > 0) {
+        appState.inventory.pointMultipliers -= 1;
+        appState.bonusPointsEarned = (appState.bonusPointsEarned || 0) + newPts;
+        bonusMsg = ` (2× Multiplier used: +${newPts} bonus pts!)`;
+      }
+
       recalculateTotalPoints();
       saveState(appState);
 
       const pct = habit.goal > 0 ? Math.round((cleanVal / habit.goal) * 100) : 0;
       document.getElementById("daily-alert-text").textContent =
-        `Saved ${formatShortDate(dateKey)}: "${habit.name}" set to ${cleanVal} ${habit.unit} (${pct}%).`;
+        `Saved ${formatShortDate(dateKey)}: "${habit.name}" set to ${cleanVal} ${habit.unit} (${pct}%).${bonusMsg}`;
 
       renderAll();
+    }
+
+    function showStoreToast(msg) {
+      const el = document.getElementById("store-toast");
+      el.textContent = msg;
+      setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, 3500);
+    }
+
+    function purchaseHabitSlot() {
+      const cost = getNextSlotCost(appState.maxHabitSlots);
+      if (appState.totalPoints < cost) return;
+      appState.totalSpent += cost;
+      appState.maxHabitSlots += 1;
+      recalculateTotalPoints();
+      saveState(appState);
+      showStoreToast(`Unlocked Habit Slot #${appState.maxHabitSlots} for ${cost} pts!`);
+      renderAll();
+    }
+
+    function purchaseStreakFreeze() {
+      const cost = 40;
+      if (appState.totalPoints < cost) return;
+      appState.totalSpent += cost;
+      appState.inventory.streakFreezes += 1;
+      recalculateTotalPoints();
+      saveState(appState);
+      showStoreToast(`Bought 1 Streak Freeze for ${cost} pts!`);
+      renderAll();
+    }
+
+    function purchaseMultiplier() {
+      const cost = 75;
+      if (appState.totalPoints < cost) return;
+      appState.totalSpent += cost;
+      appState.inventory.pointMultipliers += 1;
+      recalculateTotalPoints();
+      saveState(appState);
+      showStoreToast(`Bought 1 Point Multiplier (2×) for ${cost} pts! Applies to your next completed habit.`);
+      renderAll();
+    }
+
+    function handleThemeAction(themeId) {
+      const theme = STORE_THEMES.find((t) => t.id === themeId);
+      if (!theme) return;
+
+      if (appState.unlockedThemes.includes(themeId)) {
+        appState.activeTheme = themeId;
+        applyTheme(themeId);
+        saveState(appState);
+        showStoreToast(`Equipped ${theme.name}!`);
+        renderStore();
+        return;
+      }
+
+      if (appState.totalPoints < theme.price) return;
+      appState.totalSpent += theme.price;
+      appState.unlockedThemes.push(themeId);
+      appState.activeTheme = themeId;
+      applyTheme(themeId);
+      recalculateTotalPoints();
+      saveState(appState);
+      showStoreToast(`Unlocked & equipped ${theme.name} for ${theme.price} pts!`);
+      renderAll();
+    }
+
+    function renderStore() {
+      recalculateTotalPoints();
+      document.getElementById("store-balance").textContent = `${appState.totalPoints} pts`;
+      document.getElementById("store-freezes").textContent = appState.inventory.streakFreezes;
+      document.getElementById("store-multipliers").textContent = appState.inventory.pointMultipliers;
+
+      const slotCost = getNextSlotCost(appState.maxHabitSlots);
+      const nextSlotNum = appState.maxHabitSlots + 1;
+      const freezeCost = 40;
+      const multCost = 75;
+
+      const upgradesGrid = document.getElementById("store-upgrades-grid");
+      upgradesGrid.innerHTML = `
+        <div class="store-card">
+          <div>
+            <div class="store-card-top">
+              <span class="store-icon">➕</span>
+              <span class="store-badge">OWNED: ${appState.maxHabitSlots}</span>
+            </div>
+            <h3>Habit Slot #${nextSlotNum}</h3>
+            <p>Unlock an additional habit slot. No maximum cap (2nd: 25, 3rd: 100, 4th: 250, 5th+: 1000).</p>
+          </div>
+          <button type="button" class="buy-btn" id="buy-slot-btn" ${appState.totalPoints < slotCost ? "disabled" : ""}>
+            Buy · ${slotCost} pts
+          </button>
+        </div>
+
+        <div class="store-card">
+          <div>
+            <div class="store-card-top">
+              <span class="store-icon">❄️</span>
+              <span class="store-badge">IN BAG: ${appState.inventory.streakFreezes}</span>
+            </div>
+            <h3>Streak Freeze</h3>
+            <p>Protects your daily streak if you miss a day of logging.</p>
+          </div>
+          <button type="button" class="buy-btn" id="buy-freeze-btn" ${appState.totalPoints < freezeCost ? "disabled" : ""}>
+            Buy · ${freezeCost} pts
+          </button>
+        </div>
+
+        <div class="store-card">
+          <div>
+            <div class="store-card-top">
+              <span class="store-icon">⚡</span>
+              <span class="store-badge">IN BAG: ${appState.inventory.pointMultipliers}</span>
+            </div>
+            <h3>2× Point Multiplier</h3>
+            <p>Automatically doubles the points earned on your next completed positive habit.</p>
+          </div>
+          <button type="button" class="buy-btn" id="buy-mult-btn" ${appState.totalPoints < multCost ? "disabled" : ""}>
+            Buy · ${multCost} pts
+          </button>
+        </div>
+      `;
+
+      document.getElementById("buy-slot-btn").addEventListener("click", purchaseHabitSlot);
+      document.getElementById("buy-freeze-btn").addEventListener("click", purchaseStreakFreeze);
+      document.getElementById("buy-mult-btn").addEventListener("click", purchaseMultiplier);
+
+      const themesGrid = document.getElementById("store-themes-grid");
+      themesGrid.innerHTML = STORE_THEMES.map((t) => {
+        const owned = appState.unlockedThemes.includes(t.id);
+        const equipped = appState.activeTheme === t.id;
+        let btnHtml = "";
+
+        if (equipped) {
+          btnHtml = `<button type="button" class="buy-btn equipped" disabled>Equipped</button>`;
+        } else if (owned) {
+          btnHtml = `<button type="button" class="buy-btn equip" data-theme-id="${t.id}">Equip Theme</button>`;
+        } else {
+          btnHtml = `<button type="button" class="buy-btn" data-theme-id="${t.id}" ${appState.totalPoints < t.price ? "disabled" : ""}>Buy · ${t.price} pts</button>`;
+        }
+
+        return `
+          <div class="store-card">
+            <div>
+              <div class="store-card-top">
+                <span class="store-icon">${t.icon}</span>
+                <span class="store-badge">${equipped ? "ACTIVE" : owned ? "OWNED" : "THEME"}</span>
+              </div>
+              <h3>${t.name}</h3>
+              <p>${t.desc}</p>
+            </div>
+            ${btnHtml}
+          </div>
+        `;
+      }).join("");
+
+      themesGrid.querySelectorAll("[data-theme-id]").forEach((btn) => {
+        btn.addEventListener("click", () => handleThemeAction(btn.dataset.themeId));
+      });
     }
 
     function renderTopBar() {
@@ -757,7 +1045,6 @@
       const ctx = canvas.getContext("2d");
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Build calendar array ending today for chartRangeDays
       const today = new Date();
       const series = [];
       for (let i = chartRangeDays - 1; i >= 0; i--) {
@@ -771,8 +1058,7 @@
         });
       }
 
-      const selectedPct = getDayPercent(selectedDate);
-      metaEl.textContent = `${formatShortDate(selectedDate)}: ${selectedPct}%`;
+      metaEl.textContent = `${formatShortDate(selectedDate)}: ${getDayPercent(selectedDate)}%`;
 
       const padX = 46;
       const padY = 44;
@@ -787,7 +1073,6 @@
       const getX = (idx) => padX + (series.length === 1 ? w / 2 : (idx / (series.length - 1)) * w);
       const getY = (val) => padY + h - ((val - minVal) / range) * h;
 
-      // Dashed 100% Goal Baseline
       const goalY = getY(100);
       ctx.save();
       ctx.setLineDash([6, 6]);
@@ -801,7 +1086,6 @@
       ctx.fillText("100% Goal", padX + 6, goalY - 6);
       ctx.restore();
 
-      // Volume-style bars for each date
       const barW = Math.max(6, Math.min(26, w / (series.length * 1.6)));
       series.forEach((s, idx) => {
         const x = getX(idx) - barW / 2;
@@ -815,7 +1099,6 @@
         ctx.fillRect(x, padY + h - barH, barW, barH);
       });
 
-      // Trend line
       ctx.lineWidth = 3;
       for (let i = 1; i < series.length; i++) {
         ctx.beginPath();
@@ -825,7 +1108,6 @@
         ctx.stroke();
       }
 
-      // Data nodes, % labels, and calendar date labels on X-axis
       ctx.font = "11px ui-monospace, monospace";
       const labelStep = series.length > 14 ? 4 : series.length > 7 ? 2 : 1;
 
@@ -855,10 +1137,12 @@
     }
 
     function renderAll() {
+      applyTheme(appState.activeTheme);
       renderTopBar();
       renderHabits();
       renderRightColumn();
       renderChart();
+      renderStore();
     }
 
     function setupDateControls() {
@@ -916,7 +1200,7 @@
 
       openBtn.addEventListener("click", () => {
         if (appState.habits.length >= appState.maxHabitSlots) {
-          alert(`All habit slots are full (${appState.habits.length}/${appState.maxHabitSlots}). Earn points to unlock another slot in the Store!`);
+          alert(`All habit slots are full (${appState.habits.length}/${appState.maxHabitSlots}). Buy another slot in the Store!`);
           return;
         }
         updateWeightPreview();
@@ -975,6 +1259,7 @@
           btn.classList.add("active");
           document.getElementById(targetId).classList.add("active");
           if (targetId === "dashboard") renderChart();
+          if (targetId === "store") renderStore();
         });
       });
     }
