@@ -227,7 +227,7 @@
       pointer-events: none;
       display: none;
       z-index: 250;
-      width: 270px;
+      width: 278px;
       background: rgba(7, 22, 38, 0.96);
       border: 1px solid rgba(103, 182, 214, 0.48);
       border-radius: 12px;
@@ -295,14 +295,9 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
-    .popover-dots {
-      display: flex;
-      gap: 5px;
-    }
+    .popover-dots { display: flex; gap: 5px; }
     .popover-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
+      width: 11px; height: 11px; border-radius: 50%;
       background: rgba(147, 176, 201, 0.22);
       border: 1px solid rgba(147, 176, 201, 0.35);
     }
@@ -315,12 +310,112 @@
       background: var(--neg-red);
       border-color: rgba(255, 59, 48, 0.8);
     }
+    .popover-dot.frozen {
+      background: #7dd3fc;
+      border-color: #bae6fd;
+      box-shadow: 0 0 6px rgba(125, 211, 252, 0.6);
+    }
     .popover-footer {
       display: flex;
       justify-content: space-between;
       font-family: var(--font-mono);
       font-size: 0.68rem;
       color: var(--text-muted);
+    }
+
+    /* Streak Medals, Gems & Prismatic Astral Star */
+    .streak-badge-chip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+    .streak-badge-chip.large {
+      width: 44px;
+      height: 44px;
+      font-size: 1.4rem;
+    }
+    .streak-badge-chip.metal-bronze {
+      background: radial-gradient(circle at 30% 30%, #f0b27a, #b87333 65%, #6e3b12);
+      border: 1px solid #f0b27a;
+    }
+    .streak-badge-chip.metal-silver {
+      background: radial-gradient(circle at 30% 30%, #f8fafc, #b8c4d0 65%, #5b6978);
+      border: 1px solid #e2e8f0;
+    }
+    .streak-badge-chip.metal-gold {
+      background: radial-gradient(circle at 30% 30%, #fff3b0, #f5b942 65%, #9e6b0b);
+      border: 1px solid #ffe082;
+    }
+    .streak-badge-chip.gem-emerald {
+      border-radius: 6px;
+      transform: rotate(45deg) scale(0.84);
+      background: radial-gradient(circle at 30% 30%, #a7f3d0, #10b981 60%, #065f46);
+      border: 1px solid #6ee7b7;
+    }
+    .streak-badge-chip.gem-sapphire {
+      border-radius: 6px;
+      transform: rotate(45deg) scale(0.84);
+      background: radial-gradient(circle at 30% 30%, #bfdbfe, #2563eb 60%, #1e3a8a);
+      border: 1px solid #93c5fd;
+    }
+    .streak-badge-chip.gem-ruby {
+      border-radius: 6px;
+      transform: rotate(45deg) scale(0.84);
+      background: radial-gradient(circle at 30% 30%, #fecdd3, #e11d48 60%, #881337);
+      border: 1px solid #fda4af;
+    }
+    .streak-badge-chip.gem-diamond {
+      border-radius: 6px;
+      transform: rotate(45deg) scale(0.84);
+      background: radial-gradient(circle at 30% 30%, #ffffff, #e0f2fe 50%, #7dd3fc);
+      border: 1px solid #f8fafc;
+    }
+    .streak-badge-chip.astral-star {
+      background: conic-gradient(from 0deg, #ff7eb3, #ffd97d, #6ee7b7, #7dd3fc, #c084fc, #ff7eb3);
+      border: 1px solid #ffffff;
+      animation: astral-spin 6s linear infinite;
+    }
+    .streak-badge-chip.astral-star::before {
+      content: "✦";
+      color: #fff;
+      font-size: 0.9rem;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.95);
+      animation: astral-spin-reverse 6s linear infinite;
+    }
+    .streak-badge-chip.large.astral-star::before { font-size: 1.5rem; }
+
+    /* Glistening / Shiny animation when best streak == current streak */
+    .streak-badge-chip.is-glistening {
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.55), 0 0 16px rgba(245, 185, 66, 0.45);
+    }
+    .streak-badge-chip.is-glistening::after {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.85) 50%, transparent 70%);
+      transform: translateX(-120%) rotate(25deg);
+      animation: badge-sheen 2.4s ease-in-out infinite;
+    }
+    @keyframes badge-sheen {
+      0%, 40% { transform: translateX(-130%) rotate(25deg); }
+      75%, 100% { transform: translateX(130%) rotate(25deg); }
+    }
+    @keyframes astral-spin {
+      from { filter: hue-rotate(0deg); }
+      to { filter: hue-rotate(360deg); }
+    }
+    @keyframes astral-spin-reverse {
+      from { transform: scale(1); }
+      50% { transform: scale(1.18); }
+      to { transform: scale(1); }
     }
 
     .sub-card { flex: 1; display: flex; flex-direction: column; }
@@ -413,6 +508,39 @@
     }
     .score-pos { color: var(--pos-green); font-weight: 700; }
     .score-neg { color: var(--neg-red); font-weight: 700; }
+
+    /* Achievements Tab */
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .achievement-card {
+      background: var(--glass-bg-inner);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      opacity: 0.58;
+      transition: transform 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+    .achievement-card.unlocked {
+      opacity: 1;
+      border-color: rgba(92, 200, 255, 0.45);
+    }
+    .achievement-card.unlocked:hover {
+      transform: translateY(-2px);
+    }
+    .achievement-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .achievement-card h3 { font-size: 0.94rem; color: var(--text-main); }
+    .achievement-sub { font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-mono); }
 
     /* Store Tab Dark Glass Cards */
     .store-header-bar {
@@ -627,7 +755,7 @@
           <button class="nav-btn" data-tab="settings">Settings</button>
         </nav>
         <div class="streak-pill">
-          <span class="ticker-label">STREAK:</span>
+          <span class="ticker-label">BEST ACTIVE STREAK:</span>
           <span class="ticker-value" id="daily-streak">0 DAYS</span>
         </div>
       </div>
@@ -709,10 +837,32 @@
           <p class="placeholder-text">Cumulative carryover ledger, daily bonuses, and positive/negative point history will go here.</p>
         </div>
       </section>
+
+      <!-- ACHIEVEMENTS TAB -->
       <section id="achievements" class="tab-panel">
         <div class="panel-card full-panel">
-          <h2>Achievements</h2>
-          <p class="placeholder-text">Milestones, streaks, and unlockable badges will go here.</p>
+          <div class="store-header-bar">
+            <div>
+              <h2>ACHIEVEMENTS &amp; MEDALS</h2>
+              <p class="placeholder-text">Streak badges unlock permanently at your best streak (and glisten while your current streak matches your best).</p>
+            </div>
+            <div class="store-wallet">
+              <div class="ticker-pill ticker-highlight">
+                <span class="ticker-label">TOTAL CHECK-INS</span>
+                <span class="ticker-value" id="ach-total-days">0</span>
+              </div>
+              <div class="ticker-pill">
+                <span class="ticker-label">FREEZES</span>
+                <span class="ticker-value" id="ach-freezes">0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="store-section-title">Streak Medals, Gems &amp; Prismatic Star</div>
+          <div class="achievements-grid" id="streak-achievements-grid"></div>
+
+          <div class="store-section-title">Total Days Completed Milestones</div>
+          <div class="achievements-grid" id="completion-achievements-grid"></div>
         </div>
       </section>
 
@@ -883,6 +1033,7 @@
         maxHabitSlots: 1,
         habits: [],
         dailyLogs: {},
+        frozenDates: [],
         achievements: [],
         inventory: {
           streakFreezes: 0,
@@ -907,12 +1058,50 @@
       intellectual: "#a6e3a1"
     };
 
+    const STREAK_BADGE_TIERS = [
+      { days: 7,   name: "Bronze Medal",       cls: "metal-bronze",  icon: "🥉" },
+      { days: 30,  name: "Silver Medal",       cls: "metal-silver",  icon: "🥈" },
+      { days: 60,  name: "Gold Medal",         cls: "metal-gold",    icon: "🥇" },
+      { days: 90,  name: "Emerald Gem",        cls: "gem-emerald",   icon: "" },
+      { days: 120, name: "Sapphire Gem",       cls: "gem-sapphire",  icon: "" },
+      { days: 150, name: "Ruby Gem",           cls: "gem-ruby",      icon: "" },
+      { days: 180, name: "Diamond Gem",        cls: "gem-diamond",   icon: "" },
+      { days: 365, name: "Prismatic Astral Star", cls: "astral-star", icon: "" }
+    ];
+
+    const COMPLETION_MILESTONES = [
+      { target: 10,  name: "Getting Started",   desc: "Complete 10 total habit days" },
+      { target: 50,  name: "Building Momentum", desc: "Complete 50 total habit days" },
+      { target: 100, name: "Centurion",         desc: "Complete 100 total habit days" },
+      { target: 365, name: "Year of Dedication", desc: "Complete 365 total habit days" }
+    ];
+
     const STORE_THEMES = [
       { id: "navy", name: "Nasdaq Navy", icon: "🌊", price: 0, desc: "Default deep navy and refracted teal terminal." },
       { id: "emerald", name: "Emerald Terminal", icon: "🟢", price: 150, desc: "Deep forest green glass with neon mint accents." },
       { id: "amethyst", name: "Midnight Amethyst", icon: "🔮", price: 200, desc: "Dark royal purple glass with pastel violet glow." },
       { id: "gold", name: "Solar Gold", icon: "✨", price: 300, desc: "Obsidian dark base with warm amber-gold borders." }
     ];
+
+    function getHighestBadgeTier(bestStreak) {
+      let earned = null;
+      STREAK_BADGE_TIERS.forEach((tier) => {
+        if (bestStreak >= tier.days) earned = tier;
+      });
+      return earned;
+    }
+
+    function renderBadgeChipHtml(tier, isGlistening = false, isLarge = false) {
+      if (!tier) return "";
+      const classes = [
+        "streak-badge-chip",
+        tier.cls,
+        isGlistening ? "is-glistening" : "",
+        isLarge ? "large" : ""
+      ].filter(Boolean).join(" ");
+      const title = `${tier.name} (${tier.days}-day streak)${isGlistening ? " · Active Best Streak!" : " · Unlocked"}`;
+      return `<span class="${classes}" title="${title}">${tier.icon}</span>`;
+    }
 
     function hexToRgba(hex, alpha) {
       if (!hex || !hex.startsWith("#") || hex.length !== 7) return `rgba(255, 255, 255, ${alpha})`;
@@ -964,6 +1153,7 @@
       const base = createDefaultState();
       const parsed = saved ? { ...base, ...JSON.parse(saved) } : base;
       if (!parsed.dailyLogs) parsed.dailyLogs = {};
+      if (!parsed.frozenDates) parsed.frozenDates = [];
       if (!parsed.inventory) parsed.inventory = { streakFreezes: 0, pointMultipliers: 0 };
       if (!parsed.unlockedThemes) parsed.unlockedThemes = ["navy"];
       if (!parsed.activeTheme) parsed.activeTheme = "navy";
@@ -1002,13 +1192,12 @@
       return value > 0 ? -habit.points : 0;
     }
 
-    // Calculate detailed stats for a single habit's hover popover
     function computeHabitStats(habit) {
       const todayKey = getTodayKey();
       const todayDate = parseDateKey(todayKey);
       const isNeg = habit.polarity === "negative";
+      const frozenSet = new Set(appState.frozenDates || []);
 
-      // Determine earliest tracked date (either habit.createdAt, habit.id timestamp, or earliest log)
       let startDate = habit.createdAt
         ? parseDateKey(habit.createdAt)
         : (typeof habit.id === "number" && habit.id > 1000000000000 ? new Date(habit.id) : new Date());
@@ -1047,32 +1236,35 @@
       dayKeys.forEach((key) => {
         const val = getHabitValue(key, habit.id);
         const met = isNeg ? val === 0 : val >= habit.goal;
+        const isFrozen = frozenSet.has(key);
         if (met) {
           daysMet += 1;
           runningStreak += 1;
           if (runningStreak > bestStreak) bestStreak = runningStreak;
+        } else if (isFrozen) {
+          // Freeze preserves the streak without incrementing daysMet
         } else {
           runningStreak = 0;
         }
       });
 
-      // Current streak counting backward from today
       let currentStreak = 0;
       for (let i = dayKeys.length - 1; i >= 0; i--) {
         const key = dayKeys[i];
         const val = getHabitValue(key, habit.id);
         const met = isNeg ? val === 0 : val >= habit.goal;
+        const isFrozen = frozenSet.has(key);
         if (met) {
           currentStreak += 1;
+        } else if (isFrozen) {
+          continue;
         } else if (i === dayKeys.length - 1 && !isNeg) {
-          // Allow today to still be in progress without breaking yesterday's active streak
           continue;
         } else {
           break;
         }
       }
 
-      // Last 7 days mini dots (oldest -> today)
       const last7 = [];
       for (let i = 6; i >= 0; i--) {
         const d = new Date(todayDate);
@@ -1080,15 +1272,19 @@
         const key = toDateKey(d);
         const val = getHabitValue(key, habit.id);
         const hasLog = val > 0;
-        if (isNeg) {
+        if (frozenSet.has(key)) {
+          last7.push({ key, status: "frozen" });
+        } else if (isNeg) {
           last7.push({ key, status: hasLog ? "miss" : (d >= startDate ? "hit" : "none") });
         } else {
-          last7.push({ key, status: val >= habit.goal ? "hit" : (hasLog || d < todayDate && d >= startDate ? "miss" : "none") });
+          last7.push({ key, status: val >= habit.goal ? "hit" : (hasLog || (d < todayDate && d >= startDate) ? "miss" : "none") });
         }
       }
 
       const completionPct = Math.round((daysMet / totalDays) * 100);
       const dailyAvg = Number((totalLoggedSum / totalDays).toFixed(1));
+      const badgeTier = getHighestBadgeTier(bestStreak);
+      const isGlistening = Boolean(badgeTier && currentStreak >= bestStreak && bestStreak > 0);
 
       return {
         currentStreak,
@@ -1100,7 +1296,9 @@
         dailyAvg,
         startKey,
         lastLoggedKey,
-        last7
+        last7,
+        badgeTier,
+        isGlistening
       };
     }
 
@@ -1112,14 +1310,19 @@
       const ptsSign = stats.totalPoints > 0 ? "+" : "";
 
       const dotsHtml = stats.last7.map((d) =>
-        `<span class="popover-dot ${d.status}" title="${formatShortDate(d.key)}"></span>`
+        `<span class="popover-dot ${d.status}" title="${formatShortDate(d.key)}${d.status === "frozen" ? " (Frozen)" : ""}"></span>`
       ).join("");
+
+      const badgeHtml = stats.badgeTier
+        ? renderBadgeChipHtml(stats.badgeTier, stats.isGlistening, false)
+        : "";
 
       popover.innerHTML = `
         <div class="habit-popover-header">
           <div class="habit-popover-title">
             <span class="habit-color-dot" style="background:${lineColor};"></span>
             <span>${habit.name}</span>
+            ${badgeHtml}
           </div>
           <span style="font-size:0.95rem;">${PILLAR_ICONS[habit.pillar] || "◆"}</span>
         </div>
@@ -1162,7 +1365,7 @@
       popover.setAttribute("aria-hidden", "false");
 
       const rect = cardEl.getBoundingClientRect();
-      const popW = popover.offsetWidth || 270;
+      const popW = popover.offsetWidth || 278;
       const popH = popover.offsetHeight || 240;
 
       let left = rect.right + 12;
@@ -1423,6 +1626,57 @@
       renderAll();
     }
 
+    function renderAchievements() {
+      const statsList = appState.habits.map((h) => ({ habit: h, stats: computeHabitStats(h) }));
+      const maxBestStreak = statsList.reduce((m, s) => Math.max(m, s.stats.bestStreak), 0);
+      const totalDaysCompleted = statsList.reduce((sum, s) => sum + s.stats.daysMet, 0);
+
+      document.getElementById("ach-total-days").textContent = totalDaysCompleted;
+      document.getElementById("ach-freezes").textContent = appState.inventory.streakFreezes;
+
+      const streakGrid = document.getElementById("streak-achievements-grid");
+      streakGrid.innerHTML = STREAK_BADGE_TIERS.map((tier) => {
+        const unlocked = maxBestStreak >= tier.days;
+        const glistening = statsList.some((s) => s.stats.bestStreak >= tier.days && s.stats.currentStreak >= s.stats.bestStreak);
+        const pct = Math.min(100, Math.round((maxBestStreak / tier.days) * 100));
+        return `
+          <div class="achievement-card ${unlocked ? "unlocked" : ""}">
+            <div class="achievement-top">
+              ${renderBadgeChipHtml(tier, glistening, true)}
+              <div>
+                <h3>${tier.name}</h3>
+                <div class="achievement-sub">${tier.days}-day streak ${unlocked ? (glistening ? "· SHINING" : "· UNLOCKED") : `· ${pct}%`}</div>
+              </div>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const compGrid = document.getElementById("completion-achievements-grid");
+      compGrid.innerHTML = COMPLETION_MILESTONES.map((m) => {
+        const unlocked = totalDaysCompleted >= m.target;
+        const pct = Math.min(100, Math.round((totalDaysCompleted / m.target) * 100));
+        return `
+          <div class="achievement-card ${unlocked ? "unlocked" : ""}">
+            <div class="achievement-top">
+              <span style="font-size:1.5rem;">${unlocked ? "🏆" : "🔒"}</span>
+              <div>
+                <h3>${m.name}</h3>
+                <div class="achievement-sub">${totalDaysCompleted} / ${m.target} days</div>
+              </div>
+            </div>
+            <p class="placeholder-text" style="font-size:0.78rem;">${m.desc}</p>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
     function renderStore() {
       recalculateTotalPoints();
       document.getElementById("store-balance").textContent = `${appState.totalPoints} pts`;
@@ -1521,6 +1775,8 @@
       recalculateTotalPoints();
       document.getElementById("total-points").textContent = appState.totalPoints;
       document.getElementById("habit-slots").textContent = `${appState.habits.length} / ${appState.maxHabitSlots}`;
+      const bestActive = appState.habits.reduce((m, h) => Math.max(m, computeHabitStats(h).currentStreak), 0);
+      document.getElementById("daily-streak").textContent = `${bestActive} DAY${bestActive === 1 ? "" : "S"}`;
     }
 
     function renderHabits() {
@@ -1547,6 +1803,10 @@
         const sign = isNeg ? "-" : "+";
         const badgeClass = isNeg ? "habit-points-badge neg" : "habit-points-badge";
         const lineColor = getHabitHexColor(habit);
+        const stats = computeHabitStats(habit);
+        const badgeHtml = stats.badgeTier
+          ? renderBadgeChipHtml(stats.badgeTier, stats.isGlistening, false)
+          : "";
 
         const val = getHabitValue(selectedDate, habit.id);
         const truePct = habit.goal > 0 ? Math.round((val / habit.goal) * 100) : 0;
@@ -1560,6 +1820,7 @@
           <div class="habit-card-title">
             <span class="habit-color-dot" style="background:${lineColor};" title="Graph line color"></span>
             <span>${habit.name}</span>
+            ${badgeHtml}
           </div>
           <div class="habit-card-meta">${val} / ${habit.goal} ${habit.unit} · <strong>${truePct}%</strong> (${formatShortDate(selectedDate)})</div>
           <div class="progress-track">
@@ -1577,7 +1838,6 @@
           </div>
         `;
 
-        // Show stats popover only when hovering non-interactive card space
         card.addEventListener("mousemove", (e) => {
           if (e.target.closest("button, input, select, .log-row, .habit-card-actions")) {
             hideHabitPopover();
@@ -1700,7 +1960,6 @@
       const getX = (idx) => padX + (series.length === 1 ? w / 2 : (idx / (series.length - 1)) * w);
       const getY = (val) => padY + h - ((val - minVal) / range) * h;
 
-      // Dashed 100% Goal Baseline
       const goalY = getY(100);
       ctx.save();
       ctx.setLineDash([6, 6]);
@@ -1714,7 +1973,6 @@
       ctx.fillText("100% Goal", padX + 6, goalY - 6);
       ctx.restore();
 
-      // Volume-style bars for each date
       const barW = Math.max(6, Math.min(26, w / (series.length * 1.6)));
       series.forEach((s, idx) => {
         const x = getX(idx) - barW / 2;
@@ -1730,7 +1988,6 @@
 
       chartHitLines = [];
 
-      // Individual habit lines
       habitSeries.forEach(({ habit, points }) => {
         const hex = getHabitHexColor(habit);
         const isHovered = hoveredLineId === String(habit.id);
@@ -1760,7 +2017,6 @@
         });
       });
 
-      // Bold combined overall progress line on top
       const overallCoords = series.map((s, idx) => ({
         x: getX(idx),
         y: getY(s.percent),
@@ -1890,6 +2146,7 @@
       renderHabits();
       renderRightColumn();
       renderChart();
+      renderAchievements();
       renderStore();
     }
 
@@ -2118,6 +2375,7 @@
           document.getElementById(targetId).classList.add("active");
           if (targetId === "dashboard") renderChart();
           if (targetId === "store") renderStore();
+          if (targetId === "achievements") renderAchievements();
         });
       });
     }
