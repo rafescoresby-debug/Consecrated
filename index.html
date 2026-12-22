@@ -474,6 +474,30 @@
     }
     .confirm-yes-btn:hover { filter: brightness(1.1); }
 
+    /* Flying Gold Coin Animation */
+    .flying-coin {
+      position: fixed;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff3b0 0%, #f5b942 45%, #b87d14 100%);
+      border: 1px solid #ffd97d;
+      box-shadow: 0 0 10px rgba(245, 185, 66, 0.75);
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+    }
+
+    @keyframes counter-pop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.16); filter: brightness(1.3); }
+      100% { transform: scale(1); }
+    }
+
+    .ticker-pop {
+      animation: counter-pop 0.18s ease-out;
+    }
+
     @media (max-width: 1080px) { .dashboard-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -905,6 +929,72 @@
       return Math.round(weightedSum / totalWeight);
     }
 
+    function launchCoinBurst(sourceEl, pointsEarned) {
+      const targetEl = document.getElementById("total-points");
+      if (!sourceEl || !targetEl || pointsEarned <= 0) return;
+
+      const pillEl = targetEl.closest(".ticker-pill");
+      const startRect = sourceEl.getBoundingClientRect();
+      const endRect = targetEl.getBoundingClientRect();
+
+      const startX = startRect.left + startRect.width / 2;
+      const startY = startRect.top + startRect.height / 2;
+      const endX = endRect.left + endRect.width / 2;
+      const endY = endRect.top + endRect.height / 2;
+
+      const coinCount = Math.min(12, Math.max(4, Math.round(pointsEarned / 2)));
+      const targetTotal = appState.totalPoints;
+      const startDisplayTotal = Math.max(0, targetTotal - pointsEarned);
+      let landedCount = 0;
+
+      targetEl.textContent = startDisplayTotal;
+
+      for (let i = 0; i < coinCount; i++) {
+        const coin = document.createElement("div");
+        coin.className = "flying-coin";
+        coin.style.left = `${startX}px`;
+        coin.style.top = `${startY}px`;
+        document.body.appendChild(coin);
+
+        const angle = (Math.PI * 2 * i) / coinCount + (Math.random() - 0.5) * 0.5;
+        const radius = 38 + Math.random() * 44;
+        const midX = startX + Math.cos(angle) * radius;
+        const midY = startY + Math.sin(angle) * radius;
+        const delay = i * 35;
+
+        const popAnim = coin.animate(
+          [
+            { left: `${startX}px`, top: `${startY}px`, transform: "translate(-50%, -50%) scale(0.4)", opacity: 0 },
+            { left: `${midX}px`, top: `${midY}px`, transform: "translate(-50%, -50%) scale(1.15)", opacity: 1 }
+          ],
+          { duration: 240, delay, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
+        );
+
+        popAnim.onfinish = () => {
+          const flyAnim = coin.animate(
+            [
+              { left: `${midX}px`, top: `${midY}px`, transform: "translate(-50%, -50%) scale(1)", opacity: 1 },
+              { left: `${endX}px`, top: `${endY}px`, transform: "translate(-50%, -50%) scale(0.55)", opacity: 0.9 }
+            ],
+            { duration: 420 + Math.random() * 140, easing: "cubic-bezier(0.5, 0, 0.75, 0)", fill: "forwards" }
+          );
+
+          flyAnim.onfinish = () => {
+            coin.remove();
+            landedCount += 1;
+            const progress = landedCount / coinCount;
+            targetEl.textContent = Math.round(startDisplayTotal + pointsEarned * progress);
+
+            if (pillEl) {
+              pillEl.classList.remove("ticker-pop");
+              void pillEl.offsetWidth;
+              pillEl.classList.add("ticker-pop");
+            }
+          };
+        };
+      }
+    }
+
     function setHabitValueForDate(dateKey, habitId, rawValue) {
       const habit = appState.habits.find((h) => h.id === habitId);
       if (!habit) return;
@@ -938,7 +1028,14 @@
       document.getElementById("daily-alert-text").textContent =
         `Saved ${formatShortDate(dateKey)}: "${habit.name}" set to ${cleanVal} ${habit.unit} (${pct}%).${bonusMsg}`;
 
+      const pointsGained = Math.max(0, newPts - prevPts) + (bonusMsg ? newPts : 0);
+      const sourceCard = document.querySelector(`[data-edit-id="${habitId}"]`)?.closest(".habit-card");
+
       renderAll();
+
+      if (pointsGained > 0 && sourceCard) {
+        launchCoinBurst(sourceCard, pointsGained);
+      }
     }
 
     function showStoreToast(msg) {
