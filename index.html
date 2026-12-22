@@ -26,6 +26,7 @@
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
+    /* DAYLIGHT (Free Light Base) */
     body.theme-daylight {
       --bg-deep: #fffff0;
       --bg-mid: #f7f3e8;
@@ -41,70 +42,115 @@
       --neg-bg: rgba(215, 58, 48, 0.1);
       --neg-border: rgba(215, 58, 48, 0.4);
     }
-
     body.theme-daylight .bg-refractions { opacity: 0.2; }
-    body.theme-daylight .date-input {
-      color-scheme: light;
-      background: rgba(255, 253, 245, 0.95);
-    }
+    body.theme-daylight .date-input { color-scheme: light; background: rgba(255, 253, 245, 0.95); }
     body.theme-daylight .log-input,
     body.theme-daylight .form-group input,
-    body.theme-daylight .form-group select {
-      background: rgba(255, 253, 245, 0.95);
-      color: var(--text-main);
-    }
+    body.theme-daylight .form-group select { background: rgba(255, 253, 245, 0.95); color: var(--text-main); }
     body.theme-daylight .modal-card { background: #faf6eb; }
-
     body.theme-daylight #achievements .trophy-case-shell {
       border: 1px solid #d8ccb4;
-      background:
-        linear-gradient(rgba(255, 253, 245, 0.12), rgba(247, 242, 230, 0.18)),
-        url("trophy-case-daylight.jpg") center / 100% 100% no-repeat;
+      background: linear-gradient(rgba(255, 253, 245, 0.12), rgba(247, 242, 230, 0.18)), url("trophy-case-daylight.jpg") center / 100% 100% no-repeat;
     }
-    body.theme-daylight #achievements .award-spot .spot-label {
-      color: #2d261e;
-      text-shadow: 0 1px 4px rgba(255, 253, 245, 0.95);
-    }
-    body.theme-daylight #achievements .award-spot {
-      border: 2px dashed rgba(138, 109, 59, 0.65);
-      background: rgba(255, 253, 245, 0.32);
-    }
-    body.theme-daylight #achievements .award-spot:hover {
-      border-color: rgba(138, 109, 59, 1);
-      box-shadow: 0 0 22px rgba(138, 109, 59, 0.38);
-    }
+    body.theme-daylight #achievements .award-spot .spot-label { color: #2d261e; text-shadow: 0 1px 4px rgba(255, 253, 245, 0.95); }
+    body.theme-daylight #achievements .award-spot { border: 2px dashed rgba(138, 109, 59, 0.65); background: rgba(255, 253, 245, 0.32); }
+    body.theme-daylight #achievements .award-spot:hover { border-color: rgba(138, 109, 59, 1); box-shadow: 0 0 22px rgba(138, 109, 59, 0.38); }
     body.theme-daylight #achievements .award-spot.unlocked {
       border: 2px solid #8a6d3b;
       background: radial-gradient(circle at 30% 25%, rgba(255, 253, 245, 0.85), rgba(245, 185, 66, 0.28) 70%);
       box-shadow: 0 8px 20px rgba(138, 109, 59, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.9);
     }
-    body.theme-daylight #achievements .award-spot::before {
-      background: radial-gradient(ellipse at center, rgba(138, 109, 59, 0.38) 0%, transparent 72%);
+    body.theme-daylight #achievements .award-spot::before { background: radial-gradient(ellipse at center, rgba(138, 109, 59, 0.38) 0%, transparent 72%); }
+
+    /* WINTER (100 pts) */
+    body.theme-winter {
+      --bg-deep: #0b1929;
+      --bg-mid: #16304b;
+      --bg-teal: #2c587c;
+      --glass-bg: rgba(16, 36, 58, 0.74);
+      --glass-bg-inner: rgba(10, 24, 40, 0.68);
+      --glass-border: rgba(186, 230, 253, 0.34);
+      --pillar-spiritual: #bae6fd;
+      --text-main: #f0f9ff;
+      --text-muted: #9cc6e0;
     }
 
-    body.theme-emerald {
-      --bg-deep: #041d17;
-      --bg-mid: #07332a;
-      --bg-teal: #0b5244;
-      --glass-bg: rgba(7, 34, 28, 0.74);
-      --glass-border: rgba(72, 214, 172, 0.24);
-      --pillar-spiritual: #48d6ac;
+    /* FALL (100 pts) */
+    body.theme-fall {
+      --bg-deep: #24120b;
+      --bg-mid: #472112;
+      --bg-teal: #7c3818;
+      --glass-bg: rgba(46, 22, 12, 0.76);
+      --glass-bg-inner: rgba(30, 14, 8, 0.68);
+      --glass-border: rgba(245, 158, 11, 0.34);
+      --pillar-spiritual: #fbbf24;
+      --text-main: #fff7ed;
+      --text-muted: #e2b89b;
     }
-    body.theme-amethyst {
-      --bg-deep: #140b29;
-      --bg-mid: #231446;
-      --bg-teal: #39206e;
-      --glass-bg: rgba(25, 14, 48, 0.74);
-      --glass-border: rgba(183, 140, 255, 0.25);
-      --pillar-spiritual: #c084fc;
+
+    /* SUMMER (100 pts) */
+    body.theme-summer {
+      --bg-deep: #06303d;
+      --bg-mid: #0a586b;
+      --bg-teal: #14919b;
+      --glass-bg: rgba(8, 52, 64, 0.72);
+      --glass-bg-inner: rgba(5, 36, 46, 0.66);
+      --glass-border: rgba(253, 224, 71, 0.36);
+      --pillar-spiritual: #fde047;
+      --text-main: #f0fdfa;
+      --text-muted: #a6e3e0;
     }
-    body.theme-gold {
-      --bg-deep: #1a1508;
-      --bg-mid: #2e240e;
-      --bg-teal: #4a3a16;
-      --glass-bg: rgba(34, 26, 10, 0.74);
-      --glass-border: rgba(245, 185, 66, 0.28);
-      --pillar-spiritual: #f5b942;
+
+    /* SPRING (100 pts) */
+    body.theme-spring {
+      --bg-deep: #0e241b;
+      --bg-mid: #1a4030;
+      --bg-teal: #2e664d;
+      --glass-bg: rgba(18, 44, 34, 0.74);
+      --glass-bg-inner: rgba(12, 30, 22, 0.68);
+      --glass-border: rgba(249, 168, 212, 0.38);
+      --pillar-spiritual: #f9a8d4;
+      --text-main: #f2fbf6;
+      --text-muted: #a7d1bc;
+    }
+
+    /* SUNRISE GRADIENT (100 pts) */
+    body.theme-sunrise {
+      --bg-deep: #2b163d;
+      --bg-mid: #9c3b5c;
+      --bg-teal: #f29d52;
+      --glass-bg: rgba(48, 22, 48, 0.74);
+      --glass-bg-inner: rgba(32, 14, 34, 0.66);
+      --glass-border: rgba(253, 186, 116, 0.4);
+      --pillar-spiritual: #fdba74;
+      --text-main: #fff8f0;
+      --text-muted: #f2c9b3;
+    }
+
+    /* RAIN / STORM (100 pts) */
+    body.theme-storm {
+      --bg-deep: #11161d;
+      --bg-mid: #1f2833;
+      --bg-teal: #344454;
+      --glass-bg: rgba(20, 26, 34, 0.8);
+      --glass-bg-inner: rgba(12, 16, 22, 0.74);
+      --glass-border: rgba(125, 211, 252, 0.28);
+      --pillar-spiritual: #7dd3fc;
+      --text-main: #e6edf3;
+      --text-muted: #8b9bb0;
+    }
+
+    /* DUSK (100 pts) */
+    body.theme-dusk {
+      --bg-deep: #120d26;
+      --bg-mid: #2c1e52;
+      --bg-teal: #6e356d;
+      --glass-bg: rgba(26, 18, 52, 0.76);
+      --glass-bg-inner: rgba(16, 10, 34, 0.7);
+      --glass-border: rgba(216, 180, 254, 0.34);
+      --pillar-spiritual: #d8b4fe;
+      --text-main: #faf5ff;
+      --text-muted: #c2b2db;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -201,14 +247,11 @@
       background: var(--glass-bg-inner); border: 1px solid var(--glass-border);
       border-radius: 8px;
     }
-    .date-bar label {
-      font-size: 0.72rem; color: var(--text-muted); font-weight: 700; letter-spacing: 0.05em;
-    }
+    .date-bar label { font-size: 0.72rem; color: var(--text-muted); font-weight: 700; letter-spacing: 0.05em; }
     .date-input {
       background: rgba(4, 14, 24, 0.8); color: var(--text-main);
       border: 1px solid var(--glass-border); border-radius: 6px;
-      padding: 4px 8px; font-family: var(--font-mono); font-size: 0.78rem;
-      color-scheme: dark;
+      padding: 4px 8px; font-family: var(--font-mono); font-size: 0.78rem; color-scheme: dark;
     }
 
     .col-side { display: flex; flex-direction: column; }
@@ -239,9 +282,7 @@
         linear-gradient(rgba(103, 182, 214, 0.07) 1px, transparent 1px),
         linear-gradient(90deg, rgba(103, 182, 214, 0.07) 1px, transparent 1px);
       background-size: 40px 40px;
-      border: 1px solid var(--glass-border);
-      border-radius: 8px;
-      overflow: hidden;
+      border: 1px solid var(--glass-border); border-radius: 8px; overflow: hidden;
     }
     .chart-wrapper canvas { width: 100%; height: 100%; display: block; }
     .chart-meta-pill { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); margin-left: 6px; }
@@ -360,106 +401,60 @@
     @keyframes astral-spin-reverse { from { transform: scale(1); } 50% { transform: scale(1.18); } to { transform: scale(1); } }
 
     /* ACHIEVEMENTS TROPHY CASE - LEVITATING 3D DISPLAY */
-    #achievements .full-panel {
-      display: flex;
-      flex-direction: column;
-      padding: 18px 22px 20px;
-    }
-
+    #achievements .full-panel { display: flex; flex-direction: column; padding: 18px 22px 20px; }
     #achievements .trophy-case-shell {
-      position: relative;
-      isolation: isolate;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      margin-top: 8px;
-      border-radius: 14px;
-      border: 1px solid rgba(103, 182, 214, 0.35);
-      background:
-        linear-gradient(rgba(6, 20, 36, 0.14), rgba(4, 14, 26, 0.2)),
-        url("trophy-case-bg.jpg") center / 100% 100% no-repeat;
+      position: relative; isolation: isolate; width: 100%; aspect-ratio: 16 / 9; margin-top: 8px;
+      border-radius: 14px; border: 1px solid rgba(103, 182, 214, 0.35);
+      background: linear-gradient(rgba(6, 20, 36, 0.14), rgba(4, 14, 26, 0.2)), url("trophy-case-bg.jpg") center / 100% 100% no-repeat;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 40px rgba(0, 0, 0, 0.45);
-      overflow: hidden;
-      perspective: 900px;
+      overflow: hidden; perspective: 900px;
     }
-
     @keyframes award-float {
       0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
       50%      { transform: translate(-50%, -50%) translateY(-7px); }
     }
-
     @keyframes shadow-pulse {
       0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.85; }
       50%      { transform: translateX(-50%) scale(0.76); opacity: 0.4; }
     }
-
     #achievements .award-spot {
-      position: absolute;
-      z-index: 5;
-      transform: translate(-50%, -50%);
-      border-radius: 50%;
-      border: 2px dashed rgba(186, 230, 253, 0.72);
-      background: rgba(6, 20, 36, 0.28);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      position: absolute; z-index: 5; transform: translate(-50%, -50%); border-radius: 50%;
+      border: 2px dashed rgba(186, 230, 253, 0.72); background: rgba(6, 20, 36, 0.28);
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
       animation: award-float 4.2s ease-in-out infinite;
       transition: border-color 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
-
     #achievements .award-spot::before {
-      content: "";
-      position: absolute;
-      bottom: -36%;
-      left: 50%;
-      width: 78%;
-      height: 18%;
-      border-radius: 50%;
+      content: ""; position: absolute; bottom: -36%; left: 50%; width: 78%; height: 18%; border-radius: 50%;
       background: radial-gradient(ellipse at center, rgba(92, 200, 255, 0.45) 0%, transparent 72%);
-      pointer-events: none;
-      animation: shadow-pulse 4.2s ease-in-out infinite;
-      animation-delay: inherit;
+      pointer-events: none; animation: shadow-pulse 4.2s ease-in-out infinite; animation-delay: inherit;
     }
-
     #achievements .award-spot:hover {
-      animation-play-state: paused;
-      transform: translate(-50%, -50%) translateY(-10px) scale(1.12);
-      border-color: rgba(186, 230, 253, 1);
-      box-shadow: 0 12px 28px rgba(92, 200, 255, 0.55);
-      filter: brightness(1.12);
-      z-index: 12;
+      animation-play-state: paused; transform: translate(-50%, -50%) translateY(-10px) scale(1.12);
+      border-color: rgba(186, 230, 253, 1); box-shadow: 0 12px 28px rgba(92, 200, 255, 0.55); filter: brightness(1.12); z-index: 12;
     }
-
     #achievements .award-spot:hover::before { animation-play-state: paused; }
-
     #achievements .award-spot.unlocked {
       border: 2px solid rgba(125, 211, 252, 0.9);
       background: radial-gradient(circle at 30% 25%, rgba(186, 230, 253, 0.3), rgba(7, 22, 38, 0.62) 78%);
       box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45), 0 0 18px rgba(92, 200, 255, 0.48), inset 0 1px 3px rgba(255, 255, 255, 0.55);
     }
-
     #achievements .award-spot.shelf-spot { width: 5.2%; aspect-ratio: 1 / 1; height: auto; }
     #achievements .award-spot.pillar-spot { width: 6.2%; aspect-ratio: 1 / 1; height: auto; }
     #achievements .award-spot.consecration-spot {
-      width: 7.8%; aspect-ratio: 1 / 1; height: auto;
-      border: 2.5px dashed rgba(245, 185, 66, 0.85);
+      width: 7.8%; aspect-ratio: 1 / 1; height: auto; border: 2.5px dashed rgba(245, 185, 66, 0.85);
     }
     #achievements .award-spot.consecration-spot.unlocked {
       border: 2.5px solid #f5b942;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 30px rgba(245, 185, 66, 0.65), inset 0 2px 4px rgba(255, 255, 255, 0.65);
     }
-
     #achievements .award-spot .streak-badge-chip.large,
-    #achievements .award-spot .streak-badge-chip.xlarge {
-      width: 84%; height: 84%; font-size: clamp(1rem, 2vw, 1.8rem);
-    }
-
+    #achievements .award-spot .streak-badge-chip.xlarge { width: 84%; height: 84%; font-size: clamp(1rem, 2vw, 1.8rem); }
     #achievements .award-spot .spot-label {
       position: absolute; top: 108%; left: 50%; transform: translateX(-50%);
       font-size: clamp(0.48rem, 0.72vw, 0.66rem); font-family: var(--font-mono);
       color: #f0f6fc; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.92); white-space: nowrap; pointer-events: none;
     }
-
     .pillar-spot-icon { font-size: clamp(0.9rem, 1.6vw, 1.4rem); opacity: 0.75; pointer-events: none; }
     .spot-placeholder-icon { font-size: clamp(0.8rem, 1.3vw, 1.15rem); opacity: 0.58; pointer-events: none; }
 
@@ -507,38 +502,17 @@
     .progress-fill.neg { background: var(--neg-red); }
 
     .log-progress-btn {
-      width: 100%;
-      margin-top: 4px;
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--pos-border);
-      background: var(--pos-bg);
-      color: var(--pos-green);
-      font-family: var(--font-ui);
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      cursor: pointer;
+      width: 100%; margin-top: 4px; padding: 8px 12px; border-radius: 8px;
+      border: 1px solid var(--pos-border); background: var(--pos-bg); color: var(--pos-green);
+      font-family: var(--font-ui); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.03em; cursor: pointer;
       transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
     }
-    .log-progress-btn:hover {
-      background: var(--pos-green);
-      color: #06182c;
-      transform: translateY(-1px);
-    }
-    .log-progress-btn.neg-btn {
-      border-color: var(--neg-border);
-      background: var(--neg-bg);
-      color: #ff6b61;
-    }
-    .log-progress-btn.neg-btn:hover {
-      background: var(--neg-red);
-      color: #fff;
-    }
+    .log-progress-btn:hover { background: var(--pos-green); color: #06182c; transform: translateY(-1px); }
+    .log-progress-btn.neg-btn { border-color: var(--neg-border); background: var(--neg-bg); color: #ff6b61; }
+    .log-progress-btn.neg-btn:hover { background: var(--neg-red); color: #fff; }
 
     .habit-card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 2px; font-family: var(--font-mono); font-size: 0.76rem; }
     .habit-points-badge { font-weight: 700; color: var(--pos-green); }
-    .habit-points-badge.neg { color: var(--neg-red); }
 
     .overview-list, .scorecard-list { display: flex; flex-direction: column; gap: 8px; font-size: 0.82rem; }
     .score-row {
@@ -547,7 +521,6 @@
       font-family: var(--font-mono); font-size: 0.78rem;
     }
     .score-pos { color: var(--pos-green); font-weight: 700; }
-    .score-neg { color: var(--neg-red); font-weight: 700; }
 
     .store-header-bar {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
@@ -627,117 +600,40 @@
     .confirm-yes-btn:hover { filter: brightness(1.1); }
 
     /* LOG PROGRESS MODAL & HOLD-TO-FILL BAR */
-    .log-modal-readout {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin: 8px 0 10px;
-    }
-    .log-modal-bigval {
-      font-family: var(--font-mono);
-      font-size: 1.9rem;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-    .log-modal-pct {
-      font-family: var(--font-mono);
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--pos-green);
-    }
+    .log-modal-readout { display: flex; justify-content: space-between; align-items: baseline; margin: 8px 0 10px; }
+    .log-modal-bigval { font-family: var(--font-mono); font-size: 1.9rem; font-weight: 800; color: var(--text-main); }
+    .log-modal-pct { font-family: var(--font-mono); font-size: 1.1rem; font-weight: 700; color: var(--pos-green); }
     .hold-bar-outer {
-      width: 100%;
-      height: 28px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--glass-border);
-      overflow: hidden;
-      position: relative;
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+      width: 100%; height: 28px; border-radius: 99px; background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--glass-border); overflow: hidden; position: relative; box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
     }
     .hold-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #00a846, #00e676);
-      box-shadow: 0 0 18px rgba(0, 230, 118, 0.65);
-      border-radius: 99px;
-      transition: width 0.04s linear;
+      height: 100%; width: 0%; background: linear-gradient(90deg, #00a846, #00e676);
+      box-shadow: 0 0 18px rgba(0, 230, 118, 0.65); border-radius: 99px; transition: width 0.04s linear;
     }
-    .hold-bar-ends {
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      margin-top: 6px;
-    }
+    .hold-bar-ends { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); margin-top: 6px; }
     .hold-fill-btn {
-      width: 100%;
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 10px;
-      border: 1.5px solid var(--pos-border);
-      background: linear-gradient(135deg, rgba(0, 200, 83, 0.28), rgba(0, 230, 118, 0.14));
-      color: var(--text-main);
-      font-family: var(--font-ui);
-      font-size: 0.96rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: none;
+      width: 100%; margin-top: 14px; padding: 14px; border-radius: 10px;
+      border: 1.5px solid var(--pos-border); background: linear-gradient(135deg, rgba(0, 200, 83, 0.28), rgba(0, 230, 118, 0.14));
+      color: var(--text-main); font-family: var(--font-ui); font-size: 0.96rem; font-weight: 800; letter-spacing: 0.04em;
+      cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: none;
       transition: transform 0.1s ease, box-shadow 0.15s ease;
     }
-    .hold-fill-btn:active,
-    .hold-fill-btn.holding {
-      transform: scale(0.97);
-      box-shadow: 0 0 24px rgba(0, 230, 118, 0.6);
-      background: linear-gradient(135deg, #00c853, #00e676);
-      color: #06182c;
+    .hold-fill-btn:active, .hold-fill-btn.holding {
+      transform: scale(0.97); box-shadow: 0 0 24px rgba(0, 230, 118, 0.6);
+      background: linear-gradient(135deg, #00c853, #00e676); color: #06182c;
     }
-    .log-manual-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--glass-border);
-    }
-    .log-manual-row input[type="range"] {
-      flex: 1;
-      accent-color: var(--pos-green);
-      cursor: pointer;
-    }
+    .log-manual-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--glass-border); }
+    .log-manual-row input[type="range"] { flex: 1; accent-color: var(--pos-green); cursor: pointer; }
     .log-manual-row input[type="number"] {
-      width: 78px;
-      padding: 6px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--glass-border);
-      background: var(--glass-bg-inner);
-      color: var(--text-main);
-      font-family: var(--font-mono);
-      font-size: 0.84rem;
-      text-align: center;
+      width: 78px; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--glass-border);
+      background: var(--glass-bg-inner); color: var(--text-main); font-family: var(--font-mono); font-size: 0.84rem; text-align: center;
     }
 
     /* CELEBRATION POP-UP */
-    .celebrate-card {
-      text-align: center;
-      max-width: 390px;
-      padding: 28px 24px;
-    }
-    .celebrate-icon {
-      font-size: 3rem;
-      margin-bottom: 10px;
-      display: inline-block;
-      animation: pop-bounce 0.55s ease-out;
-    }
-    @keyframes pop-bounce {
-      0% { transform: scale(0.4); opacity: 0; }
-      60% { transform: scale(1.18); opacity: 1; }
-      100% { transform: scale(1); }
-    }
+    .celebrate-card { text-align: center; max-width: 390px; padding: 28px 24px; }
+    .celebrate-icon { font-size: 3rem; margin-bottom: 10px; display: inline-block; animation: pop-bounce 0.55s ease-out; }
+    @keyframes pop-bounce { 0% { transform: scale(0.4); opacity: 0; } 60% { transform: scale(1.18); opacity: 1; } 100% { transform: scale(1); } }
 
     .flying-coin {
       position: fixed; width: 14px; height: 14px; border-radius: 50%;
@@ -937,27 +833,17 @@
         </div>
         <button type="button" class="icon-btn" id="close-log-modal-btn" title="Close">&times;</button>
       </div>
-
       <div class="log-modal-readout">
         <span class="log-modal-bigval" id="log-modal-bigval">0</span>
         <span class="log-modal-pct" id="log-modal-pct">0%</span>
       </div>
-
-      <div class="hold-bar-outer">
-        <div class="hold-bar-fill" id="hold-bar-fill"></div>
-      </div>
-      <div class="hold-bar-ends">
-        <span>0</span>
-        <span id="log-modal-goal-label">Goal</span>
-      </div>
-
+      <div class="hold-bar-outer"><div class="hold-bar-fill" id="hold-bar-fill"></div></div>
+      <div class="hold-bar-ends"><span>0</span><span id="log-modal-goal-label">Goal</span></div>
       <button type="button" class="hold-fill-btn" id="hold-fill-btn">HOLD TO FILL</button>
-
       <div class="log-manual-row">
         <input type="range" id="log-manual-range" min="0" max="100" step="any" value="0" />
         <input type="number" id="log-manual-number" min="0" step="any" value="0" />
       </div>
-
       <div class="modal-actions" style="margin-top:16px;">
         <button type="button" class="confirm-no-btn" id="log-cancel-btn">Cancel</button>
         <button type="button" class="submit-btn" id="log-save-btn">Save Changes</button>
@@ -1088,8 +974,8 @@
         frozenDates: [],
         achievements: [],
         inventory: { streakFreezes: 0, pointMultipliers: 0 },
-        unlockedThemes: ["navy"],
-        activeTheme: "navy"
+        unlockedThemes: ["midnight", "daylight"],
+        activeTheme: "midnight"
       };
     }
 
@@ -1108,11 +994,15 @@
     ];
 
     const STORE_THEMES = [
-      { id: "navy", name: "Nasdaq Navy", icon: "🌊", price: 0, desc: "Default deep navy and refracted teal terminal." },
-      { id: "daylight", name: "Daylight Ivory", icon: "☀️", price: 10, desc: "Warm ivory canvas with soft beige card outlines." },
-      { id: "emerald", name: "Emerald Terminal", icon: "🟢", price: 150, desc: "Deep forest green glass with neon mint accents." },
-      { id: "amethyst", name: "Midnight Amethyst", icon: "🔮", price: 200, desc: "Dark royal purple glass with pastel violet glow." },
-      { id: "gold", name: "Solar Gold", icon: "✨", price: 300, desc: "Obsidian dark base with warm amber-gold borders." }
+      { id: "midnight", name: "Midnight",         icon: "🌙", price: 0,   desc: "Default deep midnight navy terminal." },
+      { id: "daylight", name: "Daylight",         icon: "☀️", price: 0,   desc: "Free warm ivory light base with beige card outlines." },
+      { id: "winter",   name: "Winter",           icon: "❄️", price: 100, desc: "Frosted slate-blue glass with crisp icy highlights." },
+      { id: "fall",     name: "Fall",             icon: "🍂", price: 100, desc: "Warm espresso, rust, and glowing autumn amber." },
+      { id: "summer",   name: "Summer",           icon: "🏖️", price: 100, desc: "Bright ocean teal with warm coastal sunshine gold." },
+      { id: "spring",   name: "Spring",           icon: "🌸", price: 100, desc: "Fresh botanical sage with soft cherry-blossom accents." },
+      { id: "sunrise",  name: "Sunrise Gradient", icon: "🌅", price: 100, desc: "Deep plum melting into coral rose and golden dawn." },
+      { id: "storm",    name: "Rain / Storm",     icon: "⛈️", price: 100, desc: "Moody charcoal slate with electric rain-blue trim." },
+      { id: "dusk",     name: "Dusk",             icon: "🌆", price: 100, desc: "Twilight indigo, deep violet, and magenta horizon." }
     ];
 
     function getTierIndexByValue(val, thresholds) {
@@ -1185,6 +1075,19 @@
         if (!saved) return base;
         const parsed = JSON.parse(saved);
         if (!parsed || typeof parsed !== "object") return base;
+
+        const validThemeIds = STORE_THEMES.map((t) => t.id);
+        let unlocked = Array.isArray(parsed.unlockedThemes) ? parsed.unlockedThemes : [];
+        // Keep Midnight and Daylight free & unlocked for everyone; remove legacy theme IDs
+        unlocked = unlocked
+          .map((id) => (id === "navy" ? "midnight" : id))
+          .filter((id) => validThemeIds.includes(id));
+        if (!unlocked.includes("midnight")) unlocked.unshift("midnight");
+        if (!unlocked.includes("daylight")) unlocked.push("daylight");
+
+        let active = parsed.activeTheme === "navy" ? "midnight" : (parsed.activeTheme || "midnight");
+        if (!validThemeIds.includes(active)) active = "midnight";
+
         return {
           ...base,
           ...parsed,
@@ -1192,7 +1095,7 @@
           dailyLogs: parsed.dailyLogs && typeof parsed.dailyLogs === "object" ? parsed.dailyLogs : {},
           frozenDates: Array.isArray(parsed.frozenDates) ? parsed.frozenDates : [],
           backloggedDays: Array.isArray(parsed.backloggedDays) ? parsed.backloggedDays : [],
-          unlockedThemes: Array.isArray(parsed.unlockedThemes) ? parsed.unlockedThemes : ["navy"],
+          unlockedThemes: [...new Set(unlocked)],
           inventory: {
             streakFreezes: Number(parsed.inventory?.streakFreezes) || 0,
             pointMultipliers: Number(parsed.inventory?.pointMultipliers) || 0
@@ -1202,7 +1105,7 @@
           storePurchases: Number(parsed.storePurchases) || 0,
           multipliersUsed: Number(parsed.multipliersUsed) || 0,
           maxHabitSlots: Math.max(1, Number(parsed.maxHabitSlots) || 1),
-          activeTheme: parsed.activeTheme || "navy"
+          activeTheme: active
         };
       } catch (err) {
         console.warn("Could not read saved state, starting fresh:", err);
@@ -1227,8 +1130,9 @@
     let chartAnimationState = null;
 
     function applyTheme(themeId) {
-      document.body.classList.remove("theme-daylight", "theme-emerald", "theme-amethyst", "theme-gold");
-      if (themeId && themeId !== "navy") document.body.classList.add(`theme-${themeId}`);
+      const classes = STORE_THEMES.filter((t) => t.id !== "midnight").map((t) => `theme-${t.id}`);
+      document.body.classList.remove(...classes);
+      if (themeId && themeId !== "midnight") document.body.classList.add(`theme-${themeId}`);
     }
 
     function getHabitValue(dateKey, habitId) {
@@ -1240,10 +1144,8 @@
       return dateKey >= startKey;
     }
 
-    // Opt-in scoring: for BOTH positive and negative habits, you must manually reach the goal to earn points.
-    // On negative habits, staying unlogged defaults to assumed slipped (0% / not clean yet).
-    function getHabitPointsForDay(habit, value, dateKey) {
-      if (dateKey && !isHabitActiveOnDate(habit, dateKey)) return 0;
+    // Awards points whenever goal is met — including manually backlogged past dates
+    function getHabitPointsForDay(habit, value) {
       if (value >= habit.goal) return Number(habit.points) || 0;
       return 0;
     }
@@ -1252,7 +1154,7 @@
       let earned = appState.bonusPointsEarned || 0;
       Object.keys(appState.dailyLogs).forEach((dateKey) => {
         appState.habits.forEach((habit) => {
-          const pts = getHabitPointsForDay(habit, getHabitValue(dateKey, habit.id), dateKey);
+          const pts = getHabitPointsForDay(habit, getHabitValue(dateKey, habit.id));
           if (pts > 0) earned += pts;
         });
       });
@@ -1263,7 +1165,7 @@
       let earned = appState.bonusPointsEarned || 0;
       Object.keys(appState.dailyLogs).forEach((dateKey) => {
         appState.habits.forEach((habit) => {
-          earned += getHabitPointsForDay(habit, getHabitValue(dateKey, habit.id), dateKey);
+          earned += getHabitPointsForDay(habit, getHabitValue(dateKey, habit.id));
         });
       });
       appState.totalPoints = Math.max(0, earned - (appState.totalSpent || 0));
@@ -1290,7 +1192,7 @@
           if (dt < startDate) startDate = dt;
           if (!lastLoggedKey || dateKey > lastLoggedKey) lastLoggedKey = dateKey;
           totalLoggedSum += val;
-          totalPoints += getHabitPointsForDay(habit, val, dateKey);
+          totalPoints += getHabitPointsForDay(habit, val);
         }
       });
 
@@ -1344,17 +1246,11 @@
 
       const badgeTier = getHighestBadgeTier(bestStreak);
       return {
-        currentStreak,
-        bestStreak,
+        currentStreak, bestStreak,
         completionPct: Math.round((daysMet / totalDays) * 100),
-        daysMet,
-        totalDays,
-        totalPoints,
+        daysMet, totalDays, totalPoints,
         dailyAvg: Number((totalLoggedSum / totalDays).toFixed(1)),
-        startKey,
-        lastLoggedKey,
-        last7,
-        badgeTier,
+        startKey, lastLoggedKey, last7, badgeTier,
         isGlistening: Boolean(badgeTier && currentStreak >= bestStreak && bestStreak > 0)
       };
     }
@@ -1672,8 +1568,11 @@
       if (popover) { popover.style.display = "none"; popover.setAttribute("aria-hidden", "true"); }
     }
 
+    // Includes both active habits and any habit you manually backlogged on that date
     function getDayPercent(dateKey) {
-      const activeHabits = appState.habits.filter((h) => isHabitActiveOnDate(h, dateKey));
+      const activeHabits = appState.habits.filter(
+        (h) => isHabitActiveOnDate(h, dateKey) || getHabitValue(dateKey, h.id) > 0
+      );
       if (activeHabits.length === 0) return 0;
       let totalWeight = 0, weightedSum = 0;
       activeHabits.forEach((h) => {
@@ -1774,9 +1673,9 @@
       const startRect = sourceCard ? sourceCard.getBoundingClientRect() : null;
       const prevDayPct = getDayPercent(dateKey);
       const prevVal = getHabitValue(dateKey, habitId);
-      const prevPts = getHabitPointsForDay(habit, prevVal, dateKey);
+      const prevPts = getHabitPointsForDay(habit, prevVal);
       const cleanVal = Math.max(0, Number(Number(rawValue || 0).toFixed(2)));
-      const newPts = getHabitPointsForDay(habit, cleanVal, dateKey);
+      const newPts = getHabitPointsForDay(habit, cleanVal);
 
       if (dateKey < getTodayKey() && cleanVal > 0 && !appState.backloggedDays.includes(dateKey)) appState.backloggedDays.push(dateKey);
       if (!appState.dailyLogs[dateKey]) appState.dailyLogs[dateKey] = {};
@@ -1812,7 +1711,6 @@
       }
     }
 
-    /* LOG PROGRESS MODAL LOGIC */
     function updateLogModalVisuals(habit) {
       const pct = habit.goal > 0 ? (logDraftVal / habit.goal) * 100 : 0;
       const roundedVal = Number(logDraftVal.toFixed(1));
@@ -1840,7 +1738,6 @@
         habit.polarity === "negative" ? "HOLD TO MARK CLEAN" : "HOLD TO FILL";
 
       updateLogModalVisuals(habit);
-
       const modal = document.getElementById("log-progress-modal");
       modal.classList.add("open");
       modal.setAttribute("aria-hidden", "false");
@@ -1860,32 +1757,25 @@
         if (holdFrameId) { cancelAnimationFrame(holdFrameId); holdFrameId = null; }
         holdBtn.classList.remove("holding");
       }
-
       function closeModal() {
         stopHolding();
         modal.classList.remove("open");
         modal.setAttribute("aria-hidden", "true");
         loggingHabitId = null;
       }
-
       function startHolding(e) {
         e.preventDefault();
         const habit = appState.habits.find((h) => h.id === loggingHabitId);
         if (!habit) return;
         holdBtn.classList.add("holding");
         let lastTime = performance.now();
-
         function step(now) {
           const dt = (now - lastTime) / 1000;
           lastTime = now;
-          const fillDuration = 1.6;
-          logDraftVal = Math.min(habit.goal, logDraftVal + (habit.goal / fillDuration) * dt);
+          logDraftVal = Math.min(habit.goal, logDraftVal + (habit.goal / 1.6) * dt);
           updateLogModalVisuals(habit);
-          if (logDraftVal < habit.goal) {
-            holdFrameId = requestAnimationFrame(step);
-          } else {
-            stopHolding();
-          }
+          if (logDraftVal < habit.goal) holdFrameId = requestAnimationFrame(step);
+          else stopHolding();
         }
         holdFrameId = requestAnimationFrame(step);
       }
@@ -1901,14 +1791,12 @@
         logDraftVal = Number(rangeInput.value) || 0;
         updateLogModalVisuals(habit);
       });
-
       numInput.addEventListener("input", () => {
         const habit = appState.habits.find((h) => h.id === loggingHabitId);
         if (!habit) return;
         logDraftVal = Math.max(0, Number(numInput.value) || 0);
         updateLogModalVisuals(habit);
       });
-
       saveBtn.addEventListener("click", () => {
         if (loggingHabitId === null) return;
         const targetId = loggingHabitId;
@@ -1916,7 +1804,6 @@
         closeModal();
         setHabitValueForDate(selectedDate, targetId, valToSave, true);
       });
-
       closeBtn.addEventListener("click", closeModal);
       cancelBtn.addEventListener("click", closeModal);
       modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
@@ -2100,7 +1987,7 @@
       scorecardEl.innerHTML = appState.habits.map((h) => {
         const val = getHabitValue(selectedDate, h.id);
         const pct = h.goal > 0 ? Math.round((val / h.goal) * 100) : 0;
-        const pts = getHabitPointsForDay(h, val, selectedDate);
+        const pts = getHabitPointsForDay(h, val);
         return `<div class="score-row"><span>${h.name} <small style="color:var(--text-muted)">(${val} ${h.unit} · ${pct}%)</small></span><span class="score-pos">+${pts} pts</span></div>`;
       }).join("");
     }
