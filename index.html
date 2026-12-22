@@ -882,6 +882,7 @@
     let chartHitLines = [];
     let hoveredLineId = null;
     let editingHabitId = null;
+    let chartAnimationState = null;
 
     function applyTheme(themeId) {
       document.body.classList.remove("theme-emerald", "theme-amethyst", "theme-gold");
@@ -909,7 +910,6 @@
           earned += getHabitPointsForDay(habit, val);
         });
       });
-      // Floor total points at 0 so balance can never go negative
       appState.totalPoints = Math.max(0, earned - (appState.totalSpent || 0));
     }
 
@@ -929,12 +929,40 @@
       return Math.round(weightedSum / totalWeight);
     }
 
-    function launchCoinBurst(sourceEl, pointsEarned) {
+    function easeOutCubic(t) {
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    function animateChartGrowth(dateKey, habitId, fromHabitVal, toHabitVal, fromDayPct, toDayPct, duration = 650) {
+      const startTime = performance.now();
+
+      function frame(now) {
+        const progress = Math.min(1, (now - startTime) / duration);
+        const eased = easeOutCubic(progress);
+
+        if (progress < 1) {
+          chartAnimationState = {
+            dateKey,
+            habitId,
+            habitVal: fromHabitVal + (toHabitVal - fromHabitVal) * eased,
+            dayPct: fromDayPct + (toDayPct - fromDayPct) * eased
+          };
+          renderChart();
+          requestAnimationFrame(frame);
+        } else {
+          chartAnimationState = null;
+          renderChart();
+        }
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    function launchCoinBurst(startRect, pointsEarned) {
       const targetEl = document.getElementById("total-points");
-      if (!sourceEl || !targetEl || pointsEarned <= 0) return;
+      if (!startRect || !targetEl || pointsEarned <= 0) return;
 
       const pillEl = targetEl.closest(".ticker-pill");
-      const startRect = sourceEl.getBoundingClientRect();
       const endRect = targetEl.getBoundingClientRect();
 
       const startX = startRect.left + startRect.width / 2;
@@ -999,6 +1027,11 @@
       const habit = appState.habits.find((h) => h.id === habitId);
       if (!habit) return;
 
+      // Capture card position and previous chart values BEFORE renderAll() rebuilds the DOM
+      const sourceCard = document.querySelector(`[data-edit-id="${habitId}"]`)?.closest(".habit-card");
+      const startRect = sourceCard ? sourceCard.getBoundingClientRect() : null;
+      const prevDayPct = getDayPercent(dateKey);
+
       const prevVal = getHabitValue(dateKey, habitId);
       const prevPts = getHabitPointsForDay(habit, prevVal);
       const cleanVal = Math.max(0, Number(Number(rawValue || 0).toFixed(2)));
@@ -1024,17 +1057,21 @@
       recalculateTotalPoints();
       saveState(appState);
 
+      const newDayPct = getDayPercent(dateKey);
       const pct = habit.goal > 0 ? Math.round((cleanVal / habit.goal) * 100) : 0;
       document.getElementById("daily-alert-text").textContent =
         `Saved ${formatShortDate(dateKey)}: "${habit.name}" set to ${cleanVal} ${habit.unit} (${pct}%).${bonusMsg}`;
 
       const pointsGained = Math.max(0, newPts - prevPts) + (bonusMsg ? newPts : 0);
-      const sourceCard = document.querySelector(`[data-edit-id="${habitId}"]`)?.closest(".habit-card");
 
       renderAll();
 
-      if (pointsGained > 0 && sourceCard) {
-        launchCoinBurst(sourceCard, pointsGained);
+      if (pointsGained > 0 && startRect) {
+        launchCoinBurst(startRect, pointsGained);
+      }
+
+      if (prevVal !== cleanVal) {
+        animateChartGrowth(dateKey, habitId, prevVal, cleanVal, prevDayPct, newDayPct);
       }
     }
 
@@ -1335,7 +1372,9 @@
         series.push({
           key,
           label: dt.toLocaleDateString([], { month: "short", day: "numeric" }),
-          percent: getDayPercent(key)
+          percent: (chartAnimationState && chartAnimationState.dateKey === key)
+            ? Math.round(chartAnimationState.dayPct)
+            : getDayPercent(key)
         });
       }
 
@@ -1349,7 +1388,9 @@
       const allVals = series.map((s) => s.percent);
       const habitSeries = appState.habits.map((habit) => {
         const pts = series.map((s) => {
-          const v = getHabitValue(s.key, habit.id);
+          const v = (chartAnimationState && chartAnimationState.dateKey === s.key && chartAnimationState.habitId === habit.id)
+            ? chartAnimationState.habitVal
+            : getHabitValue(s.key, habit.id);
           return habit.goal > 0 ? Math.round((v / habit.goal) * 100) : 0;
         });
         allVals.push(...pts);
