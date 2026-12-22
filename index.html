@@ -42,25 +42,18 @@
       --neg-border: rgba(215, 58, 48, 0.4);
     }
 
-    body.theme-daylight .bg-refractions {
-      opacity: 0.2;
-    }
-
+    body.theme-daylight .bg-refractions { opacity: 0.2; }
     body.theme-daylight .date-input {
       color-scheme: light;
       background: rgba(255, 253, 245, 0.95);
     }
-
     body.theme-daylight .log-input,
     body.theme-daylight .form-group input,
     body.theme-daylight .form-group select {
       background: rgba(255, 253, 245, 0.95);
       color: var(--text-main);
     }
-
-    body.theme-daylight .modal-card {
-      background: #faf6eb;
-    }
+    body.theme-daylight .modal-card { background: #faf6eb; }
 
     body.theme-daylight #achievements .trophy-case-shell {
       border: 1px solid #d8ccb4;
@@ -68,26 +61,22 @@
         linear-gradient(rgba(255, 253, 245, 0.14), rgba(247, 242, 230, 0.22)),
         url("trophy-case-daylight.jpg") center / 100% 100% no-repeat;
     }
-
     body.theme-daylight .shelf-column-title,
     body.theme-daylight .award-spot .spot-label {
       color: #2d261e;
       text-shadow: 0 1px 4px rgba(255, 253, 245, 0.92);
     }
-
     body.theme-daylight #achievements .award-spot {
-      border: 2px dashed rgba(138, 109, 59, 0.6);
-      background: rgba(255, 253, 245, 0.28);
+      border: 2px dashed rgba(138, 109, 59, 0.7);
+      background: rgba(255, 253, 245, 0.35);
     }
-
     body.theme-daylight #achievements .award-spot:hover {
-      border-color: rgba(138, 109, 59, 0.95);
-      box-shadow: 0 0 18px rgba(138, 109, 59, 0.28);
+      border-color: rgba(138, 109, 59, 1);
+      box-shadow: 0 0 18px rgba(138, 109, 59, 0.3);
     }
-
     body.theme-daylight #achievements .award-spot.unlocked {
       border: 2px solid #8a6d3b;
-      background: radial-gradient(circle, rgba(245, 185, 66, 0.22) 0%, rgba(255, 253, 245, 0.55) 80%);
+      background: radial-gradient(circle, rgba(245, 185, 66, 0.24) 0%, rgba(255, 253, 245, 0.65) 80%);
       box-shadow: 0 0 16px rgba(138, 109, 59, 0.35);
     }
 
@@ -99,7 +88,6 @@
       --glass-border: rgba(72, 214, 172, 0.24);
       --pillar-spiritual: #48d6ac;
     }
-
     body.theme-amethyst {
       --bg-deep: #140b29;
       --bg-mid: #231446;
@@ -108,7 +96,6 @@
       --glass-border: rgba(183, 140, 255, 0.25);
       --pillar-spiritual: #c084fc;
     }
-
     body.theme-gold {
       --bg-deep: #1a1508;
       --bg-mid: #2e240e;
@@ -147,16 +134,13 @@
       background: var(--glass-bg); border: 1px solid var(--glass-border);
       border-radius: 10px; backdrop-filter: blur(12px); overflow: hidden; flex-shrink: 0;
     }
-
     .top-row {
       display: flex; justify-content: space-between; align-items: center;
       flex-wrap: wrap; gap: 12px; padding: 10px 18px; border-bottom: 1px solid var(--glass-border);
     }
-
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-icon { color: var(--pillar-intellectual); font-size: 1.2rem; }
     .brand-name { font-weight: 700; letter-spacing: 0.12em; font-size: 1rem; }
-
     .status-tickers { display: flex; gap: 10px; flex-wrap: wrap; }
     .ticker-pill, .streak-pill {
       display: flex; align-items: center; gap: 8px; padding: 6px 12px;
@@ -192,7 +176,6 @@
       flex: 1; display: grid; grid-template-columns: 310px 1fr 300px;
       gap: 12px; align-items: stretch;
     }
-
     .panel-card {
       background: var(--glass-bg); border: 1px solid var(--glass-border);
       border-radius: 10px; padding: 16px; backdrop-filter: blur(12px);
@@ -262,236 +245,88 @@
     .chart-meta-pill { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); margin-left: 6px; }
 
     .chart-tooltip {
-      position: absolute;
-      pointer-events: none;
-      display: none;
-      z-index: 10;
-      background: rgba(6, 20, 36, 0.94);
-      border: 1px solid rgba(103, 182, 214, 0.45);
-      border-radius: 8px;
-      padding: 8px 11px;
-      backdrop-filter: blur(8px);
+      position: absolute; pointer-events: none; display: none; z-index: 10;
+      background: rgba(6, 20, 36, 0.94); border: 1px solid rgba(103, 182, 214, 0.45);
+      border-radius: 8px; padding: 8px 11px; backdrop-filter: blur(8px);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--text-main);
-      white-space: nowrap;
+      font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-main); white-space: nowrap;
     }
-    .tooltip-row {
-      display: flex; align-items: center; gap: 7px; font-weight: 700; margin-bottom: 2px;
-    }
+    .tooltip-row { display: flex; align-items: center; gap: 7px; font-weight: 700; margin-bottom: 2px; }
     .tooltip-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
     .tooltip-sub { color: var(--text-muted); font-size: 0.7rem; }
 
     .habit-popover {
-      position: fixed;
-      pointer-events: none;
-      display: none;
-      z-index: 250;
-      width: 278px;
-      background: rgba(7, 22, 38, 0.96);
-      border: 1px solid rgba(103, 182, 214, 0.48);
-      border-radius: 12px;
-      padding: 14px;
-      backdrop-filter: blur(14px);
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
-      color: var(--text-main);
+      position: fixed; pointer-events: none; display: none; z-index: 250; width: 278px;
+      background: rgba(7, 22, 38, 0.96); border: 1px solid rgba(103, 182, 214, 0.48);
+      border-radius: 12px; padding: 14px; backdrop-filter: blur(14px);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55); color: var(--text-main);
     }
     .habit-popover-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding-bottom: 9px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid var(--glass-border);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding-bottom: 9px; margin-bottom: 10px; border-bottom: 1px solid var(--glass-border);
     }
-    .habit-popover-title {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.92rem;
-      font-weight: 700;
-    }
-    .habit-popover-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
+    .habit-popover-title { display: flex; align-items: center; gap: 7px; font-size: 0.92rem; font-weight: 700; }
+    .habit-popover-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     .popover-stat {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(103, 182, 214, 0.16);
-      border-radius: 8px;
-      padding: 7px 9px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(103, 182, 214, 0.16);
+      border-radius: 8px; padding: 7px 9px;
     }
-    .popover-stat-label {
-      font-size: 0.65rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin-bottom: 2px;
-    }
-    .popover-stat-val {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
+    .popover-stat-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 2px; }
+    .popover-stat-val { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: var(--text-main); }
     .popover-stat-val.pos { color: var(--pos-green); }
     .popover-stat-val.neg { color: #ff6b61; }
     .popover-week {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 9px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(103, 182, 214, 0.16);
-      border-radius: 8px;
-      margin-bottom: 9px;
+      display: flex; justify-content: space-between; align-items: center; padding: 8px 9px;
+      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(103, 182, 214, 0.16);
+      border-radius: 8px; margin-bottom: 9px;
     }
-    .popover-week-label {
-      font-size: 0.66rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
+    .popover-week-label { font-size: 0.66rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
     .popover-dots { display: flex; gap: 5px; }
     .popover-dot {
       width: 11px; height: 11px; border-radius: 50%;
-      background: rgba(147, 176, 201, 0.22);
-      border: 1px solid rgba(147, 176, 201, 0.35);
+      background: rgba(147, 176, 201, 0.22); border: 1px solid rgba(147, 176, 201, 0.35);
     }
-    .popover-dot.hit {
-      background: var(--pos-green);
-      border-color: rgba(0, 200, 83, 0.8);
-      box-shadow: 0 0 6px rgba(0, 200, 83, 0.45);
-    }
-    .popover-dot.miss {
-      background: var(--neg-red);
-      border-color: rgba(255, 59, 48, 0.8);
-    }
-    .popover-dot.frozen {
-      background: #7dd3fc;
-      border-color: #bae6fd;
-      box-shadow: 0 0 6px rgba(125, 211, 252, 0.6);
-    }
-    .popover-footer {
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: var(--text-muted);
-    }
+    .popover-dot.hit { background: var(--pos-green); border-color: rgba(0, 200, 83, 0.8); box-shadow: 0 0 6px rgba(0, 200, 83, 0.45); }
+    .popover-dot.miss { background: var(--neg-red); border-color: rgba(255, 59, 48, 0.8); }
+    .popover-dot.frozen { background: #7dd3fc; border-color: #bae6fd; box-shadow: 0 0 6px rgba(125, 211, 252, 0.6); }
+    .popover-footer { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); }
 
     .streak-badge-chip {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      overflow: hidden;
-      flex-shrink: 0;
-      font-size: 0.85rem;
-      line-height: 1;
+      position: relative; display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; border-radius: 50%; overflow: hidden; flex-shrink: 0; font-size: 0.85rem; line-height: 1;
     }
-    .streak-badge-chip.large {
-      width: 52px;
-      height: 52px;
-      font-size: 1.6rem;
-    }
-    .streak-badge-chip.xlarge {
-      width: 72px;
-      height: 72px;
-      font-size: 2.2rem;
-    }
-    .streak-badge-chip.metal-bronze {
-      background: radial-gradient(circle at 30% 30%, #f0b27a, #b87333 65%, #6e3b12);
-      border: 1px solid #f0b27a;
-    }
-    .streak-badge-chip.metal-silver {
-      background: radial-gradient(circle at 30% 30%, #f8fafc, #b8c4d0 65%, #5b6978);
-      border: 1px solid #e2e8f0;
-    }
-    .streak-badge-chip.metal-gold {
-      background: radial-gradient(circle at 30% 30%, #fff3b0, #f5b942 65%, #9e6b0b);
-      border: 1px solid #ffe082;
-    }
-    .streak-badge-chip.gem-emerald {
-      border-radius: 8px;
-      transform: rotate(45deg) scale(0.84);
-      background: radial-gradient(circle at 30% 30%, #a7f3d0, #10b981 60%, #065f46);
-      border: 1px solid #6ee7b7;
-    }
-    .streak-badge-chip.gem-sapphire {
-      border-radius: 8px;
-      transform: rotate(45deg) scale(0.84);
-      background: radial-gradient(circle at 30% 30%, #bfdbfe, #2563eb 60%, #1e3a8a);
-      border: 1px solid #93c5fd;
-    }
-    .streak-badge-chip.gem-ruby {
-      border-radius: 8px;
-      transform: rotate(45deg) scale(0.84);
-      background: radial-gradient(circle at 30% 30%, #fecdd3, #e11d48 60%, #881337);
-      border: 1px solid #fda4af;
-    }
-    .streak-badge-chip.gem-diamond {
-      border-radius: 8px;
-      transform: rotate(45deg) scale(0.84);
-      background: radial-gradient(circle at 30% 30%, #ffffff, #e0f2fe 50%, #7dd3fc);
-      border: 1px solid #f8fafc;
-    }
-    .streak-badge-chip.astral-star {
-      background: conic-gradient(from 0deg, #ff7eb3, #ffd97d, #6ee7b7, #7dd3fc, #c084fc, #ff7eb3);
-      border: 1px solid #ffffff;
-      animation: astral-spin 6s linear infinite;
-    }
-    .streak-badge-chip.astral-star::before {
-      content: "✦";
-      color: #fff;
-      font-size: 0.9rem;
-      text-shadow: 0 0 8px rgba(255, 255, 255, 0.95);
-      animation: astral-spin-reverse 6s linear infinite;
-    }
+    .streak-badge-chip.large { width: 52px; height: 52px; font-size: 1.6rem; }
+    .streak-badge-chip.xlarge { width: 72px; height: 72px; font-size: 2.2rem; }
+    .streak-badge-chip.metal-bronze { background: radial-gradient(circle at 30% 30%, #f0b27a, #b87333 65%, #6e3b12); border: 1px solid #f0b27a; }
+    .streak-badge-chip.metal-silver { background: radial-gradient(circle at 30% 30%, #f8fafc, #b8c4d0 65%, #5b6978); border: 1px solid #e2e8f0; }
+    .streak-badge-chip.metal-gold { background: radial-gradient(circle at 30% 30%, #fff3b0, #f5b942 65%, #9e6b0b); border: 1px solid #ffe082; }
+    .streak-badge-chip.gem-emerald { border-radius: 8px; transform: rotate(45deg) scale(0.84); background: radial-gradient(circle at 30% 30%, #a7f3d0, #10b981 60%, #065f46); border: 1px solid #6ee7b7; }
+    .streak-badge-chip.gem-sapphire { border-radius: 8px; transform: rotate(45deg) scale(0.84); background: radial-gradient(circle at 30% 30%, #bfdbfe, #2563eb 60%, #1e3a8a); border: 1px solid #93c5fd; }
+    .streak-badge-chip.gem-ruby { border-radius: 8px; transform: rotate(45deg) scale(0.84); background: radial-gradient(circle at 30% 30%, #fecdd3, #e11d48 60%, #881337); border: 1px solid #fda4af; }
+    .streak-badge-chip.gem-diamond { border-radius: 8px; transform: rotate(45deg) scale(0.84); background: radial-gradient(circle at 30% 30%, #ffffff, #e0f2fe 50%, #7dd3fc); border: 1px solid #f8fafc; }
+    .streak-badge-chip.astral-star { background: conic-gradient(from 0deg, #ff7eb3, #ffd97d, #6ee7b7, #7dd3fc, #c084fc, #ff7eb3); border: 1px solid #ffffff; animation: astral-spin 6s linear infinite; }
+    .streak-badge-chip.astral-star::before { content: "✦"; color: #fff; font-size: 0.9rem; text-shadow: 0 0 8px rgba(255, 255, 255, 0.95); animation: astral-spin-reverse 6s linear infinite; }
     .streak-badge-chip.large.astral-star::before { font-size: 1.7rem; }
     .streak-badge-chip.xlarge.astral-star::before { font-size: 2.4rem; }
-
-    .streak-badge-chip.is-glistening {
-      box-shadow: 0 0 12px rgba(255, 255, 255, 0.6), 0 0 18px rgba(245, 185, 66, 0.5);
-    }
+    .streak-badge-chip.is-glistening { box-shadow: 0 0 12px rgba(255, 255, 255, 0.6), 0 0 18px rgba(245, 185, 66, 0.5); }
     .streak-badge-chip.is-glistening::after {
-      content: "";
-      position: absolute;
-      inset: -40%;
+      content: ""; position: absolute; inset: -40%;
       background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.85) 50%, transparent 70%);
-      transform: translateX(-120%) rotate(25deg);
-      animation: badge-sheen 2.4s ease-in-out infinite;
+      transform: translateX(-120%) rotate(25deg); animation: badge-sheen 2.4s ease-in-out infinite;
     }
-    @keyframes badge-sheen {
-      0%, 40% { transform: translateX(-130%) rotate(25deg); }
-      75%, 100% { transform: translateX(130%) rotate(25deg); }
-    }
-    @keyframes astral-spin {
-      from { filter: hue-rotate(0deg); }
-      to { filter: hue-rotate(360deg); }
-    }
-    @keyframes astral-spin-reverse {
-      from { transform: scale(1); }
-      50% { transform: scale(1.18); }
-      to { transform: scale(1); }
-    }
+    @keyframes badge-sheen { 0%, 40% { transform: translateX(-130%) rotate(25deg); } 75%, 100% { transform: translateX(130%) rotate(25deg); } }
+    @keyframes astral-spin { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }
+    @keyframes astral-spin-reverse { from { transform: scale(1); } 50% { transform: scale(1.18); } to { transform: scale(1); } }
 
-    /* ACHIEVEMENTS TROPHY CASE (full card fit + crisp dotted circles & medals on top) */
+    /* ACHIEVEMENTS TROPHY CASE */
     #achievements .full-panel {
       display: flex;
       flex-direction: column;
       padding: 18px 22px 20px;
     }
-
     #achievements .trophy-case-shell {
       position: relative;
+      isolation: isolate;
       display: grid;
       grid-template-columns: 1fr 290px 1fr;
       gap: 20px;
@@ -508,13 +343,11 @@
       aspect-ratio: 16 / 9;
       min-height: 62vh;
     }
-
     #achievements .shelf-column,
     #achievements .center-pedestal-column {
       position: relative;
-      z-index: 2;
+      z-index: 5;
     }
-
     .shelf-column {
       display: flex;
       flex-direction: column;
@@ -526,7 +359,7 @@
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.14em;
-      color: rgba(240, 246, 252, 0.92);
+      color: rgba(240, 246, 252, 0.94);
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
       text-transform: uppercase;
       margin-bottom: -6px;
@@ -542,12 +375,13 @@
     }
     #achievements .award-spot {
       position: relative;
+      z-index: 6;
       width: 68px;
       height: 68px;
       margin: 0 auto;
       border-radius: 50%;
-      border: 2px dashed rgba(186, 230, 253, 0.72);
-      background: rgba(6, 20, 36, 0.28);
+      border: 2px dashed rgba(186, 230, 253, 0.8);
+      background: rgba(6, 20, 36, 0.34);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -557,11 +391,11 @@
     #achievements .award-spot:hover {
       transform: translateY(-3px) scale(1.05);
       border-color: rgba(186, 230, 253, 1);
-      box-shadow: 0 0 18px rgba(92, 200, 255, 0.45);
+      box-shadow: 0 0 18px rgba(92, 200, 255, 0.5);
     }
     #achievements .award-spot.unlocked {
       border: 2px solid #5cc8ff;
-      background: radial-gradient(circle, rgba(92, 200, 255, 0.26) 0%, rgba(7, 22, 38, 0.6) 80%);
+      background: radial-gradient(circle, rgba(92, 200, 255, 0.28) 0%, rgba(7, 22, 38, 0.65) 80%);
       box-shadow: 0 0 18px rgba(92, 200, 255, 0.45);
     }
     .award-spot .spot-label {
@@ -579,7 +413,6 @@
       text-overflow: ellipsis;
       pointer-events: none;
     }
-
     .center-pedestal-column {
       display: flex;
       flex-direction: column;
@@ -599,11 +432,11 @@
     #achievements .award-spot.consecration-spot {
       width: 100px;
       height: 100px;
-      border: 2.5px dashed rgba(245, 185, 66, 0.8);
+      border: 2.5px dashed rgba(245, 185, 66, 0.85);
     }
     #achievements .award-spot.consecration-spot.unlocked {
       border: 2.5px solid #f5b942;
-      box-shadow: 0 0 28px rgba(245, 185, 66, 0.45);
+      box-shadow: 0 0 28px rgba(245, 185, 66, 0.5);
     }
     .pillars-grid {
       display: grid;
@@ -616,57 +449,22 @@
       width: 82px;
       height: 82px;
     }
-    .pillar-spot-icon {
-      font-size: 1.5rem;
-      opacity: 0.65;
-      pointer-events: none;
-    }
-    .spot-placeholder-icon {
-      font-size: 1.25rem;
-      opacity: 0.5;
-      pointer-events: none;
-    }
+    .pillar-spot-icon { font-size: 1.5rem; opacity: 0.72; pointer-events: none; }
+    .spot-placeholder-icon { font-size: 1.25rem; opacity: 0.55; pointer-events: none; }
 
     .award-tooltip {
-      position: fixed;
-      pointer-events: none;
-      display: none;
-      z-index: 300;
-      width: 255px;
-      background: rgba(6, 20, 36, 0.97);
-      border: 1px solid rgba(103, 182, 214, 0.55);
-      border-radius: 10px;
-      padding: 12px 14px;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
-      color: #f0f6fc;
+      position: fixed; pointer-events: none; display: none; z-index: 300; width: 255px;
+      background: rgba(6, 20, 36, 0.97); border: 1px solid rgba(103, 182, 214, 0.55);
+      border-radius: 10px; padding: 12px 14px; backdrop-filter: blur(12px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55); color: #f0f6fc;
     }
-    .award-tooltip-title {
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-bottom: 3px;
-      color: #f0f6fc;
-    }
-    .award-tooltip-tier {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: #5cc8ff;
-      margin-bottom: 7px;
-    }
-    .award-tooltip-next {
-      font-size: 0.76rem;
-      line-height: 1.45;
-      color: #93b0c9;
-      padding-top: 7px;
-      border-top: 1px solid rgba(103, 182, 214, 0.18);
-    }
+    .award-tooltip-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 3px; color: #f0f6fc; }
+    .award-tooltip-tier { font-family: var(--font-mono); font-size: 0.72rem; color: #5cc8ff; margin-bottom: 7px; }
+    .award-tooltip-next { font-size: 0.76rem; line-height: 1.45; color: #93b0c9; padding-top: 7px; border-top: 1px solid rgba(103, 182, 214, 0.18); }
     .award-tooltip-next strong { color: #f0f6fc; }
 
     .sub-card { flex: 1; display: flex; flex-direction: column; }
-    .alert-card {
-      background: var(--neg-bg); border-color: var(--neg-border);
-      padding: 14px 16px; flex-shrink: 0;
-    }
+    .alert-card { background: var(--neg-bg); border-color: var(--neg-border); padding: 14px 16px; flex-shrink: 0; }
     .alert-title { font-size: 0.84rem; font-weight: 700; color: #ff6b61; margin-bottom: 6px; }
     .placeholder-text { color: var(--text-muted); font-size: 0.86rem; line-height: 1.5; }
 
@@ -674,8 +472,7 @@
     .habit-card {
       position: relative; padding: 12px 14px; border-radius: 8px;
       border: 1px solid var(--glass-border); background: var(--glass-bg-inner);
-      display: flex; flex-direction: column; gap: 6px;
-      transition: border-color 0.15s ease;
+      display: flex; flex-direction: column; gap: 6px; transition: border-color 0.15s ease;
     }
     .habit-card:hover { border-color: rgba(92, 200, 255, 0.55); }
     .habit-card.pillar-physical { background: rgba(255, 183, 128, 0.12); border-color: rgba(255, 183, 128, 0.35); }
@@ -683,41 +480,18 @@
     .habit-card.pillar-social { background: rgba(135, 206, 250, 0.12); border-color: rgba(135, 206, 250, 0.35); }
     .habit-card.pillar-intellectual { background: rgba(166, 227, 161, 0.12); border-color: rgba(166, 227, 161, 0.35); }
 
-    .habit-card-actions {
-      position: absolute; top: 9px; right: 10px;
-      display: flex; align-items: center; gap: 6px;
-    }
+    .habit-card-actions { position: absolute; top: 9px; right: 10px; display: flex; align-items: center; gap: 6px; }
     .habit-edit-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--glass-border);
-      color: var(--text-muted);
-      border-radius: 5px;
-      padding: 2px 6px;
-      font-size: 0.72rem;
-      line-height: 1.2;
-      cursor: pointer;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid var(--glass-border); color: var(--text-muted);
+      border-radius: 5px; padding: 2px 6px; font-size: 0.72rem; line-height: 1.2; cursor: pointer;
     }
-    .habit-edit-btn:hover {
-      color: var(--text-main);
-      background: rgba(92, 200, 255, 0.22);
-      border-color: rgba(92, 200, 255, 0.5);
-    }
+    .habit-edit-btn:hover { color: var(--text-main); background: rgba(92, 200, 255, 0.22); border-color: rgba(92, 200, 255, 0.5); }
     .habit-pillar-icon { font-size: 0.95rem; opacity: 0.9; line-height: 1; }
-
-    .habit-card-title {
-      font-size: 0.92rem; font-weight: 700; padding-right: 56px; color: var(--text-main);
-      display: flex; align-items: center; gap: 7px;
-    }
-    .habit-color-dot {
-      width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-    }
+    .habit-card-title { font-size: 0.92rem; font-weight: 700; padding-right: 56px; color: var(--text-main); display: flex; align-items: center; gap: 7px; }
+    .habit-color-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.35); }
     .habit-card-meta { font-size: 0.78rem; color: var(--text-muted); }
 
-    .progress-track {
-      width: 100%; height: 6px; border-radius: 99px;
-      background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-top: 2px;
-    }
+    .progress-track { width: 100%; height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-top: 2px; }
     .progress-fill { height: 100%; background: var(--pos-green); transition: width 0.25s ease; }
     .progress-fill.neg { background: var(--neg-red); }
 
@@ -727,19 +501,13 @@
       border: 1px solid var(--glass-border); background: rgba(4, 14, 24, 0.65);
       color: var(--text-main); font-family: var(--font-mono); font-size: 0.8rem; text-align: center;
     }
-    .log-btn {
-      padding: 6px 9px; border: none; border-radius: 6px;
-      background: var(--pos-green); color: #06182c; font-weight: 700; font-size: 0.78rem; cursor: pointer;
-    }
+    .log-btn { padding: 6px 9px; border: none; border-radius: 6px; background: var(--pos-green); color: #06182c; font-weight: 700; font-size: 0.78rem; cursor: pointer; }
     .log-btn.sub { background: rgba(255, 255, 255, 0.14); color: var(--text-main); border: 1px solid var(--glass-border); }
     .log-btn.set { background: rgba(92, 200, 255, 0.25); color: var(--text-main); border: 1px solid rgba(92, 200, 255, 0.5); }
     .log-btn.neg { background: var(--neg-red); color: #fff; }
     .log-btn:hover { filter: brightness(1.1); }
 
-    .habit-card-footer {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-top: 2px; font-family: var(--font-mono); font-size: 0.76rem;
-    }
+    .habit-card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 2px; font-family: var(--font-mono); font-size: 0.76rem; }
     .habit-points-badge { font-weight: 700; color: var(--pos-green); }
     .habit-points-badge.neg { color: var(--neg-red); }
 
@@ -757,87 +525,38 @@
       gap: 12px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--glass-border);
     }
     .store-wallet { display: flex; gap: 10px; flex-wrap: wrap; }
-    .store-section-title {
-      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em;
-      color: var(--text-muted); text-transform: uppercase; margin: 18px 0 10px;
-    }
-    .store-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 12px;
-    }
+    .store-section-title { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; color: var(--text-muted); text-transform: uppercase; margin: 18px 0 10px; }
+    .store-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
     .store-card {
-      background: var(--glass-bg-inner);
-      border: 1px solid var(--glass-border);
-      border-radius: 10px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
+      background: var(--glass-bg-inner); border: 1px solid var(--glass-border);
+      border-radius: 10px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
-    .store-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(92, 200, 255, 0.45);
-    }
+    .store-card:hover { transform: translateY(-2px); border-color: rgba(92, 200, 255, 0.45); }
     .store-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .store-icon { font-size: 1.5rem; line-height: 1; }
-    .store-badge {
-      font-family: var(--font-mono); font-size: 0.7rem; padding: 3px 8px;
-      border-radius: 99px; background: rgba(92, 200, 255, 0.14);
-      border: 1px solid rgba(92, 200, 255, 0.35); color: var(--pillar-spiritual);
-    }
+    .store-badge { font-family: var(--font-mono); font-size: 0.7rem; padding: 3px 8px; border-radius: 99px; background: rgba(92, 200, 255, 0.14); border: 1px solid rgba(92, 200, 255, 0.35); color: var(--pillar-spiritual); }
     .store-card h3 { font-size: 0.96rem; color: var(--text-main); margin-bottom: 4px; }
     .store-card p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.45; }
     .buy-btn {
       width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--pos-border);
-      background: var(--pos-bg); color: var(--pos-green);
-      font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700;
+      background: var(--pos-bg); color: var(--pos-green); font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700;
       cursor: pointer; transition: background 0.15s ease, color 0.15s ease;
     }
     .buy-btn:hover:not(:disabled) { background: var(--pos-green); color: #06182c; }
-    .buy-btn:disabled {
-      opacity: 0.45; cursor: not-allowed;
-      border-color: var(--glass-border); color: var(--text-muted); background: rgba(255, 255, 255, 0.04);
-    }
-    .buy-btn.equip {
-      border-color: rgba(92, 200, 255, 0.5); color: var(--pillar-spiritual);
-      background: rgba(92, 200, 255, 0.14);
-    }
-    .buy-btn.equipped {
-      border-color: var(--glass-border); color: var(--text-main);
-      background: rgba(255, 255, 255, 0.08); cursor: default;
-    }
-    .store-toast {
-      margin-top: 12px; font-family: var(--font-mono); font-size: 0.8rem;
-      color: var(--pos-green); min-height: 1.2em;
-    }
+    .buy-btn:disabled { opacity: 0.45; cursor: not-allowed; border-color: var(--glass-border); color: var(--text-muted); background: rgba(255, 255, 255, 0.04); }
+    .buy-btn.equip { border-color: rgba(92, 200, 255, 0.5); color: var(--pillar-spiritual); background: rgba(92, 200, 255, 0.14); }
+    .buy-btn.equipped { border-color: var(--glass-border); color: var(--text-main); background: rgba(255, 255, 255, 0.08); cursor: default; }
+    .store-toast { margin-top: 12px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--pos-green); min-height: 1.2em; }
 
     .settings-card {
-      margin-top: 16px;
-      background: var(--neg-bg);
-      border: 1px solid var(--neg-border);
-      border-radius: 10px;
-      padding: 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      max-width: 680px;
+      margin-top: 16px; background: var(--neg-bg); border: 1px solid var(--neg-border);
+      border-radius: 10px; padding: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; max-width: 680px;
     }
     .settings-card h3 { font-size: 0.96rem; color: #ff6b61; margin-bottom: 4px; }
     .restart-btn {
-      padding: 10px 18px;
-      border-radius: 8px;
-      border: 1px solid var(--neg-border);
-      background: rgba(255, 59, 48, 0.2);
-      color: #ff8a82;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
+      padding: 10px 18px; border-radius: 8px; border: 1px solid var(--neg-border);
+      background: rgba(255, 59, 48, 0.2); color: #ff8a82; font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; cursor: pointer;
     }
     .restart-btn:hover { background: var(--neg-red); color: #fff; }
 
@@ -849,8 +568,7 @@
     .modal-overlay.open { display: flex; }
     .modal-card {
       width: 100%; max-width: 440px; background: #0b2239;
-      border: 1px solid var(--glass-border); border-radius: 12px;
-      padding: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--glass-border); border-radius: 12px; padding: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
     .modal-form { display: flex; flex-direction: column; gap: 12px; }
     .form-group { display: flex; flex-direction: column; gap: 5px; flex: 1; }
@@ -858,71 +576,34 @@
     .form-group label { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
     .form-group input, .form-group select {
       padding: 8px 10px; border-radius: 6px; border: 1px solid var(--glass-border);
-      background: var(--glass-bg-inner); color: var(--text-main);
-      font-family: var(--font-ui); font-size: 0.88rem; outline: none;
+      background: var(--glass-bg-inner); color: var(--text-main); font-family: var(--font-ui); font-size: 0.88rem; outline: none;
     }
-    .form-group input[type="color"] {
-      padding: 2px 4px; height: 37px; width: 100%; cursor: pointer;
-    }
+    .form-group input[type="color"] { padding: 2px 4px; height: 37px; width: 100%; cursor: pointer; }
     .form-group input:focus, .form-group select:focus { border-color: var(--pillar-spiritual); }
-    .sliders-box {
-      background: var(--glass-bg-inner); border: 1px solid var(--glass-border);
-      border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 10px;
-    }
+    .sliders-box { background: var(--glass-bg-inner); border: 1px solid var(--glass-border); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
     .slider-group { display: flex; flex-direction: column; gap: 4px; }
     .slider-label { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-muted); }
     .slider-val { font-family: var(--font-mono); color: var(--text-main); font-weight: 700; }
     .sliders-box input[type="range"] { width: 100%; accent-color: var(--pillar-spiritual); cursor: pointer; }
-    .weight-summary {
-      display: flex; justify-content: space-between; align-items: center;
-      padding-top: 8px; border-top: 1px solid var(--glass-border); font-size: 0.85rem;
-    }
+    .weight-summary { display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px solid var(--glass-border); font-size: 0.85rem; }
     .weight-summary strong { font-family: var(--font-mono); color: var(--pos-green); }
     .modal-actions { display: flex; gap: 10px; margin-top: 4px; }
-    .submit-btn {
-      flex: 1; padding: 10px; border: none; border-radius: 8px;
-      background: var(--pos-green); color: #06182c; font-weight: 700;
-      font-size: 0.9rem; cursor: pointer;
-    }
+    .submit-btn { flex: 1; padding: 10px; border: none; border-radius: 8px; background: var(--pos-green); color: #06182c; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
     .submit-btn:hover { filter: brightness(1.08); }
-    .delete-btn {
-      display: none; padding: 10px 14px; border: 1px solid var(--neg-border); border-radius: 8px;
-      background: var(--neg-bg); color: #ff6b61; font-weight: 700;
-      font-size: 0.85rem; cursor: pointer;
-    }
+    .delete-btn { display: none; padding: 10px 14px; border: 1px solid var(--neg-border); border-radius: 8px; background: var(--neg-bg); color: #ff6b61; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
     .delete-btn:hover { background: var(--neg-red); color: #fff; }
-    .confirm-no-btn {
-      flex: 1; padding: 10px; border-radius: 8px;
-      border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.08);
-      color: var(--text-main); font-weight: 700; font-size: 0.9rem; cursor: pointer;
-    }
+    .confirm-no-btn { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.08); color: var(--text-main); font-weight: 700; font-size: 0.9rem; cursor: pointer; }
     .confirm-no-btn:hover { background: rgba(255, 255, 255, 0.16); }
-    .confirm-yes-btn {
-      flex: 1; padding: 10px; border-radius: 8px;
-      border: 1px solid var(--neg-border); background: var(--neg-red);
-      color: #fff; font-weight: 700; font-size: 0.9rem; cursor: pointer;
-    }
+    .confirm-yes-btn { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid var(--neg-border); background: var(--neg-red); color: #fff; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
     .confirm-yes-btn:hover { filter: brightness(1.1); }
 
     .flying-coin {
-      position: fixed;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
+      position: fixed; width: 14px; height: 14px; border-radius: 50%;
       background: radial-gradient(circle at 35% 35%, #fff3b0 0%, #f5b942 45%, #b87d14 100%);
-      border: 1px solid #ffd97d;
-      box-shadow: 0 0 10px rgba(245, 185, 66, 0.75);
-      pointer-events: none;
-      z-index: 9999;
-      transform: translate(-50%, -50%);
+      border: 1px solid #ffd97d; box-shadow: 0 0 10px rgba(245, 185, 66, 0.75);
+      pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
     }
-
-    @keyframes counter-pop {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.16); filter: brightness(1.3); }
-      100% { transform: scale(1); }
-    }
-
+    @keyframes counter-pop { 0% { transform: scale(1); } 50% { transform: scale(1.16); filter: brightness(1.3); } 100% { transform: scale(1); } }
     .ticker-pop { animation: counter-pop 0.18s ease-out; }
 
     @media (max-width: 1180px) {
@@ -978,12 +659,10 @@
               <h2>Habits &amp; Polarity Tickers</h2>
               <button type="button" class="icon-btn" id="add-habit-btn" title="Add Habit">+</button>
             </div>
-
             <div class="date-bar">
               <label for="active-date">LOGGING DATE</label>
               <input type="date" id="active-date" class="date-input" />
             </div>
-
             <div id="habits-list" class="habits-list"></div>
           </aside>
 
@@ -1005,23 +684,17 @@
 
           <aside class="col-side col-right-stack">
             <div class="panel-card sub-card">
-              <div class="panel-header">
-                <h2>GOAL OVERVIEW</h2>
-              </div>
+              <div class="panel-header"><h2>GOAL OVERVIEW</h2></div>
               <div id="goal-overview" class="overview-list"></div>
             </div>
-
             <div class="panel-card alert-card">
               <div class="alert-title">▲ Daily Bonus / Alert</div>
               <p class="placeholder-text" id="daily-alert-text">
                 Select a date to log or edit your habits (up to 30 days back).
               </p>
             </div>
-
             <div class="panel-card sub-card">
-              <div class="panel-header">
-                <h2 id="scorecard-heading">Daily Scorecard</h2>
-              </div>
+              <div class="panel-header"><h2 id="scorecard-heading">Daily Scorecard</h2></div>
               <div id="momentum-scorecard" class="scorecard-list"></div>
             </div>
           </aside>
@@ -1065,7 +738,6 @@
               </div>
             </div>
           </div>
-
           <div class="trophy-case-shell" id="trophy-case-shell"></div>
         </div>
       </section>
@@ -1092,13 +764,10 @@
               </div>
             </div>
           </div>
-
           <div class="store-section-title">Progression &amp; Boosts</div>
           <div class="store-grid" id="store-upgrades-grid"></div>
-
           <div class="store-section-title">Cosmetic Themes</div>
           <div class="store-grid" id="store-themes-grid"></div>
-
           <div class="store-toast" id="store-toast"></div>
         </div>
       </section>
@@ -1107,7 +776,6 @@
         <div class="panel-card full-panel">
           <h2>SETTINGS</h2>
           <p class="placeholder-text">Manage your saved progress and app preferences.</p>
-
           <div class="settings-card">
             <div>
               <h3>Restart Progress</h3>
@@ -1131,13 +799,11 @@
         <h2 id="modal-title">Add New Habit</h2>
         <button type="button" class="icon-btn" id="close-modal-btn" title="Close">&times;</button>
       </div>
-
       <form id="habit-form" class="modal-form">
         <div class="form-group">
           <label for="habit-name">Habit Name</label>
           <input type="text" id="habit-name" placeholder="e.g. Pray" required />
         </div>
-
         <div class="form-row">
           <div class="form-group">
             <label for="habit-polarity">Type</label>
@@ -1160,7 +826,6 @@
             <input type="color" id="habit-color" value="#ffb780" />
           </div>
         </div>
-
         <div class="form-row">
           <div class="form-group">
             <label for="habit-unit">Tracking By</label>
@@ -1171,7 +836,6 @@
             <input type="number" id="habit-goal" min="1" step="any" placeholder="e.g. 1" required />
           </div>
         </div>
-
         <div class="sliders-box">
           <div class="slider-group">
             <div class="slider-label">
@@ -1199,7 +863,6 @@
             <strong id="weight-total">9 pts</strong>
           </div>
         </div>
-
         <div class="modal-actions">
           <button type="button" class="delete-btn" id="delete-habit-btn">Delete</button>
           <button type="submit" class="submit-btn" id="submit-habit-btn">Save Habit</button>
@@ -1238,28 +901,14 @@
         dailyLogs: {},
         frozenDates: [],
         achievements: [],
-        inventory: {
-          streakFreezes: 0,
-          pointMultipliers: 0
-        },
+        inventory: { streakFreezes: 0, pointMultipliers: 0 },
         unlockedThemes: ["navy"],
         activeTheme: "navy"
       };
     }
 
-    const PILLAR_ICONS = {
-      physical: "🏋️",
-      spiritual: "✦",
-      social: "◈",
-      intellectual: "📖"
-    };
-
-    const PILLAR_DEFAULT_HEX = {
-      physical: "#ffb780",
-      spiritual: "#cba6f7",
-      social: "#87cefa",
-      intellectual: "#a6e3a1"
-    };
+    const PILLAR_ICONS = { physical: "🏋️", spiritual: "✦", social: "◈", intellectual: "📖" };
+    const PILLAR_DEFAULT_HEX = { physical: "#ffb780", spiritual: "#cba6f7", social: "#87cefa", intellectual: "#a6e3a1" };
 
     const STREAK_BADGE_TIERS = [
       { days: 7,   name: "Bronze Medal",          cls: "metal-bronze",  icon: "🥉" },
@@ -1293,19 +942,12 @@
 
     function renderBadgeChipHtml(tier, isGlistening = false, sizeClass = "") {
       if (!tier) return "";
-      const classes = [
-        "streak-badge-chip",
-        tier.cls,
-        isGlistening ? "is-glistening" : "",
-        sizeClass
-      ].filter(Boolean).join(" ");
+      const classes = ["streak-badge-chip", tier.cls, isGlistening ? "is-glistening" : "", sizeClass].filter(Boolean).join(" ");
       return `<span class="${classes}">${tier.icon}</span>`;
     }
 
     function hexToRgba(hex, alpha) {
-      if (!hex || typeof hex !== "string" || !hex.startsWith("#") || hex.length !== 7) {
-        return `rgba(255, 255, 255, ${alpha})`;
-      }
+      if (!hex || typeof hex !== "string" || !hex.startsWith("#") || hex.length !== 7) return `rgba(255, 255, 255, ${alpha})`;
       const r = parseInt(hex.slice(1, 3), 16);
       const g = parseInt(hex.slice(3, 5), 16);
       const b = parseInt(hex.slice(5, 7), 16);
@@ -1339,8 +981,7 @@
     }
 
     function formatShortDate(dateKey) {
-      const dt = parseDateKey(dateKey);
-      return dt.toLocaleDateString([], { month: "short", day: "numeric" });
+      return parseDateKey(dateKey).toLocaleDateString([], { month: "short", day: "numeric" });
     }
 
     function getTodayKey() { return toDateKey(new Date()); }
@@ -1384,11 +1025,8 @@
     }
 
     function saveState(state) {
-      try {
-        localStorage.setItem("consecrated_state", JSON.stringify(state));
-      } catch (err) {
-        console.warn("Could not save state:", err);
-      }
+      try { localStorage.setItem("consecrated_state", JSON.stringify(state)); }
+      catch (err) { console.warn("Could not save state:", err); }
     }
 
     let appState = loadState();
@@ -1401,9 +1039,7 @@
 
     function applyTheme(themeId) {
       document.body.classList.remove("theme-daylight", "theme-emerald", "theme-amethyst", "theme-gold");
-      if (themeId && themeId !== "navy") {
-        document.body.classList.add(`theme-${themeId}`);
-      }
+      if (themeId && themeId !== "navy") document.body.classList.add(`theme-${themeId}`);
     }
 
     function getHabitValue(dateKey, habitId) {
@@ -1411,9 +1047,7 @@
     }
 
     function getHabitPointsForDay(habit, value) {
-      if (habit.polarity === "positive") {
-        return value >= habit.goal ? (Number(habit.points) || 0) : 0;
-      }
+      if (habit.polarity === "positive") return value >= habit.goal ? (Number(habit.points) || 0) : 0;
       return value > 0 ? -(Number(habit.points) || 0) : 0;
     }
 
@@ -1421,8 +1055,7 @@
       let earned = appState.bonusPointsEarned || 0;
       Object.keys(appState.dailyLogs).forEach((dateKey) => {
         appState.habits.forEach((habit) => {
-          const val = getHabitValue(dateKey, habit.id);
-          const pts = getHabitPointsForDay(habit, val);
+          const pts = getHabitPointsForDay(habit, getHabitValue(dateKey, habit.id));
           if (pts > 0) earned += pts;
         });
       });
@@ -1433,8 +1066,7 @@
       let earned = appState.bonusPointsEarned || 0;
       Object.keys(appState.dailyLogs).forEach((dateKey) => {
         appState.habits.forEach((habit) => {
-          const val = getHabitValue(dateKey, habit.id);
-          earned += getHabitPointsForDay(habit, val);
+          earned += getHabitPointsForDay(habit, getHabitValue(dateKey, habit.id));
         });
       });
       appState.totalPoints = Math.max(0, earned - (appState.totalSpent || 0));
@@ -1484,12 +1116,11 @@
       dayKeys.forEach((key) => {
         const val = getHabitValue(key, habit.id);
         const met = isNeg ? val === 0 : val >= habit.goal;
-        const isFrozen = frozenSet.has(key);
         if (met) {
           daysMet += 1;
           runningStreak += 1;
           if (runningStreak > bestStreak) bestStreak = runningStreak;
-        } else if (!isFrozen) {
+        } else if (!frozenSet.has(key)) {
           runningStreak = 0;
         }
       });
@@ -1499,16 +1130,10 @@
         const key = dayKeys[i];
         const val = getHabitValue(key, habit.id);
         const met = isNeg ? val === 0 : val >= habit.goal;
-        const isFrozen = frozenSet.has(key);
-        if (met) {
-          currentStreak += 1;
-        } else if (isFrozen) {
-          continue;
-        } else if (i === dayKeys.length - 1 && !isNeg) {
-          continue;
-        } else {
-          break;
-        }
+        if (met) currentStreak += 1;
+        else if (frozenSet.has(key)) continue;
+        else if (i === dayKeys.length - 1 && !isNeg) continue;
+        else break;
       }
 
       const last7 = [];
@@ -1517,47 +1142,34 @@
         d.setDate(todayDate.getDate() - i);
         const key = toDateKey(d);
         const val = getHabitValue(key, habit.id);
-        const hasLog = val > 0;
-        if (frozenSet.has(key)) {
-          last7.push({ key, status: "frozen" });
-        } else if (isNeg) {
-          last7.push({ key, status: hasLog ? "miss" : (d >= startDate ? "hit" : "none") });
-        } else {
-          last7.push({ key, status: val >= habit.goal ? "hit" : (hasLog || (d < todayDate && d >= startDate) ? "miss" : "none") });
-        }
+        if (frozenSet.has(key)) last7.push({ key, status: "frozen" });
+        else if (isNeg) last7.push({ key, status: val > 0 ? "miss" : (d >= startDate ? "hit" : "none") });
+        else last7.push({ key, status: val >= habit.goal ? "hit" : (val > 0 || (d < todayDate && d >= startDate) ? "miss" : "none") });
       }
 
-      const completionPct = Math.round((daysMet / totalDays) * 100);
-      const dailyAvg = Number((totalLoggedSum / totalDays).toFixed(1));
       const badgeTier = getHighestBadgeTier(bestStreak);
-      const isGlistening = Boolean(badgeTier && currentStreak >= bestStreak && bestStreak > 0);
-
       return {
         currentStreak,
         bestStreak,
-        completionPct,
+        completionPct: Math.round((daysMet / totalDays) * 100),
         daysMet,
         totalDays,
         totalPoints,
-        dailyAvg,
+        dailyAvg: Number((totalLoggedSum / totalDays).toFixed(1)),
         startKey,
         lastLoggedKey,
         last7,
         badgeTier,
-        isGlistening
+        isGlistening: Boolean(badgeTier && currentStreak >= bestStreak && bestStreak > 0)
       };
     }
 
     function computePillarStats(pillar) {
       const pHabits = appState.habits.filter((h) => h.pillar === pillar);
-      if (pHabits.length === 0) {
-        return { hasHabits: false, bestStreak: 0, currentStreak: 0, badgeTier: null, isGlistening: false };
-      }
+      if (pHabits.length === 0) return { hasHabits: false, bestStreak: 0, currentStreak: 0, badgeTier: null, isGlistening: false };
 
-      const todayKey = getTodayKey();
-      const todayDate = parseDateKey(todayKey);
+      const todayDate = parseDateKey(getTodayKey());
       const frozenSet = new Set(appState.frozenDates || []);
-
       let startDate = new Date(todayDate);
       pHabits.forEach((h) => {
         const d = h.createdAt ? parseDateKey(h.createdAt) : new Date(todayDate);
@@ -1575,8 +1187,7 @@
         cur.setDate(cur.getDate() + 1);
       }
 
-      let bestStreak = 0;
-      let running = 0;
+      let bestStreak = 0, running = 0;
       dayKeys.forEach((key) => {
         const allMet = pHabits.every((h) => {
           const v = getHabitValue(key, h.id);
@@ -1585,9 +1196,7 @@
         if (allMet) {
           running += 1;
           if (running > bestStreak) bestStreak = running;
-        } else if (!frozenSet.has(key)) {
-          running = 0;
-        }
+        } else if (!frozenSet.has(key)) running = 0;
       });
 
       let currentStreak = 0;
@@ -1604,8 +1213,7 @@
       }
 
       const badgeTier = getHighestBadgeTier(bestStreak);
-      const isGlistening = Boolean(badgeTier && currentStreak >= bestStreak && bestStreak > 0);
-      return { hasHabits: true, bestStreak, currentStreak, badgeTier, isGlistening };
+      return { hasHabits: true, bestStreak, currentStreak, badgeTier, isGlistening: Boolean(badgeTier && currentStreak >= bestStreak && bestStreak > 0) };
     }
 
     function computeRightShelfAchievements() {
@@ -1620,89 +1228,72 @@
       ];
       let arIdx = -1;
       allRounderTiers.forEach((req, idx) => {
-        const qualifying = statsList.filter((x) => x.s.bestStreak >= req.streak).length;
-        if (qualifying >= req.habits) arIdx = idx;
+        if (statsList.filter((x) => x.s.bestStreak >= req.streak).length >= req.habits) arIdx = idx;
       });
       const arNext = allRounderTiers[arIdx + 1];
 
       const shadowBest = negStats.reduce((m, x) => Math.max(m, x.s.bestStreak), 0);
       const shadowThresholds = [7, 30, 60, 90, 120, 150, 180, 365];
       const shIdx = getTierIndexByValue(shadowBest, shadowThresholds);
-      const shNext = shadowThresholds[shIdx + 1];
 
       let perfBest = 0, perfRun = 0;
       const logDates = Object.keys(appState.dailyLogs).sort();
       if (logDates.length > 0 && appState.habits.length > 0) {
-        const dStart = parseDateKey(logDates[0]);
         const dEnd = parseDateKey(getTodayKey());
-        const c = new Date(dStart);
+        const c = parseDateKey(logDates[0]);
         let guard = 0;
         while (c <= dEnd && guard < 2000) {
           guard += 1;
-          const k = toDateKey(c);
-          if (getDayPercent(k) >= 100) {
+          if (getDayPercent(toDateKey(c)) >= 100) {
             perfRun += 1;
             if (perfRun > perfBest) perfBest = perfRun;
-          } else {
-            perfRun = 0;
-          }
+          } else perfRun = 0;
           c.setDate(c.getDate() + 1);
         }
       }
       const perfThresholds = [3, 7, 14, 30, 60, 90, 180, 365];
       const pfIdx = getTierIndexByValue(perfBest, perfThresholds);
-      const pfNext = perfThresholds[pfIdx + 1];
 
       const lifetimePts = getLifetimeEarnedPoints();
       const ptThresholds = [100, 250, 500, 1000, 2500, 5000, 10000, 25000];
       const ptIdx = getTierIndexByValue(lifetimePts, ptThresholds);
-      const ptNext = ptThresholds[ptIdx + 1];
 
       let overDays = 0;
       Object.keys(appState.dailyLogs).forEach((k) => {
-        const anyOver = appState.habits.some((h) => h.goal > 0 && (getHabitValue(k, h.id) / h.goal) >= 1.5);
-        if (anyOver) overDays += 1;
+        if (appState.habits.some((h) => h.goal > 0 && (getHabitValue(k, h.id) / h.goal) >= 1.5)) overDays += 1;
       });
       const overThresholds = [1, 5, 15, 30, 60, 100, 150, 250];
       const ovIdx = getTierIndexByValue(overDays, overThresholds);
-      const ovNext = overThresholds[ovIdx + 1];
 
       const comebackCount = statsList.filter((x) => x.s.bestStreak >= 7 && x.s.totalDays > x.s.bestStreak + 1).length;
       const cbThresholds = [1, 2, 3, 5, 7, 10, 15, 20];
       const cbIdx = getTierIndexByValue(comebackCount, cbThresholds);
-      const cbNext = cbThresholds[cbIdx + 1];
 
       const purchases = appState.storePurchases || 0;
       const colThresholds = [1, 3, 5, 8, 12, 18, 25, 40];
       const colIdx = getTierIndexByValue(purchases, colThresholds);
-      const colNext = colThresholds[colIdx + 1];
 
       const archBest = highWeightStats.reduce((m, x) => Math.max(m, x.s.bestStreak), 0);
       const archThresholds = [3, 7, 14, 30, 60, 90, 180, 365];
       const arcIdx = getTierIndexByValue(archBest, archThresholds);
-      const arcNext = archThresholds[arcIdx + 1];
 
       const backlogged = (appState.backloggedDays || []).length;
       const ttThresholds = [3, 7, 14, 30, 60, 90, 120, 180];
       const ttIdx = getTierIndexByValue(backlogged, ttThresholds);
-      const ttNext = ttThresholds[ttIdx + 1];
 
       const ironBest = (appState.frozenDates || []).length === 0
         ? statsList.reduce((m, x) => Math.max(m, x.s.bestStreak), 0)
         : 0;
       const ironThresholds = [7, 30, 60, 90, 120, 150, 180, 365];
       const irIdx = getTierIndexByValue(ironBest, ironThresholds);
-      const irNext = ironThresholds[irIdx + 1];
 
       const multUsed = appState.multipliersUsed || 0;
       const mmThresholds = [1, 3, 5, 10, 15, 25, 40, 60];
       const mmIdx = getTierIndexByValue(multUsed, mmThresholds);
-      const mmNext = mmThresholds[mmIdx + 1];
 
       const weekendCount = 0;
       const wkThresholds = [2, 4, 8, 12, 18, 26, 36, 52];
       const wkIdx = getTierIndexByValue(weekendCount, wkThresholds);
-      const wkNext = wkThresholds[wkIdx + 1];
 
       const makeItem = (title, icon, tierIdx, progressText, nextText) => ({
         title,
@@ -1711,34 +1302,22 @@
         tierLabel: tierIdx >= 0 ? STREAK_BADGE_TIERS[tierIdx].name : "Locked (Not Yet Earned)",
         nextHtml: tierIdx >= 7
           ? `<strong>Maxed Out!</strong> You've earned the Prismatic Astral Star.`
-          : `<strong>Next (${STREAK_BADGE_TIERS[tierIdx + 1].name}):</strong> ${nextText}<br/><span style="opacity:0.8;">Current: ${progressText}</span>`
+          : `<strong>Next (${STREAK_BADGE_TIERS[tierIdx + 1]?.name || "Next Tier"}):</strong> ${nextText}<br/><span style="opacity:0.8;">Current: ${progressText}</span>`
       });
 
       return [
-        makeItem("The All-Rounder", "🌐", arIdx,
-          "See habit streaks", arNext ? `${arNext.streak}-day streak across ${arNext.habits} habits` : ""),
-        makeItem("Shadow Slayer", "🛡️", shIdx,
-          `${shadowBest} days`, `${shNext}-day streak avoiding a negative habit`),
-        makeItem("The Perfectionist", "💯", pfIdx,
-          `${perfBest} days`, `${pfNext} consecutive days at 100%+ overall goal`),
-        makeItem("Point Tycoon", "💰", ptIdx,
-          `${lifetimePts} lifetime pts`, `${ptNext} lifetime points earned`),
-        makeItem("The Overachiever", "🚀", ovIdx,
-          `${overDays} days`, `${ovNext} days hitting 150%+ on a habit`),
-        makeItem("Comeback Kid", "🔁", cbIdx,
-          `${comebackCount} comeback${comebackCount === 1 ? "" : "s"}`, `${cbNext} habit comebacks (7d streak after a miss)`),
-        makeItem("The Collector", "🛍️", colIdx,
-          `${purchases} purchase${purchases === 1 ? "" : "s"}`, `${colNext} total Store purchases`),
-        makeItem("The Architect", "🏛️", arcIdx,
-          `${archBest} days`, `${arcNext}-day streak on a high-weight (12–15 pt) habit`),
-        makeItem("The Time Traveler", "⏳", ttIdx,
-          `${backlogged} past days`, `${ttNext} past dates logged via date picker`),
-        makeItem("The Ironclad", "⛓️", irIdx,
-          `${ironBest} days`, `${ironNext}-day streak with 0 freezes used`),
-        makeItem("Multiplier Master", "⚡", mmIdx,
-          `${multUsed} used`, `${mmNext} total 2× Multipliers used`),
-        makeItem("Weekend Warrior", "📅", wkIdx,
-          `${weekendCount} weekends`, `${wkNext} consecutive weekends at 80%+ goal`)
+        makeItem("The All-Rounder", "🌐", arIdx, "See habit streaks", arNext ? `${arNext.streak}-day streak across ${arNext.habits} habits` : ""),
+        makeItem("Shadow Slayer", "🛡️", shIdx, `${shadowBest} days`, `${shadowThresholds[shIdx + 1] || 365}-day streak avoiding a negative habit`),
+        makeItem("The Perfectionist", "💯", pfIdx, `${perfBest} days`, `${perfThresholds[pfIdx + 1] || 365} consecutive days at 100%+ overall goal`),
+        makeItem("Point Tycoon", "💰", ptIdx, `${lifetimePts} lifetime pts`, `${ptThresholds[ptIdx + 1] || 25000} lifetime points earned`),
+        makeItem("The Overachiever", "🚀", ovIdx, `${overDays} days`, `${overThresholds[ovIdx + 1] || 250} days hitting 150%+ on a habit`),
+        makeItem("Comeback Kid", "🔁", cbIdx, `${comebackCount} comeback${comebackCount === 1 ? "" : "s"}`, `${cbThresholds[cbIdx + 1] || 20} habit comebacks (7d streak after a miss)`),
+        makeItem("The Collector", "🛍️", colIdx, `${purchases} purchase${purchases === 1 ? "" : "s"}`, `${colThresholds[colIdx + 1] || 40} total Store purchases`),
+        makeItem("The Architect", "🏛️", arcIdx, `${archBest} days`, `${archThresholds[arcIdx + 1] || 365}-day streak on a high-weight (12–15 pt) habit`),
+        makeItem("The Time Traveler", "⏳", ttIdx, `${backlogged} past days`, `${ttThresholds[ttIdx + 1] || 180} past dates logged via date picker`),
+        makeItem("The Ironclad", "⛓️", irIdx, `${ironBest} days`, `${ironThresholds[irIdx + 1] || 365}-day streak with 0 freezes used`),
+        makeItem("Multiplier Master", "⚡", mmIdx, `${multUsed} used`, `${mmThresholds[mmIdx + 1] || 60} total 2× Multipliers used`),
+        makeItem("Weekend Warrior", "📅", wkIdx, `${weekendCount} weekends`, `${wkThresholds[wkIdx + 1] || 52} consecutive weekends at 80%+ goal`)
       ];
     }
 
@@ -1768,10 +1347,7 @@
 
     function hideAwardTooltip() {
       const tip = document.getElementById("award-tooltip");
-      if (tip) {
-        tip.style.display = "none";
-        tip.setAttribute("aria-hidden", "true");
-      }
+      if (tip) { tip.style.display = "none"; tip.setAttribute("aria-hidden", "true"); }
     }
 
     function renderAchievements() {
@@ -1817,12 +1393,7 @@
               </div>
             `;
           } else {
-            registerTooltip(
-              spotId,
-              `Habit Slot #${i + 1}`,
-              "Empty Spot",
-              `Create a habit and hit a <strong>7-day streak</strong> to earn its Bronze Medal.`
-            );
+            registerTooltip(spotId, `Habit Slot #${i + 1}`, "Empty Spot", `Create a habit and hit a <strong>7-day streak</strong> to earn its Bronze Medal.`);
             spotsHtml += `
               <div class="award-spot" data-spot-id="${spotId}">
                 <span class="spot-placeholder-icon">·</span>
@@ -1899,7 +1470,6 @@
           <div class="shelf-column-title">Habit Medals (12)</div>
           ${leftShelves.join("")}
         </div>
-
         <div class="center-pedestal-column">
           <div class="consecration-stage">
             <div class="shelf-column-title" style="color:#f5b942;margin-bottom:4px;">Consecration Award</div>
@@ -1908,11 +1478,8 @@
             </div>
           </div>
           <div class="shelf-column-title" style="margin-bottom:-10px;">The 4 Pillars</div>
-          <div class="pillars-grid">
-            ${pillarSpotsHtml}
-          </div>
+          <div class="pillars-grid">${pillarSpotsHtml}</div>
         </div>
-
         <div class="shelf-column">
           <div class="shelf-column-title">Achievements (12)</div>
           ${rightShelves.join("")}
@@ -1935,14 +1502,8 @@
       const lineColor = getHabitHexColor(habit);
       const ptsClass = stats.totalPoints < 0 ? "neg" : "pos";
       const ptsSign = stats.totalPoints > 0 ? "+" : "";
-
-      const dotsHtml = stats.last7.map((d) =>
-        `<span class="popover-dot ${d.status}" title="${formatShortDate(d.key)}${d.status === "frozen" ? " (Frozen)" : ""}"></span>`
-      ).join("");
-
-      const badgeHtml = stats.badgeTier
-        ? renderBadgeChipHtml(stats.badgeTier, stats.isGlistening, "")
-        : "";
+      const dotsHtml = stats.last7.map((d) => `<span class="popover-dot ${d.status}" title="${formatShortDate(d.key)}${d.status === "frozen" ? " (Frozen)" : ""}"></span>`).join("");
+      const badgeHtml = stats.badgeTier ? renderBadgeChipHtml(stats.badgeTier, stats.isGlistening, "") : "";
 
       popover.innerHTML = `
         <div class="habit-popover-header">
@@ -1953,78 +1514,44 @@
           </div>
           <span style="font-size:0.95rem;">${PILLAR_ICONS[habit.pillar] || "◆"}</span>
         </div>
-
         <div class="habit-popover-grid">
-          <div class="popover-stat">
-            <div class="popover-stat-label">Current Streak</div>
-            <div class="popover-stat-val pos">${stats.currentStreak} day${stats.currentStreak === 1 ? "" : "s"}</div>
-          </div>
-          <div class="popover-stat">
-            <div class="popover-stat-label">Best Streak</div>
-            <div class="popover-stat-val">${stats.bestStreak} day${stats.bestStreak === 1 ? "" : "s"}</div>
-          </div>
-          <div class="popover-stat">
-            <div class="popover-stat-label">Completion Rate</div>
-            <div class="popover-stat-val">${stats.completionPct}% <small style="color:var(--text-muted);font-weight:400;">(${stats.daysMet}/${stats.totalDays})</small></div>
-          </div>
-          <div class="popover-stat">
-            <div class="popover-stat-label">Total Points</div>
-            <div class="popover-stat-val ${ptsClass}">${ptsSign}${stats.totalPoints} pts</div>
-          </div>
-          <div class="popover-stat" style="grid-column: span 2;">
-            <div class="popover-stat-label">Daily Average Logged</div>
-            <div class="popover-stat-val">${stats.dailyAvg} ${habit.unit} / day <small style="color:var(--text-muted);font-weight:400;">(goal: ${habit.goal})</small></div>
-          </div>
+          <div class="popover-stat"><div class="popover-stat-label">Current Streak</div><div class="popover-stat-val pos">${stats.currentStreak} day${stats.currentStreak === 1 ? "" : "s"}</div></div>
+          <div class="popover-stat"><div class="popover-stat-label">Best Streak</div><div class="popover-stat-val">${stats.bestStreak} day${stats.bestStreak === 1 ? "" : "s"}</div></div>
+          <div class="popover-stat"><div class="popover-stat-label">Completion Rate</div><div class="popover-stat-val">${stats.completionPct}% <small style="color:var(--text-muted);font-weight:400;">(${stats.daysMet}/${stats.totalDays})</small></div></div>
+          <div class="popover-stat"><div class="popover-stat-label">Total Points</div><div class="popover-stat-val ${ptsClass}">${ptsSign}${stats.totalPoints} pts</div></div>
+          <div class="popover-stat" style="grid-column: span 2;"><div class="popover-stat-label">Daily Average Logged</div><div class="popover-stat-val">${stats.dailyAvg} ${habit.unit} / day <small style="color:var(--text-muted);font-weight:400;">(goal: ${habit.goal})</small></div></div>
         </div>
-
-        <div class="popover-week">
-          <span class="popover-week-label">Last 7 Days</span>
-          <div class="popover-dots">${dotsHtml}</div>
-        </div>
-
-        <div class="popover-footer">
-          <span>Since ${formatShortDate(stats.startKey)} (${stats.totalDays}d)</span>
-          <span>Last: ${stats.lastLoggedKey ? formatShortDate(stats.lastLoggedKey) : "—"}</span>
-        </div>
+        <div class="popover-week"><span class="popover-week-label">Last 7 Days</span><div class="popover-dots">${dotsHtml}</div></div>
+        <div class="popover-footer"><span>Since ${formatShortDate(stats.startKey)} (${stats.totalDays}d)</span><span>Last: ${stats.lastLoggedKey ? formatShortDate(stats.lastLoggedKey) : "—"}</span></div>
       `;
-
       popover.style.display = "block";
       popover.setAttribute("aria-hidden", "false");
 
       const rect = cardEl.getBoundingClientRect();
       const popW = popover.offsetWidth || 278;
       const popH = popover.offsetHeight || 240;
-
       let left = rect.right + 12;
       if (left + popW > window.innerWidth - 10) left = Math.max(10, rect.left - popW - 12);
       let top = rect.top;
       if (top + popH > window.innerHeight - 10) top = Math.max(10, window.innerHeight - popH - 10);
-
       popover.style.left = `${left}px`;
       popover.style.top = `${top}px`;
     }
 
     function hideHabitPopover() {
       const popover = document.getElementById("habit-popover");
-      if (popover) {
-        popover.style.display = "none";
-        popover.setAttribute("aria-hidden", "true");
-      }
+      if (popover) { popover.style.display = "none"; popover.setAttribute("aria-hidden", "true"); }
     }
 
     function getDayPercent(dateKey) {
       if (appState.habits.length === 0) return 0;
-      let totalWeight = 0;
-      let weightedSum = 0;
-
+      let totalWeight = 0, weightedSum = 0;
       appState.habits.forEach((h) => {
         const w = h.weight || 1;
-        const val = getHabitValue(dateKey, h.id);
-        const pct = h.goal > 0 ? (val / h.goal) * 100 : 0;
+        const pct = h.goal > 0 ? (getHabitValue(dateKey, h.id) / h.goal) * 100 : 0;
         totalWeight += w;
         weightedSum += pct * w;
       });
-
       return Math.round(weightedSum / totalWeight);
     }
 
@@ -2036,12 +1563,7 @@
         const progress = Math.min(1, (now - startTime) / duration);
         const eased = easeOutCubic(progress);
         if (progress < 1) {
-          chartAnimationState = {
-            dateKey,
-            habitId,
-            habitVal: fromHabitVal + (toHabitVal - fromHabitVal) * eased,
-            dayPct: fromDayPct + (toDayPct - fromDayPct) * eased
-          };
+          chartAnimationState = { dateKey, habitId, habitVal: fromHabitVal + (toHabitVal - fromHabitVal) * eased, dayPct: fromDayPct + (toDayPct - fromDayPct) * eased };
           renderChart();
           requestAnimationFrame(frame);
         } else {
@@ -2055,18 +1577,13 @@
     function launchCoinBurst(startRect, pointsEarned) {
       const targetEl = document.getElementById("total-points");
       if (!startRect || !targetEl || pointsEarned <= 0) return;
-
       const pillEl = targetEl.closest(".ticker-pill");
       const endRect = targetEl.getBoundingClientRect();
-      const startX = startRect.left + startRect.width / 2;
-      const startY = startRect.top + startRect.height / 2;
-      const endX = endRect.left + endRect.width / 2;
-      const endY = endRect.top + endRect.height / 2;
+      const startX = startRect.left + startRect.width / 2, startY = startRect.top + startRect.height / 2;
+      const endX = endRect.left + endRect.width / 2, endY = endRect.top + endRect.height / 2;
       const coinCount = Math.min(12, Math.max(4, Math.round(pointsEarned / 2)));
-      const targetTotal = appState.totalPoints;
-      const startDisplayTotal = Math.max(0, targetTotal - pointsEarned);
+      const startDisplayTotal = Math.max(0, appState.totalPoints - pointsEarned);
       let landedCount = 0;
-
       targetEl.textContent = startDisplayTotal;
 
       for (let i = 0; i < coinCount; i++) {
@@ -2089,7 +1606,6 @@
           ],
           { duration: 240, delay, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
         );
-
         popAnim.onfinish = () => {
           const flyAnim = coin.animate(
             [
@@ -2101,13 +1617,8 @@
           flyAnim.onfinish = () => {
             coin.remove();
             landedCount += 1;
-            const progress = landedCount / coinCount;
-            targetEl.textContent = Math.round(startDisplayTotal + pointsEarned * progress);
-            if (pillEl) {
-              pillEl.classList.remove("ticker-pop");
-              void pillEl.offsetWidth;
-              pillEl.classList.add("ticker-pop");
-            }
+            targetEl.textContent = Math.round(startDisplayTotal + pointsEarned * (landedCount / coinCount));
+            if (pillEl) { pillEl.classList.remove("ticker-pop"); void pillEl.offsetWidth; pillEl.classList.add("ticker-pop"); }
           };
         };
       }
@@ -2116,28 +1627,21 @@
     function setHabitValueForDate(dateKey, habitId, rawValue) {
       const habit = appState.habits.find((h) => h.id === habitId);
       if (!habit) return;
-
       hideHabitPopover();
 
       const sourceCard = document.querySelector(`[data-edit-id="${habitId}"]`)?.closest(".habit-card");
       const startRect = sourceCard ? sourceCard.getBoundingClientRect() : null;
       const prevDayPct = getDayPercent(dateKey);
-
       const prevVal = getHabitValue(dateKey, habitId);
       const prevPts = getHabitPointsForDay(habit, prevVal);
       const cleanVal = Math.max(0, Number(Number(rawValue || 0).toFixed(2)));
       const newPts = getHabitPointsForDay(habit, cleanVal);
 
-      if (dateKey < getTodayKey() && cleanVal > 0 && !appState.backloggedDays.includes(dateKey)) {
-        appState.backloggedDays.push(dateKey);
-      }
-
+      if (dateKey < getTodayKey() && cleanVal > 0 && !appState.backloggedDays.includes(dateKey)) appState.backloggedDays.push(dateKey);
       if (!appState.dailyLogs[dateKey]) appState.dailyLogs[dateKey] = {};
       if (cleanVal === 0) {
         delete appState.dailyLogs[dateKey][habitId];
-        if (Object.keys(appState.dailyLogs[dateKey]).length === 0) {
-          delete appState.dailyLogs[dateKey];
-        }
+        if (Object.keys(appState.dailyLogs[dateKey]).length === 0) delete appState.dailyLogs[dateKey];
       } else {
         appState.dailyLogs[dateKey][habitId] = cleanVal;
       }
@@ -2156,13 +1660,10 @@
       const newDayPct = getDayPercent(dateKey);
       const pct = habit.goal > 0 ? Math.round((cleanVal / habit.goal) * 100) : 0;
       const alertEl = document.getElementById("daily-alert-text");
-      if (alertEl) {
-        alertEl.textContent = `Saved ${formatShortDate(dateKey)}: "${habit.name}" set to ${cleanVal} ${habit.unit} (${pct}%).${bonusMsg}`;
-      }
+      if (alertEl) alertEl.textContent = `Saved ${formatShortDate(dateKey)}: "${habit.name}" set to ${cleanVal} ${habit.unit} (${pct}%).${bonusMsg}`;
 
       const pointsGained = Math.max(0, newPts - prevPts) + (bonusMsg ? newPts : 0);
       renderAll();
-
       if (pointsGained > 0 && startRect) launchCoinBurst(startRect, pointsGained);
       if (prevVal !== cleanVal) animateChartGrowth(dateKey, habitId, prevVal, cleanVal, prevDayPct, newDayPct);
     }
@@ -2213,7 +1714,6 @@
     function handleThemeAction(themeId) {
       const theme = STORE_THEMES.find((t) => t.id === themeId);
       if (!theme) return;
-
       if (appState.unlockedThemes.includes(themeId)) {
         appState.activeTheme = themeId;
         applyTheme(themeId);
@@ -2222,7 +1722,6 @@
         renderStore();
         return;
       }
-
       if (appState.totalPoints < theme.price) return;
       appState.totalSpent += theme.price;
       appState.storePurchases = (appState.storePurchases || 0) + 1;
@@ -2249,39 +1748,9 @@
       const upgradesGrid = document.getElementById("store-upgrades-grid");
       if (upgradesGrid) {
         upgradesGrid.innerHTML = `
-          <div class="store-card">
-            <div>
-              <div class="store-card-top">
-                <span class="store-icon">➕</span>
-                <span class="store-badge">OWNED: ${appState.maxHabitSlots}</span>
-              </div>
-              <h3>Habit Slot #${nextSlotNum}</h3>
-              <p>Unlock an additional habit slot. No maximum cap (2nd: 25, 3rd: 100, 4th: 250, 5th+: 1000).</p>
-            </div>
-            <button type="button" class="buy-btn" id="buy-slot-btn" ${appState.totalPoints < slotCost ? "disabled" : ""}>Buy · ${slotCost} pts</button>
-          </div>
-          <div class="store-card">
-            <div>
-              <div class="store-card-top">
-                <span class="store-icon">❄️</span>
-                <span class="store-badge">IN BAG: ${appState.inventory.streakFreezes}</span>
-              </div>
-              <h3>Streak Freeze</h3>
-              <p>Protects your daily streak if you miss a day of logging.</p>
-            </div>
-            <button type="button" class="buy-btn" id="buy-freeze-btn" ${appState.totalPoints < 40 ? "disabled" : ""}>Buy · 40 pts</button>
-          </div>
-          <div class="store-card">
-            <div>
-              <div class="store-card-top">
-                <span class="store-icon">⚡</span>
-                <span class="store-badge">IN BAG: ${appState.inventory.pointMultipliers}</span>
-              </div>
-              <h3>2× Point Multiplier</h3>
-              <p>Automatically doubles the points earned on your next completed positive habit.</p>
-            </div>
-            <button type="button" class="buy-btn" id="buy-mult-btn" ${appState.totalPoints < 75 ? "disabled" : ""}>Buy · 75 pts</button>
-          </div>
+          <div class="store-card"><div><div class="store-card-top"><span class="store-icon">➕</span><span class="store-badge">OWNED: ${appState.maxHabitSlots}</span></div><h3>Habit Slot #${nextSlotNum}</h3><p>Unlock an additional habit slot. No maximum cap (2nd: 25, 3rd: 100, 4th: 250, 5th+: 1000).</p></div><button type="button" class="buy-btn" id="buy-slot-btn" ${appState.totalPoints < slotCost ? "disabled" : ""}>Buy · ${slotCost} pts</button></div>
+          <div class="store-card"><div><div class="store-card-top"><span class="store-icon">❄️</span><span class="store-badge">IN BAG: ${appState.inventory.streakFreezes}</span></div><h3>Streak Freeze</h3><p>Protects your daily streak if you miss a day of logging.</p></div><button type="button" class="buy-btn" id="buy-freeze-btn" ${appState.totalPoints < 40 ? "disabled" : ""}>Buy · 40 pts</button></div>
+          <div class="store-card"><div><div class="store-card-top"><span class="store-icon">⚡</span><span class="store-badge">IN BAG: ${appState.inventory.pointMultipliers}</span></div><h3>2× Point Multiplier</h3><p>Automatically doubles the points earned on your next completed positive habit.</p></div><button type="button" class="buy-btn" id="buy-mult-btn" ${appState.totalPoints < 75 ? "disabled" : ""}>Buy · 75 pts</button></div>
         `;
         document.getElementById("buy-slot-btn")?.addEventListener("click", purchaseHabitSlot);
         document.getElementById("buy-freeze-btn")?.addEventListener("click", purchaseStreakFreeze);
@@ -2293,24 +1762,12 @@
         themesGrid.innerHTML = STORE_THEMES.map((t) => {
           const owned = appState.unlockedThemes.includes(t.id);
           const equipped = appState.activeTheme === t.id;
-          let btnHtml = equipped
+          const btnHtml = equipped
             ? `<button type="button" class="buy-btn equipped" disabled>Equipped</button>`
             : owned
             ? `<button type="button" class="buy-btn equip" data-theme-id="${t.id}">Equip Theme</button>`
             : `<button type="button" class="buy-btn" data-theme-id="${t.id}" ${appState.totalPoints < t.price ? "disabled" : ""}>Buy · ${t.price} pts</button>`;
-          return `
-            <div class="store-card">
-              <div>
-                <div class="store-card-top">
-                  <span class="store-icon">${t.icon}</span>
-                  <span class="store-badge">${equipped ? "ACTIVE" : owned ? "OWNED" : "THEME"}</span>
-                </div>
-                <h3>${t.name}</h3>
-                <p>${t.desc}</p>
-              </div>
-              ${btnHtml}
-            </div>
-          `;
+          return `<div class="store-card"><div><div class="store-card-top"><span class="store-icon">${t.icon}</span><span class="store-badge">${equipped ? "ACTIVE" : owned ? "OWNED" : "THEME"}</span></div><h3>${t.name}</h3><p>${t.desc}</p></div>${btnHtml}</div>`;
         }).join("");
         themesGrid.querySelectorAll("[data-theme-id]").forEach((btn) => {
           btn.addEventListener("click", () => handleThemeAction(btn.dataset.themeId));
@@ -2339,13 +1796,7 @@
 
       if (appState.habits.length === 0) {
         const openSlots = appState.maxHabitSlots - appState.habits.length;
-        listEl.innerHTML = `
-          <div class="empty-slot-box">
-            <p class="placeholder-text">
-              No habits added yet. You have <strong>${openSlots}</strong> open slot${openSlots === 1 ? "" : "s"} to start.
-            </p>
-          </div>
-        `;
+        listEl.innerHTML = `<div class="empty-slot-box"><p class="placeholder-text">No habits added yet. You have <strong>${openSlots}</strong> open slot${openSlots === 1 ? "" : "s"} to start.</p></div>`;
         return;
       }
 
@@ -2354,16 +1805,11 @@
         card.className = `habit-card pillar-${habit.pillar}`;
         const isNeg = habit.polarity === "negative";
         const sign = isNeg ? "-" : "+";
-        const badgeClass = isNeg ? "habit-points-badge neg" : "habit-points-badge";
         const lineColor = getHabitHexColor(habit);
         const stats = computeHabitStats(habit);
-        const badgeHtml = stats.badgeTier
-          ? renderBadgeChipHtml(stats.badgeTier, stats.isGlistening, "")
-          : "";
-
+        const badgeHtml = stats.badgeTier ? renderBadgeChipHtml(stats.badgeTier, stats.isGlistening, "") : "";
         const val = getHabitValue(selectedDate, habit.id);
         const truePct = habit.goal > 0 ? Math.round((val / habit.goal) * 100) : 0;
-        const barWidth = Math.min(100, truePct);
 
         card.innerHTML = `
           <div class="habit-card-actions">
@@ -2376,45 +1822,25 @@
             ${badgeHtml}
           </div>
           <div class="habit-card-meta">${val} / ${habit.goal} ${habit.unit} · <strong>${truePct}%</strong> (${formatShortDate(selectedDate)})</div>
-          <div class="progress-track">
-            <div class="progress-fill ${isNeg ? "neg" : ""}" style="width: ${barWidth}%;"></div>
-          </div>
+          <div class="progress-track"><div class="progress-fill ${isNeg ? "neg" : ""}" style="width: ${Math.min(100, truePct)}%;"></div></div>
           <div class="log-row">
             <button type="button" class="log-btn sub" data-sub-id="${habit.id}" title="Reduce by 1">−</button>
             <input type="number" min="0" step="any" class="log-input" id="log-input-${habit.id}" value="${val}" />
             <button type="button" class="log-btn set" data-set-id="${habit.id}" title="Set exact value">Set</button>
             <button type="button" class="log-btn ${isNeg ? "neg" : ""}" data-add-id="${habit.id}" title="Add 1">+</button>
           </div>
-          <div class="habit-card-footer">
-            <span>Weight: ${habit.weight}</span>
-            <span class="${badgeClass}">${sign}${habit.points} pts</span>
-          </div>
+          <div class="habit-card-footer"><span>Weight: ${habit.weight}</span><span class="habit-points-badge ${isNeg ? "neg" : ""}">${sign}${habit.points} pts</span></div>
         `;
-
         card.addEventListener("mousemove", (e) => {
-          if (e.target.closest("button, input, select, .log-row, .habit-card-actions")) {
-            hideHabitPopover();
-            return;
-          }
+          if (e.target.closest("button, input, select, .log-row, .habit-card-actions")) { hideHabitPopover(); return; }
           showHabitPopover(card, habit);
         });
         card.addEventListener("mouseleave", hideHabitPopover);
-
         const input = card.querySelector(`#log-input-${habit.id}`);
-        card.querySelector(`[data-edit-id="${habit.id}"]`)?.addEventListener("click", () => {
-          hideHabitPopover();
-          openEditHabitModal(habit.id);
-        });
-        card.querySelector(`[data-sub-id="${habit.id}"]`)?.addEventListener("click", () => {
-          setHabitValueForDate(selectedDate, habit.id, val - 1);
-        });
-        card.querySelector(`[data-add-id="${habit.id}"]`)?.addEventListener("click", () => {
-          setHabitValueForDate(selectedDate, habit.id, val + 1);
-        });
-        card.querySelector(`[data-set-id="${habit.id}"]`)?.addEventListener("click", () => {
-          setHabitValueForDate(selectedDate, habit.id, input.value);
-        });
-
+        card.querySelector(`[data-edit-id="${habit.id}"]`)?.addEventListener("click", () => { hideHabitPopover(); openEditHabitModal(habit.id); });
+        card.querySelector(`[data-sub-id="${habit.id}"]`)?.addEventListener("click", () => setHabitValueForDate(selectedDate, habit.id, val - 1));
+        card.querySelector(`[data-add-id="${habit.id}"]`)?.addEventListener("click", () => setHabitValueForDate(selectedDate, habit.id, val + 1));
+        card.querySelector(`[data-set-id="${habit.id}"]`)?.addEventListener("click", () => setHabitValueForDate(selectedDate, habit.id, input.value));
         listEl.appendChild(card);
       });
     }
@@ -2434,31 +1860,18 @@
 
       const counts = { physical: 0, spiritual: 0, social: 0, intellectual: 0 };
       appState.habits.forEach((h) => { counts[h.pillar] = (counts[h.pillar] || 0) + 1; });
-      overviewEl.innerHTML = Object.entries(counts).map(([pillar, count]) => `
-        <div class="score-row">
-          <span>${PILLAR_ICONS[pillar]} ${pillar.charAt(0).toUpperCase() + pillar.slice(1)}</span>
-          <strong>${count} habit${count === 1 ? "" : "s"}</strong>
-        </div>
-      `).join("");
+      overviewEl.innerHTML = Object.entries(counts).map(([pillar, count]) => `<div class="score-row"><span>${PILLAR_ICONS[pillar]} ${pillar.charAt(0).toUpperCase() + pillar.slice(1)}</span><strong>${count} habit${count === 1 ? "" : "s"}</strong></div>`).join("");
 
       scorecardEl.innerHTML = appState.habits.map((h) => {
         const val = getHabitValue(selectedDate, h.id);
         const pct = h.goal > 0 ? Math.round((val / h.goal) * 100) : 0;
         const pts = getHabitPointsForDay(h, val);
-        const isNeg = pts < 0;
-        const sign = pts > 0 ? "+" : "";
-        return `
-          <div class="score-row">
-            <span>${h.name} <small style="color:var(--text-muted)">(${val} ${h.unit} · ${pct}%)</small></span>
-            <span class="${isNeg ? "score-neg" : "score-pos"}">${sign}${pts} pts</span>
-          </div>
-        `;
+        return `<div class="score-row"><span>${h.name} <small style="color:var(--text-muted)">(${val} ${h.unit} · ${pct}%)</small></span><span class="${pts < 0 ? "score-neg" : "score-pos"}">${pts > 0 ? "+" : ""}${pts} pts</span></div>`;
       }).join("");
     }
 
     function distToSegment(px, py, x1, y1, x2, y2) {
-      const dx = x2 - x1;
-      const dy = y2 - y1;
+      const dx = x2 - x1, dy = y2 - y1;
       if (dx === 0 && dy === 0) return Math.hypot(px - x1, py - y1);
       const t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / (dx * dx + dy * dy)));
       return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
@@ -2485,98 +1898,52 @@
         series.push({
           key,
           label: dt.toLocaleDateString([], { month: "short", day: "numeric" }),
-          percent: (chartAnimationState && chartAnimationState.dateKey === key)
-            ? Math.round(chartAnimationState.dayPct)
-            : getDayPercent(key)
+          percent: (chartAnimationState && chartAnimationState.dateKey === key) ? Math.round(chartAnimationState.dayPct) : getDayPercent(key)
         });
       }
-
       if (metaEl) metaEl.textContent = `${formatShortDate(selectedDate)}: ${getDayPercent(selectedDate)}%`;
 
-      const padX = 46;
-      const padY = 44;
-      const w = canvas.width - padX * 2;
-      const h = canvas.height - padY * 2;
-
+      const padX = 46, padY = 44, w = canvas.width - padX * 2, h = canvas.height - padY * 2;
       const allVals = series.map((s) => s.percent);
       const habitSeries = appState.habits.map((habit) => {
         const pts = series.map((s) => {
-          const v = (chartAnimationState && chartAnimationState.dateKey === s.key && chartAnimationState.habitId === habit.id)
-            ? chartAnimationState.habitVal
-            : getHabitValue(s.key, habit.id);
+          const v = (chartAnimationState && chartAnimationState.dateKey === s.key && chartAnimationState.habitId === habit.id) ? chartAnimationState.habitVal : getHabitValue(s.key, habit.id);
           return habit.goal > 0 ? Math.round((v / habit.goal) * 100) : 0;
         });
         allVals.push(...pts);
         return { habit, points: pts };
       });
-      const minVal = 0;
       const maxVal = Math.max(100, ...allVals);
-      const range = maxVal - minVal || 1;
-
+      const range = maxVal || 1;
       const getX = (idx) => padX + (series.length === 1 ? w / 2 : (idx / (series.length - 1)) * w);
-      const getY = (val) => padY + h - ((val - minVal) / range) * h;
+      const getY = (val) => padY + h - (val / range) * h;
 
       const goalY = getY(100);
-      ctx.save();
-      ctx.setLineDash([6, 6]);
-      ctx.strokeStyle = "rgba(92, 200, 255, 0.5)";
-      ctx.beginPath();
-      ctx.moveTo(padX, goalY);
-      ctx.lineTo(padX + w, goalY);
-      ctx.stroke();
-      ctx.fillStyle = "rgba(92, 200, 255, 0.85)";
-      ctx.font = "11px ui-monospace, monospace";
-      ctx.fillText("100% Goal", padX + 6, goalY - 6);
-      ctx.restore();
+      ctx.save(); ctx.setLineDash([6, 6]); ctx.strokeStyle = "rgba(92, 200, 255, 0.5)";
+      ctx.beginPath(); ctx.moveTo(padX, goalY); ctx.lineTo(padX + w, goalY); ctx.stroke();
+      ctx.fillStyle = "rgba(92, 200, 255, 0.85)"; ctx.font = "11px ui-monospace, monospace";
+      ctx.fillText("100% Goal", padX + 6, goalY - 6); ctx.restore();
 
       const barW = Math.max(6, Math.min(26, w / (series.length * 1.6)));
       series.forEach((s, idx) => {
-        const x = getX(idx) - barW / 2;
-        const barH = Math.max(2, ((s.percent - minVal) / range) * h);
-        const isSelected = s.key === selectedDate;
-        ctx.fillStyle = isSelected
-          ? "rgba(92, 200, 255, 0.35)"
-          : s.percent >= 100
-          ? "rgba(0, 200, 83, 0.25)"
-          : "rgba(147, 176, 201, 0.14)";
-        ctx.fillRect(x, padY + h - barH, barW, barH);
+        const barH = Math.max(2, (s.percent / range) * h);
+        ctx.fillStyle = s.key === selectedDate ? "rgba(92, 200, 255, 0.35)" : s.percent >= 100 ? "rgba(0, 200, 83, 0.25)" : "rgba(147, 176, 201, 0.14)";
+        ctx.fillRect(getX(idx) - barW / 2, padY + h - barH, barW, barH);
       });
 
       chartHitLines = [];
-
       habitSeries.forEach(({ habit, points }) => {
         const hex = getHabitHexColor(habit);
-        const isHovered = hoveredLineId === String(habit.id);
-        const coords = points.map((pct, idx) => ({
-          x: getX(idx),
-          y: getY(pct),
-          pct,
-          dateLabel: series[idx].label
-        }));
-
-        ctx.save();
-        ctx.lineWidth = isHovered ? 3.2 : 1.75;
-        ctx.strokeStyle = isHovered ? hex : hexToRgba(hex, 0.5);
-        ctx.beginPath();
-        coords.forEach((c, idx) => {
-          if (idx === 0) ctx.moveTo(c.x, c.y);
-          else ctx.lineTo(c.x, c.y);
-        });
-        ctx.stroke();
-        ctx.restore();
-
+        const coords = points.map((pct, idx) => ({ x: getX(idx), y: getY(pct), pct, dateLabel: series[idx].label }));
+        ctx.save(); ctx.lineWidth = hoveredLineId === String(habit.id) ? 3.2 : 1.75;
+        ctx.strokeStyle = hoveredLineId === String(habit.id) ? hex : hexToRgba(hex, 0.5);
+        ctx.beginPath(); coords.forEach((c, idx) => (idx === 0 ? ctx.moveTo(c.x, c.y) : ctx.lineTo(c.x, c.y)));
+        ctx.stroke(); ctx.restore();
         chartHitLines.push({ id: String(habit.id), name: habit.name, color: hex, coords });
       });
 
-      const overallCoords = series.map((s, idx) => ({
-        x: getX(idx),
-        y: getY(s.percent),
-        pct: s.percent,
-        dateLabel: s.label
-      }));
-      const isOverallHovered = hoveredLineId === "overall";
-
-      ctx.lineWidth = isOverallHovered ? 4.2 : 3;
+      const overallCoords = series.map((s, idx) => ({ x: getX(idx), y: getY(s.percent), pct: s.percent, dateLabel: s.label }));
+      ctx.lineWidth = hoveredLineId === "overall" ? 4.2 : 3;
       for (let i = 1; i < series.length; i++) {
         ctx.beginPath();
         ctx.strokeStyle = series[i].percent >= series[i - 1].percent ? "#00c853" : "#ff3b30";
@@ -2584,32 +1951,21 @@
         ctx.lineTo(overallCoords[i].x, overallCoords[i].y);
         ctx.stroke();
       }
-
       chartHitLines.push({ id: "overall", name: "Overall Progress", color: "#00c853", coords: overallCoords });
 
       ctx.font = "11px ui-monospace, monospace";
       const labelStep = series.length > 14 ? 4 : series.length > 7 ? 2 : 1;
-
       series.forEach((s, idx) => {
-        const x = getX(idx);
-        const y = getY(s.percent);
-        const isSelected = s.key === selectedDate;
-
-        ctx.beginPath();
-        ctx.arc(x, y, isSelected ? 6 : 4, 0, Math.PI * 2);
-        ctx.fillStyle = isSelected ? "#5cc8ff" : s.percent >= 100 ? "#00c853" : "#93b0c9";
-        ctx.fill();
-
+        const x = getX(idx), y = getY(s.percent), isSelected = s.key === selectedDate;
+        ctx.beginPath(); ctx.arc(x, y, isSelected ? 6 : 4, 0, Math.PI * 2);
+        ctx.fillStyle = isSelected ? "#5cc8ff" : s.percent >= 100 ? "#00c853" : "#93b0c9"; ctx.fill();
         if (isSelected || s.percent > 0) {
           ctx.fillStyle = getComputedStyle(document.body).getPropertyValue("--text-main").trim() || "#f0f6fc";
-          ctx.textAlign = "center";
-          ctx.fillText(`${s.percent}%`, x, y - 10);
+          ctx.textAlign = "center"; ctx.fillText(`${s.percent}%`, x, y - 10);
         }
-
         if (idx % labelStep === 0 || idx === series.length - 1 || isSelected) {
           ctx.fillStyle = isSelected ? "#5cc8ff" : "rgba(147, 176, 201, 0.85)";
-          ctx.textAlign = "center";
-          ctx.fillText(s.label, x, padY + h + 20);
+          ctx.textAlign = "center"; ctx.fillText(s.label, x, padY + h + 20);
         }
       });
       ctx.textAlign = "start";
@@ -2623,76 +1979,42 @@
 
       canvas.addEventListener("mousemove", (e) => {
         const rect = canvas.getBoundingClientRect();
-        const mx = e.clientX - rect.left;
-        const my = e.clientY - rect.top;
-
-        let closest = null;
-        let minDist = 10;
-
+        const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+        let closest = null, minDist = 10;
         chartHitLines.forEach((line) => {
           for (let i = 1; i < line.coords.length; i++) {
-            const a = line.coords[i - 1];
-            const b = line.coords[i];
+            const a = line.coords[i - 1], b = line.coords[i];
             const d = distToSegment(mx, my, a.x, a.y, b.x, b.y);
             if (d < minDist) {
               minDist = d;
-              const nearest = Math.hypot(mx - a.x, my - a.y) < Math.hypot(mx - b.x, my - b.y) ? a : b;
-              closest = { line, nearest };
+              closest = { line, nearest: Math.hypot(mx - a.x, my - a.y) < Math.hypot(mx - b.x, my - b.y) ? a : b };
             }
           }
         });
-
         if (closest) {
           const prevHovered = hoveredLineId;
           hoveredLineId = closest.line.id;
-
-          tooltip.innerHTML = `
-            <div class="tooltip-row">
-              <span class="tooltip-dot" style="background:${closest.line.color};"></span>
-              <span>${closest.line.name}</span>
-            </div>
-            <div class="tooltip-sub">${closest.nearest.dateLabel} · ${closest.nearest.pct}%</div>
-          `;
+          tooltip.innerHTML = `<div class="tooltip-row"><span class="tooltip-dot" style="background:${closest.line.color};"></span><span>${closest.line.name}</span></div><div class="tooltip-sub">${closest.nearest.dateLabel} · ${closest.nearest.pct}%</div>`;
           tooltip.style.display = "block";
-
-          const tipW = tooltip.offsetWidth || 140;
-          const tipH = tooltip.offsetHeight || 44;
-          let left = mx + 14;
-          let top = my - tipH - 10;
-          if (left + tipW > wrapper.clientWidth - 6) left = mx - tipW - 14;
+          let left = mx + 14, top = my - (tooltip.offsetHeight || 44) - 10;
+          if (left + (tooltip.offsetWidth || 140) > wrapper.clientWidth - 6) left = mx - (tooltip.offsetWidth || 140) - 14;
           if (top < 6) top = my + 14;
-
-          tooltip.style.left = `${left}px`;
-          tooltip.style.top = `${top}px`;
+          tooltip.style.left = `${left}px`; tooltip.style.top = `${top}px`;
           canvas.style.cursor = "pointer";
-
           if (prevHovered !== hoveredLineId) renderChart();
         } else {
-          tooltip.style.display = "none";
-          canvas.style.cursor = "default";
-          if (hoveredLineId !== null) {
-            hoveredLineId = null;
-            renderChart();
-          }
+          tooltip.style.display = "none"; canvas.style.cursor = "default";
+          if (hoveredLineId !== null) { hoveredLineId = null; renderChart(); }
         }
       });
-
       canvas.addEventListener("mouseleave", () => {
-        tooltip.style.display = "none";
-        canvas.style.cursor = "default";
-        if (hoveredLineId !== null) {
-          hoveredLineId = null;
-          renderChart();
-        }
+        tooltip.style.display = "none"; canvas.style.cursor = "default";
+        if (hoveredLineId !== null) { hoveredLineId = null; renderChart(); }
       });
     }
 
     function safeCall(fn, label) {
-      try {
-        fn();
-      } catch (err) {
-        console.error(`Error in ${label}:`, err);
-      }
+      try { fn(); } catch (err) { console.error(`Error in ${label}:`, err); }
     }
 
     function renderAll() {
@@ -2708,17 +2030,9 @@
     function setupDateControls() {
       const dateInput = document.getElementById("active-date");
       if (dateInput) {
-        dateInput.value = selectedDate;
-        dateInput.min = getMinDateKey();
-        dateInput.max = getTodayKey();
-        dateInput.addEventListener("change", () => {
-          if (dateInput.value) {
-            selectedDate = dateInput.value;
-            renderAll();
-          }
-        });
+        dateInput.value = selectedDate; dateInput.min = getMinDateKey(); dateInput.max = getTodayKey();
+        dateInput.addEventListener("change", () => { if (dateInput.value) { selectedDate = dateInput.value; renderAll(); } });
       }
-
       const rangeBtns = document.querySelectorAll(".range-btn");
       rangeBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -2743,12 +2057,10 @@
     function openEditHabitModal(habitId) {
       const habit = appState.habits.find((h) => h.id === habitId);
       if (!habit) return;
-
       editingHabitId = habitId;
       document.getElementById("modal-title").textContent = "Edit Habit";
       document.getElementById("submit-habit-btn").textContent = "Save Changes";
       document.getElementById("delete-habit-btn").style.display = "inline-block";
-
       document.getElementById("habit-name").value = habit.name;
       document.getElementById("habit-polarity").value = habit.polarity;
       document.getElementById("habit-pillar").value = habit.pillar;
@@ -2759,10 +2071,8 @@
       document.getElementById("slider-time").value = habit.time || 3;
       document.getElementById("slider-importance").value = habit.importance || 3;
       updateWeightPreview();
-
       const modal = document.getElementById("habit-modal");
-      modal.classList.add("open");
-      modal.setAttribute("aria-hidden", "false");
+      modal.classList.add("open"); modal.setAttribute("aria-hidden", "false");
     }
 
     function setupHabitModal() {
@@ -2775,76 +2085,50 @@
 
       const pillarSelect = document.getElementById("habit-pillar");
       const colorInput = document.getElementById("habit-color");
-
-      pillarSelect.addEventListener("change", () => {
-        if (editingHabitId === null) {
-          colorInput.value = PILLAR_DEFAULT_HEX[pillarSelect.value] || "#5cc8ff";
-        }
-      });
+      pillarSelect.addEventListener("change", () => { if (editingHabitId === null) colorInput.value = PILLAR_DEFAULT_HEX[pillarSelect.value] || "#5cc8ff"; });
 
       const sDiff = document.getElementById("slider-difficulty");
       const sTime = document.getElementById("slider-time");
       const sImp = document.getElementById("slider-importance");
+      [sDiff, sTime, sImp].forEach((slider) => slider.addEventListener("input", updateWeightPreview));
 
-      [sDiff, sTime, sImp].forEach((slider) => {
-        slider.addEventListener("input", updateWeightPreview);
-      });
-
-      function closeModal() {
-        modal.classList.remove("open");
-        modal.setAttribute("aria-hidden", "true");
-        editingHabitId = null;
-      }
+      function closeModal() { modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true"); editingHabitId = null; }
 
       openBtn.addEventListener("click", () => {
         if (appState.habits.length >= appState.maxHabitSlots) {
           alert(`All habit slots are full (${appState.habits.length}/${appState.maxHabitSlots}). Buy another slot in the Store!`);
           return;
         }
-        editingHabitId = null;
-        form.reset();
+        editingHabitId = null; form.reset();
         document.getElementById("modal-title").textContent = "Add New Habit";
         document.getElementById("submit-habit-btn").textContent = "Save Habit";
         deleteBtn.style.display = "none";
         colorInput.value = PILLAR_DEFAULT_HEX[pillarSelect.value] || "#ffb780";
         updateWeightPreview();
-        modal.classList.add("open");
-        modal.setAttribute("aria-hidden", "false");
+        modal.classList.add("open"); modal.setAttribute("aria-hidden", "false");
       });
 
       deleteBtn.addEventListener("click", () => {
         if (editingHabitId === null) return;
         const habit = appState.habits.find((h) => h.id === editingHabitId);
-        if (!habit) return;
-        if (!confirm(`Delete "${habit.name}"? This will also remove its logged entries.`)) return;
-
+        if (!habit || !confirm(`Delete "${habit.name}"? This will also remove its logged entries.`)) return;
         appState.habits = appState.habits.filter((h) => h.id !== editingHabitId);
         Object.keys(appState.dailyLogs).forEach((dateKey) => {
           delete appState.dailyLogs[dateKey][editingHabitId];
-          if (Object.keys(appState.dailyLogs[dateKey]).length === 0) {
-            delete appState.dailyLogs[dateKey];
-          }
+          if (Object.keys(appState.dailyLogs[dateKey]).length === 0) delete appState.dailyLogs[dateKey];
         });
-
-        recalculateTotalPoints();
-        saveState(appState);
+        recalculateTotalPoints(); saveState(appState);
         document.getElementById("daily-alert-text").textContent = `Deleted habit "${habit.name}".`;
-        renderAll();
-        closeModal();
+        renderAll(); closeModal();
       });
 
       closeBtn.addEventListener("click", closeModal);
-      modal.addEventListener("click", (e) => {
-        if (e.target === modal) closeModal();
-      });
+      modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
 
       form.addEventListener("submit", (e) => {
         e.preventDefault();
-        const difficulty = Number(sDiff.value);
-        const time = Number(sTime.value);
-        const importance = Number(sImp.value);
+        const difficulty = Number(sDiff.value), time = Number(sTime.value), importance = Number(sImp.value);
         const weight = difficulty + time + importance;
-
         const habitData = {
           name: document.getElementById("habit-name").value.trim(),
           polarity: document.getElementById("habit-polarity").value,
@@ -2852,13 +2136,8 @@
           color: colorInput.value,
           unit: document.getElementById("habit-unit").value.trim(),
           goal: Number(document.getElementById("habit-goal").value),
-          difficulty,
-          time,
-          importance,
-          weight,
-          points: weight
+          difficulty, time, importance, weight, points: weight
         };
-
         if (editingHabitId !== null) {
           const idx = appState.habits.findIndex((h) => h.id === editingHabitId);
           if (idx !== -1) {
@@ -2866,20 +2145,11 @@
             document.getElementById("daily-alert-text").textContent = `Updated habit "${habitData.name}".`;
           }
         } else {
-          appState.habits.push({
-            id: Date.now(),
-            createdAt: getTodayKey(),
-            ...habitData
-          });
+          appState.habits.push({ id: Date.now(), createdAt: getTodayKey(), ...habitData });
         }
-
-        recalculateTotalPoints();
-        saveState(appState);
-        renderAll();
-        form.reset();
-        colorInput.value = PILLAR_DEFAULT_HEX[pillarSelect.value] || "#ffb780";
-        updateWeightPreview();
-        closeModal();
+        recalculateTotalPoints(); saveState(appState); renderAll();
+        form.reset(); colorInput.value = PILLAR_DEFAULT_HEX[pillarSelect.value] || "#ffb780";
+        updateWeightPreview(); closeModal();
       });
     }
 
@@ -2891,32 +2161,19 @@
       const yesBtn = document.getElementById("restart-yes-btn");
       if (!modal || !openBtn || !closeBtn || !noBtn || !yesBtn) return;
 
-      function closeRestartModal() {
-        modal.classList.remove("open");
-        modal.setAttribute("aria-hidden", "true");
-      }
-
-      openBtn.addEventListener("click", () => {
-        modal.classList.add("open");
-        modal.setAttribute("aria-hidden", "false");
-      });
-
+      function closeRestartModal() { modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true"); }
+      openBtn.addEventListener("click", () => { modal.classList.add("open"); modal.setAttribute("aria-hidden", "false"); });
       closeBtn.addEventListener("click", closeRestartModal);
       noBtn.addEventListener("click", closeRestartModal);
-      modal.addEventListener("click", (e) => {
-        if (e.target === modal) closeRestartModal();
-      });
-
+      modal.addEventListener("click", (e) => { if (e.target === modal) closeRestartModal(); });
       yesBtn.addEventListener("click", () => {
         localStorage.removeItem("consecrated_state");
         appState = createDefaultState();
         selectedDate = getTodayKey();
         document.getElementById("active-date").value = selectedDate;
         hoveredLineId = null;
-        document.getElementById("daily-alert-text").textContent =
-          "Progress restarted. Select a date to log or edit your habits (up to 30 days back).";
-        renderAll();
-        closeRestartModal();
+        document.getElementById("daily-alert-text").textContent = "Progress restarted. Select a date to log or edit your habits (up to 30 days back).";
+        renderAll(); closeRestartModal();
       });
     }
 
@@ -2925,14 +2182,12 @@
       const panels = document.querySelectorAll(".tab-panel");
       buttons.forEach((btn) => {
         btn.addEventListener("click", () => {
-          hideHabitPopover();
-          hideAwardTooltip();
+          hideHabitPopover(); hideAwardTooltip();
           const targetId = btn.dataset.tab;
           buttons.forEach((b) => b.classList.remove("active"));
           panels.forEach((p) => p.classList.remove("active"));
           btn.classList.add("active");
-          const panel = document.getElementById(targetId);
-          if (panel) panel.classList.add("active");
+          document.getElementById(targetId)?.classList.add("active");
           if (targetId === "dashboard") safeCall(renderChart, "renderChart");
           if (targetId === "store") safeCall(renderStore, "renderStore");
           if (targetId === "achievements") safeCall(renderAchievements, "renderAchievements");
@@ -2941,16 +2196,8 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-      window.addEventListener("resize", () => {
-        hideHabitPopover();
-        hideAwardTooltip();
-        safeCall(renderChart, "renderChart");
-      });
-      window.addEventListener("scroll", () => {
-        hideHabitPopover();
-        hideAwardTooltip();
-      });
-
+      window.addEventListener("resize", () => { hideHabitPopover(); hideAwardTooltip(); safeCall(renderChart, "renderChart"); });
+      window.addEventListener("scroll", () => { hideHabitPopover(); hideAwardTooltip(); });
       safeCall(setupTabs, "setupTabs");
       safeCall(setupDateControls, "setupDateControls");
       safeCall(setupChartHover, "setupChartHover");
