@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>ac
+<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Consecrated</title>
@@ -24,6 +24,42 @@
       --text-muted: #93b0c9;
       --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    body.theme-daylight {
+      --bg-deep: #fffff0;
+      --bg-mid: #f7f3e8;
+      --bg-teal: #efe8d8;
+      --glass-bg: rgba(255, 253, 245, 0.92);
+      --glass-bg-inner: rgba(247, 242, 230, 0.88);
+      --glass-border: #d8ccb4;
+      --text-main: #2d261e;
+      --text-muted: #6e6354;
+      --pillar-spiritual: #8a6d3b;
+      --pos-bg: rgba(0, 160, 68, 0.12);
+      --pos-border: rgba(0, 160, 68, 0.42);
+      --neg-bg: rgba(215, 58, 48, 0.1);
+      --neg-border: rgba(215, 58, 48, 0.4);
+    }
+
+    body.theme-daylight .bg-refractions {
+      opacity: 0.2;
+    }
+
+    body.theme-daylight .date-input {
+      color-scheme: light;
+      background: rgba(255, 253, 245, 0.95);
+    }
+
+    body.theme-daylight .log-input,
+    body.theme-daylight .form-group input,
+    body.theme-daylight .form-group select {
+      background: rgba(255, 253, 245, 0.95);
+      color: var(--text-main);
+    }
+
+    body.theme-daylight .modal-card {
+      background: #faf6eb;
     }
 
     body.theme-emerald {
@@ -418,7 +454,7 @@
       to { transform: scale(1); }
     }
 
-    /* ACHIEVEMENTS TROPHY CASE (background image ONLY shows here) */
+    /* ACHIEVEMENTS TROPHY CASE (full card fit, background image ONLY shows here) */
     #achievements .full-panel {
       display: flex;
       flex-direction: column;
@@ -499,7 +535,7 @@
       transform: translateX(-50%);
       font-size: 0.6rem;
       font-family: var(--font-mono);
-      color: var(--text-main);
+      color: #f0f6fc;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
       white-space: nowrap;
       max-width: 78px;
@@ -569,28 +605,28 @@
       padding: 12px 14px;
       backdrop-filter: blur(12px);
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
-      color: var(--text-main);
+      color: #f0f6fc;
     }
     .award-tooltip-title {
       font-size: 0.9rem;
       font-weight: 700;
       margin-bottom: 3px;
-      color: var(--text-main);
+      color: #f0f6fc;
     }
     .award-tooltip-tier {
       font-family: var(--font-mono);
       font-size: 0.72rem;
-      color: var(--pillar-spiritual);
+      color: #5cc8ff;
       margin-bottom: 7px;
     }
     .award-tooltip-next {
       font-size: 0.76rem;
       line-height: 1.45;
-      color: var(--text-muted);
+      color: #93b0c9;
       padding-top: 7px;
       border-top: 1px solid rgba(103, 182, 214, 0.18);
     }
-    .award-tooltip-next strong { color: var(--text-main); }
+    .award-tooltip-next strong { color: #f0f6fc; }
 
     .sub-card { flex: 1; display: flex; flex-direction: column; }
     .alert-card {
@@ -857,7 +893,7 @@
 
     @media (max-width: 1180px) {
       .dashboard-grid { grid-template-columns: 1fr; }
-      #achievements .trophy-case-shell { grid-template-columns: 1fr; }
+      #achievements .trophy-case-shell { grid-template-columns: 1fr; aspect-ratio: auto; }
     }
   </style>
 </head>
@@ -1204,6 +1240,7 @@
 
     const STORE_THEMES = [
       { id: "navy", name: "Nasdaq Navy", icon: "🌊", price: 0, desc: "Default deep navy and refracted teal terminal." },
+      { id: "daylight", name: "Daylight Ivory", icon: "☀️", price: 10, desc: "Warm ivory canvas with soft beige card outlines." },
       { id: "emerald", name: "Emerald Terminal", icon: "🟢", price: 150, desc: "Deep forest green glass with neon mint accents." },
       { id: "amethyst", name: "Midnight Amethyst", icon: "🔮", price: 200, desc: "Dark royal purple glass with pastel violet glow." },
       { id: "gold", name: "Solar Gold", icon: "✨", price: 300, desc: "Obsidian dark base with warm amber-gold borders." }
@@ -1329,7 +1366,7 @@
     let chartAnimationState = null;
 
     function applyTheme(themeId) {
-      document.body.classList.remove("theme-emerald", "theme-amethyst", "theme-gold");
+      document.body.classList.remove("theme-daylight", "theme-emerald", "theme-amethyst", "theme-gold");
       if (themeId && themeId !== "navy") {
         document.body.classList.add(`theme-${themeId}`);
       }
@@ -2530,7 +2567,7 @@
         ctx.fill();
 
         if (isSelected || s.percent > 0) {
-          ctx.fillStyle = "#f0f6fc";
+          ctx.fillStyle = getComputedStyle(document.body).getPropertyValue("--text-main").trim() || "#f0f6fc";
           ctx.textAlign = "center";
           ctx.fillText(`${s.percent}%`, x, y - 10);
         }
