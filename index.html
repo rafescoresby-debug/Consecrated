@@ -264,9 +264,7 @@
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
       gap: 12px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--glass-border);
     }
-    .store-wallet {
-      display: flex; gap: 10px; flex-wrap: wrap;
-    }
+    .store-wallet { display: flex; gap: 10px; flex-wrap: wrap; }
     .store-section-title {
       font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em;
       color: var(--text-muted); text-transform: uppercase; margin: 18px 0 10px;
@@ -291,32 +289,22 @@
       transform: translateY(-2px);
       border-color: rgba(92, 200, 255, 0.45);
     }
-    .store-card-top {
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
-    }
-    .store-icon {
-      font-size: 1.5rem; line-height: 1;
-    }
+    .store-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .store-icon { font-size: 1.5rem; line-height: 1; }
     .store-badge {
       font-family: var(--font-mono); font-size: 0.7rem; padding: 3px 8px;
       border-radius: 99px; background: rgba(92, 200, 255, 0.14);
       border: 1px solid rgba(92, 200, 255, 0.35); color: var(--pillar-spiritual);
     }
-    .store-card h3 {
-      font-size: 0.96rem; color: var(--text-main); margin-bottom: 4px;
-    }
-    .store-card p {
-      font-size: 0.8rem; color: var(--text-muted); line-height: 1.45;
-    }
+    .store-card h3 { font-size: 0.96rem; color: var(--text-main); margin-bottom: 4px; }
+    .store-card p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.45; }
     .buy-btn {
       width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--pos-border);
       background: var(--pos-bg); color: var(--pos-green);
       font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700;
       cursor: pointer; transition: background 0.15s ease, color 0.15s ease;
     }
-    .buy-btn:hover:not(:disabled) {
-      background: var(--pos-green); color: #06182c;
-    }
+    .buy-btn:hover:not(:disabled) { background: var(--pos-green); color: #06182c; }
     .buy-btn:disabled {
       opacity: 0.45; cursor: not-allowed;
       border-color: var(--glass-border); color: var(--text-muted); background: rgba(255, 255, 255, 0.04);
@@ -636,6 +624,13 @@
       intellectual: "📖"
     };
 
+    const PILLAR_LINE_COLORS = {
+      physical: "rgba(255, 183, 128, 0.45)",     // faint orange
+      spiritual: "rgba(203, 166, 247, 0.45)",    // faint purple
+      social: "rgba(135, 206, 250, 0.45)",       // faint light blue
+      intellectual: "rgba(166, 227, 161, 0.45)"  // faint mint green
+    };
+
     const STORE_THEMES = [
       { id: "navy", name: "Nasdaq Navy", icon: "🌊", price: 0, desc: "Default deep navy and refracted teal terminal." },
       { id: "emerald", name: "Emerald Terminal", icon: "🟢", price: 150, desc: "Deep forest green glass with neon mint accents." },
@@ -757,7 +752,6 @@
         appState.dailyLogs[dateKey][habitId] = cleanVal;
       }
 
-      // If positive habit just crossed 100% and user owns a 2x Point Multiplier, consume 1 for bonus points
       let bonusMsg = "";
       if (habit.polarity === "positive" && prevPts === 0 && newPts > 0 && appState.inventory.pointMultipliers > 0) {
         appState.inventory.pointMultipliers -= 1;
@@ -1065,14 +1059,24 @@
       const w = canvas.width - padX * 2;
       const h = canvas.height - padY * 2;
 
-      const vals = series.map((s) => s.percent);
+      // Collect overall + individual habit percentages so nothing gets cut off at the top
+      const allVals = series.map((s) => s.percent);
+      const habitSeries = appState.habits.map((habit) => {
+        const pts = series.map((s) => {
+          const v = getHabitValue(s.key, habit.id);
+          return habit.goal > 0 ? Math.round((v / habit.goal) * 100) : 0;
+        });
+        allVals.push(...pts);
+        return { habit, points: pts };
+      });
       const minVal = 0;
-      const maxVal = Math.max(100, ...vals);
+      const maxVal = Math.max(100, ...allVals);
       const range = maxVal - minVal || 1;
 
       const getX = (idx) => padX + (series.length === 1 ? w / 2 : (idx / (series.length - 1)) * w);
       const getY = (val) => padY + h - ((val - minVal) / range) * h;
 
+      // Dashed 100% Goal Baseline
       const goalY = getY(100);
       ctx.save();
       ctx.setLineDash([6, 6]);
@@ -1086,6 +1090,7 @@
       ctx.fillText("100% Goal", padX + 6, goalY - 6);
       ctx.restore();
 
+      // Volume-style bars for each date
       const barW = Math.max(6, Math.min(26, w / (series.length * 1.6)));
       series.forEach((s, idx) => {
         const x = getX(idx) - barW / 2;
@@ -1099,6 +1104,23 @@
         ctx.fillRect(x, padY + h - barH, barW, barH);
       });
 
+      // Faint colored line for each individual habit
+      ctx.save();
+      ctx.lineWidth = 1.75;
+      habitSeries.forEach(({ habit, points }) => {
+        ctx.beginPath();
+        ctx.strokeStyle = PILLAR_LINE_COLORS[habit.pillar] || "rgba(255, 255, 255, 0.35)";
+        points.forEach((pct, idx) => {
+          const x = getX(idx);
+          const y = getY(pct);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      });
+      ctx.restore();
+
+      // Bold combined overall progress line on top
       ctx.lineWidth = 3;
       for (let i = 1; i < series.length; i++) {
         ctx.beginPath();
