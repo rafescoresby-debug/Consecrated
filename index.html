@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head>ac
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Consecrated</title>
@@ -419,6 +419,12 @@
     }
 
     /* ACHIEVEMENTS TROPHY CASE (background image ONLY shows here) */
+    #achievements .full-panel {
+      display: flex;
+      flex-direction: column;
+      padding: 18px 22px 20px;
+    }
+
     #achievements .trophy-case-shell {
       position: relative;
       display: grid;
@@ -428,11 +434,14 @@
       border-radius: 14px;
       border: 1px solid rgba(103, 182, 214, 0.35);
       background:
-        linear-gradient(rgba(6, 20, 36, 0.2), rgba(4, 14, 26, 0.3)),
-        url("trophy-case-bg.jpg") center / cover no-repeat;
+        linear-gradient(rgba(6, 20, 36, 0.18), rgba(4, 14, 26, 0.25)),
+        url("trophy-case-bg.jpg") center / 100% 100% no-repeat;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 40px rgba(0, 0, 0, 0.45);
-      margin-top: 10px;
-      min-height: 520px;
+      margin-top: 8px;
+      width: 100%;
+      flex: 1;
+      aspect-ratio: 16 / 9;
+      min-height: 62vh;
     }
     .shelf-column {
       display: flex;
