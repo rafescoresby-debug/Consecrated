@@ -58,13 +58,12 @@
     body.theme-daylight #achievements .trophy-case-shell {
       border: 1px solid #d8ccb4;
       background:
-        linear-gradient(rgba(255, 253, 245, 0.14), rgba(247, 242, 230, 0.22)),
+        linear-gradient(rgba(255, 253, 245, 0.12), rgba(247, 242, 230, 0.18)),
         url("trophy-case-daylight.jpg") center / 100% 100% no-repeat;
     }
-    body.theme-daylight .shelf-column-title,
-    body.theme-daylight .award-spot .spot-label {
+    body.theme-daylight #achievements .award-spot .spot-label {
       color: #2d261e;
-      text-shadow: 0 1px 4px rgba(255, 253, 245, 0.92);
+      text-shadow: 0 1px 4px rgba(255, 253, 245, 0.95);
     }
     body.theme-daylight #achievements .award-spot {
       border: 2px dashed rgba(138, 109, 59, 0.7);
@@ -318,139 +317,98 @@
     @keyframes astral-spin { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }
     @keyframes astral-spin-reverse { from { transform: scale(1); } 50% { transform: scale(1.18); } to { transform: scale(1); } }
 
-    /* ACHIEVEMENTS TROPHY CASE */
+    /* ACHIEVEMENTS TROPHY CASE - EXACT PERCENTAGE ALIGNMENT */
     #achievements .full-panel {
       display: flex;
       flex-direction: column;
       padding: 18px 22px 20px;
     }
+
     #achievements .trophy-case-shell {
       position: relative;
       isolation: isolate;
-      display: grid;
-      grid-template-columns: 1fr 290px 1fr;
-      gap: 20px;
-      padding: 28px 26px 32px;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      margin-top: 8px;
       border-radius: 14px;
       border: 1px solid rgba(103, 182, 214, 0.35);
       background:
-        linear-gradient(rgba(6, 20, 36, 0.18), rgba(4, 14, 26, 0.25)),
+        linear-gradient(rgba(6, 20, 36, 0.14), rgba(4, 14, 26, 0.2)),
         url("trophy-case-bg.jpg") center / 100% 100% no-repeat;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 40px rgba(0, 0, 0, 0.45);
-      margin-top: 8px;
-      width: 100%;
-      flex: 1;
-      aspect-ratio: 16 / 9;
-      min-height: 62vh;
+      overflow: hidden;
     }
-    #achievements .shelf-column,
-    #achievements .center-pedestal-column {
-      position: relative;
-      z-index: 5;
-    }
-    .shelf-column {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 22px;
-    }
-    .shelf-column-title {
-      text-align: center;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: rgba(240, 246, 252, 0.94);
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
-      text-transform: uppercase;
-      margin-bottom: -6px;
-    }
-    .glass-shelf {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      padding: 20px 10px 24px;
-      background: transparent;
-      border: none;
-    }
+
     #achievements .award-spot {
-      position: relative;
-      z-index: 6;
-      width: 68px;
-      height: 68px;
-      margin: 0 auto;
+      position: absolute;
+      z-index: 5;
+      transform: translate(-50%, -50%);
       border-radius: 50%;
       border: 2px dashed rgba(186, 230, 253, 0.8);
-      background: rgba(6, 20, 36, 0.34);
+      background: rgba(6, 20, 36, 0.32);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
+
     #achievements .award-spot:hover {
-      transform: translateY(-3px) scale(1.05);
+      transform: translate(-50%, -54%) scale(1.08);
       border-color: rgba(186, 230, 253, 1);
-      box-shadow: 0 0 18px rgba(92, 200, 255, 0.5);
+      box-shadow: 0 0 18px rgba(92, 200, 255, 0.55);
+      z-index: 10;
     }
+
     #achievements .award-spot.unlocked {
       border: 2px solid #5cc8ff;
-      background: radial-gradient(circle, rgba(92, 200, 255, 0.28) 0%, rgba(7, 22, 38, 0.65) 80%);
-      box-shadow: 0 0 18px rgba(92, 200, 255, 0.45);
+      background: radial-gradient(circle, rgba(92, 200, 255, 0.26) 0%, rgba(7, 22, 38, 0.6) 80%);
+      box-shadow: 0 0 16px rgba(92, 200, 255, 0.45);
     }
-    .award-spot .spot-label {
-      position: absolute;
-      bottom: -18px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 0.6rem;
-      font-family: var(--font-mono);
-      color: #f0f6fc;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.92);
-      white-space: nowrap;
-      max-width: 78px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      pointer-events: none;
+
+    #achievements .award-spot.shelf-spot {
+      width: 5.2%;
+      aspect-ratio: 1 / 1;
+      height: auto;
     }
-    .center-pedestal-column {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 6px 10px 14px;
-    }
-    .consecration-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px 18px;
-      width: 100%;
+    #achievements .award-spot.pillar-spot {
+      width: 6.2%;
+      aspect-ratio: 1 / 1;
+      height: auto;
     }
     #achievements .award-spot.consecration-spot {
-      width: 100px;
-      height: 100px;
+      width: 7.8%;
+      aspect-ratio: 1 / 1;
+      height: auto;
       border: 2.5px dashed rgba(245, 185, 66, 0.85);
     }
     #achievements .award-spot.consecration-spot.unlocked {
       border: 2.5px solid #f5b942;
-      box-shadow: 0 0 28px rgba(245, 185, 66, 0.5);
+      box-shadow: 0 0 26px rgba(245, 185, 66, 0.55);
     }
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 34px 20px;
-      width: 100%;
-      padding: 6px 8px 18px;
+
+    #achievements .award-spot .streak-badge-chip.large,
+    #achievements .award-spot .streak-badge-chip.xlarge {
+      width: 82%;
+      height: 82%;
+      font-size: clamp(1rem, 2vw, 1.8rem);
     }
-    #achievements .award-spot.pillar-spot {
-      width: 82px;
-      height: 82px;
+
+    #achievements .award-spot .spot-label {
+      position: absolute;
+      top: 106%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: clamp(0.48rem, 0.72vw, 0.66rem);
+      font-family: var(--font-mono);
+      color: #f0f6fc;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.92);
+      white-space: nowrap;
+      pointer-events: none;
     }
-    .pillar-spot-icon { font-size: 1.5rem; opacity: 0.72; pointer-events: none; }
-    .spot-placeholder-icon { font-size: 1.25rem; opacity: 0.55; pointer-events: none; }
+
+    .pillar-spot-icon { font-size: clamp(0.9rem, 1.6vw, 1.4rem); opacity: 0.72; pointer-events: none; }
+    .spot-placeholder-icon { font-size: clamp(0.8rem, 1.3vw, 1.15rem); opacity: 0.55; pointer-events: none; }
 
     .award-tooltip {
       position: fixed; pointer-events: none; display: none; z-index: 300; width: 255px;
@@ -608,7 +566,6 @@
 
     @media (max-width: 1180px) {
       .dashboard-grid { grid-template-columns: 1fr; }
-      #achievements .trophy-case-shell { grid-template-columns: 1fr; aspect-ratio: auto; }
     }
   </style>
 </head>
@@ -1362,17 +1319,23 @@
       if (freezesEl) freezesEl.textContent = appState.inventory.streakFreezes;
 
       const tooltipData = [];
+      const spotsHtml = [];
       function registerTooltip(id, title, tierLabel, nextHtml) {
         tooltipData.push({ id, title, tierLabel, nextHtml });
       }
 
-      const leftShelves = [];
+      // Exact shelf pedestal coordinates (%) matching trophy-case-bg.jpg / daylight
+      const rowY = [27.5, 53.0, 77.5];
+      const leftX = [9.2, 16.0, 22.8, 29.6];
+      const rightX = [70.4, 77.2, 84.0, 90.8];
+
+      // LEFT: 12 Habit Medals (3 rows x 4 cols)
       for (let s = 0; s < 3; s++) {
-        let spotsHtml = "";
         for (let c = 0; c < 4; c++) {
           const i = s * 4 + c;
           const entry = statsList[i];
           const spotId = `spot-left-${i}`;
+          const posStyle = `left:${leftX[c]}%;top:${rowY[s]}%;`;
           if (entry) {
             const { habit, stats } = entry;
             const tier = stats.badgeTier;
@@ -1386,25 +1349,25 @@
               tier ? `${tier.name}${stats.isGlistening ? " · SHINING" : " · UNLOCKED"}` : "Locked (No Medal Yet)",
               nextHtml
             );
-            spotsHtml += `
-              <div class="award-spot ${tier ? "unlocked" : ""}" data-spot-id="${spotId}">
+            spotsHtml.push(`
+              <div class="award-spot shelf-spot ${tier ? "unlocked" : ""}" style="${posStyle}" data-spot-id="${spotId}">
                 ${tier ? renderBadgeChipHtml(tier, stats.isGlistening, "large") : `<span class="spot-placeholder-icon">${PILLAR_ICONS[habit.pillar] || "◆"}</span>`}
                 <span class="spot-label">${habit.name}</span>
               </div>
-            `;
+            `);
           } else {
             registerTooltip(spotId, `Habit Slot #${i + 1}`, "Empty Spot", `Create a habit and hit a <strong>7-day streak</strong> to earn its Bronze Medal.`);
-            spotsHtml += `
-              <div class="award-spot" data-spot-id="${spotId}">
+            spotsHtml.push(`
+              <div class="award-spot shelf-spot" style="${posStyle}" data-spot-id="${spotId}">
                 <span class="spot-placeholder-icon">·</span>
                 <span class="spot-label">Empty</span>
               </div>
-            `;
+            `);
           }
         }
-        leftShelves.push(`<div class="glass-shelf">${spotsHtml}</div>`);
       }
 
+      // CENTER TOP: Consecration Award
       const pillarKeys = ["physical", "spiritual", "social", "intellectual"];
       const pillarResults = pillarKeys.map((p) => ({ pillar: p, ...computePillarStats(p) }));
       const lowestTierIdx = pillarResults.reduce((minIdx, p) => {
@@ -1423,8 +1386,21 @@
           ? `<strong>Next (${nextConsecrationTier.name}):</strong> Bring all 4 Pillar Awards up to at least <strong>${nextConsecrationTier.name} (${nextConsecrationTier.days}-day streak)</strong>.`
           : `<strong>Supreme Mastery!</strong> All 4 Pillars have reached the Prismatic Astral Star.`
       );
+      spotsHtml.push(`
+        <div class="award-spot consecration-spot ${consecrationTier ? "unlocked" : ""}" style="left:50%;top:25.5%;" data-spot-id="spot-consecration">
+          ${consecrationTier ? renderBadgeChipHtml(consecrationTier, true, "xlarge") : `<span class="spot-placeholder-icon" style="font-size:clamp(1.2rem,2.4vw,2rem);color:#f5b942;">✦</span>`}
+          <span class="spot-label">Consecration</span>
+        </div>
+      `);
 
-      const pillarSpotsHtml = pillarResults.map((p) => {
+      // CENTER BOTTOM: 4 Pillar Awards (2x2 on the two middle pedestals)
+      const pillarCoords = [
+        { x: 44.3, y: 50.8 },
+        { x: 55.7, y: 50.8 },
+        { x: 44.3, y: 75.5 },
+        { x: 55.7, y: 75.5 }
+      ];
+      pillarResults.forEach((p, idx) => {
         const spotId = `spot-pillar-${p.pillar}`;
         const label = p.pillar.charAt(0).toUpperCase() + p.pillar.slice(1);
         const nextTier = STREAK_BADGE_TIERS.find((t) => t.days > p.bestStreak);
@@ -1438,53 +1414,32 @@
                 : `<strong>Maxed Out!</strong> Prismatic Astral Star earned.`)
             : `Add at least one <strong>${label}</strong> habit to begin tracking this award.`
         );
-        return `
-          <div class="award-spot pillar-spot ${p.badgeTier ? "unlocked" : ""}" data-spot-id="${spotId}">
+        spotsHtml.push(`
+          <div class="award-spot pillar-spot ${p.badgeTier ? "unlocked" : ""}" style="left:${pillarCoords[idx].x}%;top:${pillarCoords[idx].y}%;" data-spot-id="${spotId}">
             ${p.badgeTier ? renderBadgeChipHtml(p.badgeTier, p.isGlistening, "large") : `<span class="pillar-spot-icon">${PILLAR_ICONS[p.pillar]}</span>`}
             <span class="spot-label">${label}</span>
           </div>
-        `;
-      }).join("");
+        `);
+      });
 
+      // RIGHT: 12 Achievements (3 rows x 4 cols)
       const rightItems = computeRightShelfAchievements();
-      const rightShelves = [];
       for (let s = 0; s < 3; s++) {
-        let spotsHtml = "";
         for (let c = 0; c < 4; c++) {
           const i = s * 4 + c;
           const item = rightItems[i];
           const spotId = `spot-right-${i}`;
           registerTooltip(spotId, item.title, item.tierLabel, item.nextHtml);
-          spotsHtml += `
-            <div class="award-spot ${item.tier ? "unlocked" : ""}" data-spot-id="${spotId}">
+          spotsHtml.push(`
+            <div class="award-spot shelf-spot ${item.tier ? "unlocked" : ""}" style="left:${rightX[c]}%;top:${rowY[s]}%;" data-spot-id="${spotId}">
               ${item.tier ? renderBadgeChipHtml(item.tier, false, "large") : `<span class="spot-placeholder-icon">${item.icon}</span>`}
               <span class="spot-label">${item.title}</span>
             </div>
-          `;
+          `);
         }
-        rightShelves.push(`<div class="glass-shelf">${spotsHtml}</div>`);
       }
 
-      shell.innerHTML = `
-        <div class="shelf-column">
-          <div class="shelf-column-title">Habit Medals (12)</div>
-          ${leftShelves.join("")}
-        </div>
-        <div class="center-pedestal-column">
-          <div class="consecration-stage">
-            <div class="shelf-column-title" style="color:#f5b942;margin-bottom:4px;">Consecration Award</div>
-            <div class="award-spot consecration-spot ${consecrationTier ? "unlocked" : ""}" data-spot-id="spot-consecration">
-              ${consecrationTier ? renderBadgeChipHtml(consecrationTier, true, "xlarge") : `<span class="spot-placeholder-icon" style="font-size:2.1rem;color:#f5b942;">✦</span>`}
-            </div>
-          </div>
-          <div class="shelf-column-title" style="margin-bottom:-10px;">The 4 Pillars</div>
-          <div class="pillars-grid">${pillarSpotsHtml}</div>
-        </div>
-        <div class="shelf-column">
-          <div class="shelf-column-title">Achievements (12)</div>
-          ${rightShelves.join("")}
-        </div>
-      `;
+      shell.innerHTML = spotsHtml.join("");
 
       tooltipData.forEach((data) => {
         const el = shell.querySelector(`[data-spot-id="${data.id}"]`);
