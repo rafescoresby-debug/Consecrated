@@ -373,6 +373,41 @@
       color: var(--pos-green); min-height: 1.2em;
     }
 
+    /* Settings Tab */
+    .settings-card {
+      margin-top: 16px;
+      background: var(--neg-bg);
+      border: 1px solid var(--neg-border);
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      max-width: 680px;
+    }
+    .settings-card h3 {
+      font-size: 0.96rem;
+      color: #ff6b61;
+      margin-bottom: 4px;
+    }
+    .restart-btn {
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--neg-border);
+      background: rgba(255, 59, 48, 0.2);
+      color: #ff8a82;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .restart-btn:hover {
+      background: var(--neg-red);
+      color: #fff;
+    }
+
     /* Modal */
     .modal-overlay {
       display: none; position: fixed; inset: 0; z-index: 100;
@@ -426,6 +461,18 @@
       font-size: 0.85rem; cursor: pointer;
     }
     .delete-btn:hover { background: var(--neg-red); color: #fff; }
+    .confirm-no-btn {
+      flex: 1; padding: 10px; border-radius: 8px;
+      border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main); font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    }
+    .confirm-no-btn:hover { background: rgba(255, 255, 255, 0.16); }
+    .confirm-yes-btn {
+      flex: 1; padding: 10px; border-radius: 8px;
+      border: 1px solid var(--neg-border); background: var(--neg-red);
+      color: #fff; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    }
+    .confirm-yes-btn:hover { filter: brightness(1.1); }
 
     @media (max-width: 1080px) { .dashboard-grid { grid-template-columns: 1fr; } }
   </style>
@@ -460,6 +507,7 @@
           <button class="nav-btn" data-tab="points">Points</button>
           <button class="nav-btn" data-tab="achievements">Achievements</button>
           <button class="nav-btn" data-tab="store">Store</button>
+          <button class="nav-btn" data-tab="settings">Settings</button>
         </nav>
         <div class="streak-pill">
           <span class="ticker-label">STREAK:</span>
@@ -584,6 +632,24 @@
           <div class="store-toast" id="store-toast"></div>
         </div>
       </section>
+
+      <!-- SETTINGS TAB -->
+      <section id="settings" class="tab-panel">
+        <div class="panel-card full-panel">
+          <h2>SETTINGS</h2>
+          <p class="placeholder-text">Manage your saved progress and app preferences.</p>
+
+          <div class="settings-card">
+            <div>
+              <h3>Restart Progress</h3>
+              <p class="placeholder-text">
+                Erases all past entries, habits, points, unlocked slots, inventory, and themes so you can start completely over from 0.
+              </p>
+            </div>
+            <button type="button" class="restart-btn" id="open-restart-modal-btn">Restart Progress</button>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -671,22 +737,41 @@
     </div>
   </div>
 
+  <!-- Restart Progress Confirmation Modal -->
+  <div class="modal-overlay" id="restart-modal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="panel-header">
+        <h2>Restart Progress</h2>
+        <button type="button" class="icon-btn" id="close-restart-modal-btn" title="Close">&times;</button>
+      </div>
+      <p class="placeholder-text" style="margin-bottom: 18px; color: var(--text-main);">
+        Are you sure you want to restart your progress?
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="confirm-no-btn" id="restart-no-btn">No</button>
+        <button type="button" class="confirm-yes-btn" id="restart-yes-btn">Yes</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const DEFAULT_STATE = {
-      totalPoints: 0,
-      totalSpent: 0,
-      bonusPointsEarned: 0,
-      maxHabitSlots: 1,
-      habits: [],
-      dailyLogs: {},
-      achievements: [],
-      inventory: {
-        streakFreezes: 0,
-        pointMultipliers: 0
-      },
-      unlockedThemes: ["navy"],
-      activeTheme: "navy"
-    };
+    function createDefaultState() {
+      return {
+        totalPoints: 0,
+        totalSpent: 0,
+        bonusPointsEarned: 0,
+        maxHabitSlots: 1,
+        habits: [],
+        dailyLogs: {},
+        achievements: [],
+        inventory: {
+          streakFreezes: 0,
+          pointMultipliers: 0
+        },
+        unlockedThemes: ["navy"],
+        activeTheme: "navy"
+      };
+    }
 
     const PILLAR_ICONS = {
       physical: "🏋️",
@@ -752,7 +837,8 @@
 
     function loadState() {
       const saved = localStorage.getItem("consecrated_state");
-      const parsed = saved ? { ...DEFAULT_STATE, ...JSON.parse(saved) } : { ...DEFAULT_STATE };
+      const base = createDefaultState();
+      const parsed = saved ? { ...base, ...JSON.parse(saved) } : base;
       if (!parsed.dailyLogs) parsed.dailyLogs = {};
       if (!parsed.inventory) parsed.inventory = { streakFreezes: 0, pointMultipliers: 0 };
       if (!parsed.unlockedThemes) parsed.unlockedThemes = ["navy"];
@@ -766,12 +852,12 @@
       localStorage.setItem("consecrated_state", JSON.stringify(state));
     }
 
-    const appState = loadState();
+    let appState = loadState();
     let selectedDate = getTodayKey();
     let chartRangeDays = 7;
     let chartHitLines = [];
     let hoveredLineId = null;
-    let editingHabitId = null; // null = adding new habit; number = editing existing habit
+    let editingHabitId = null;
 
     function applyTheme(themeId) {
       document.body.classList.remove("theme-emerald", "theme-amethyst", "theme-gold");
@@ -799,7 +885,8 @@
           earned += getHabitPointsForDay(habit, val);
         });
       });
-      appState.totalPoints = earned - (appState.totalSpent || 0);
+      // Floor total points at 0 so balance can never go negative
+      appState.totalPoints = Math.max(0, earned - (appState.totalSpent || 0));
     }
 
     function getDayPercent(dateKey) {
@@ -1543,6 +1630,42 @@
       });
     }
 
+    function setupRestartModal() {
+      const modal = document.getElementById("restart-modal");
+      const openBtn = document.getElementById("open-restart-modal-btn");
+      const closeBtn = document.getElementById("close-restart-modal-btn");
+      const noBtn = document.getElementById("restart-no-btn");
+      const yesBtn = document.getElementById("restart-yes-btn");
+
+      function closeRestartModal() {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+      }
+
+      openBtn.addEventListener("click", () => {
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+      });
+
+      closeBtn.addEventListener("click", closeRestartModal);
+      noBtn.addEventListener("click", closeRestartModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeRestartModal();
+      });
+
+      yesBtn.addEventListener("click", () => {
+        localStorage.removeItem("consecrated_state");
+        appState = createDefaultState();
+        selectedDate = getTodayKey();
+        document.getElementById("active-date").value = selectedDate;
+        hoveredLineId = null;
+        document.getElementById("daily-alert-text").textContent =
+          "Progress restarted. Select a date to log or edit your habits (up to 30 days back).";
+        renderAll();
+        closeRestartModal();
+      });
+    }
+
     function setupTabs() {
       const buttons = document.querySelectorAll(".nav-btn");
       const panels = document.querySelectorAll(".tab-panel");
@@ -1564,6 +1687,7 @@
     setupChartHover();
     renderAll();
     setupHabitModal();
+    setupRestartModal();
     setupTabs();
   </script>
 </body>
