@@ -26,7 +26,6 @@
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
-    /* Unlockable Cosmetic Themes */
     body.theme-emerald {
       --bg-deep: #041d17;
       --bg-mid: #07332a;
@@ -146,7 +145,6 @@
     }
     .icon-btn:hover { background: rgba(92, 200, 255, 0.25); }
 
-    /* Date Bar */
     .date-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       padding: 8px 10px; margin-bottom: 12px;
@@ -198,7 +196,6 @@
     .chart-wrapper canvas { width: 100%; height: 100%; display: block; }
     .chart-meta-pill { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); margin-left: 6px; }
 
-    /* Graph Hover Tooltip */
     .chart-tooltip {
       position: absolute;
       pointer-events: none;
@@ -221,7 +218,6 @@
     .tooltip-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
     .tooltip-sub { color: var(--text-muted); font-size: 0.7rem; }
 
-    /* Habit Card Stats Hover Popover */
     .habit-popover {
       position: fixed;
       pointer-events: none;
@@ -323,7 +319,6 @@
       color: var(--text-muted);
     }
 
-    /* Streak Medals, Gems & Prismatic Astral Star */
     .streak-badge-chip {
       position: relative;
       display: inline-flex;
@@ -398,7 +393,6 @@
     .streak-badge-chip.large.astral-star::before { font-size: 1.7rem; }
     .streak-badge-chip.xlarge.astral-star::before { font-size: 2.4rem; }
 
-    /* Glistening / Shiny animation when best streak == current streak */
     .streak-badge-chip.is-glistening {
       box-shadow: 0 0 12px rgba(255, 255, 255, 0.6), 0 0 18px rgba(245, 185, 66, 0.5);
     }
@@ -424,9 +418,6 @@
       to { transform: scale(1); }
     }
 
-    /* ============================================================
-       TROPHY CASE (ACHIEVEMENTS TAB)
-       ============================================================ */
     .trophy-case-shell {
       position: relative;
       display: grid;
@@ -505,7 +496,6 @@
       pointer-events: none;
     }
 
-    /* Center Column: Consecration Award + 4 Pillars */
     .center-pedestal-column {
       display: flex;
       flex-direction: column;
@@ -560,7 +550,6 @@
       pointer-events: none;
     }
 
-    /* Award Hover Tooltip */
     .award-tooltip {
       position: fixed;
       pointer-events: none;
@@ -604,7 +593,6 @@
     .alert-title { font-size: 0.84rem; font-weight: 700; color: #ff6b61; margin-bottom: 6px; }
     .placeholder-text { color: var(--text-muted); font-size: 0.86rem; line-height: 1.5; }
 
-    /* Habits */
     .habits-list { flex: 1; display: flex; flex-direction: column; gap: 10px; }
     .habit-card {
       position: relative; padding: 12px 14px; border-radius: 8px;
@@ -687,7 +675,6 @@
     .score-pos { color: var(--pos-green); font-weight: 700; }
     .score-neg { color: var(--neg-red); font-weight: 700; }
 
-    /* Store Tab Dark Glass Cards */
     .store-header-bar {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
       gap: 12px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--glass-border);
@@ -750,7 +737,6 @@
       color: var(--pos-green); min-height: 1.2em;
     }
 
-    /* Settings Tab */
     .settings-card {
       margin-top: 16px;
       background: var(--neg-bg);
@@ -778,7 +764,6 @@
     }
     .restart-btn:hover { background: var(--neg-red); color: #fff; }
 
-    /* Modal */
     .modal-overlay {
       display: none; position: fixed; inset: 0; z-index: 100;
       background: rgba(4, 14, 24, 0.72); backdrop-filter: blur(6px);
@@ -842,7 +827,6 @@
     }
     .confirm-yes-btn:hover { filter: brightness(1.1); }
 
-    /* Flying Gold Coin Animation */
     .flying-coin {
       position: fixed;
       width: 14px;
@@ -991,7 +975,6 @@
         </div>
       </section>
 
-      <!-- ACHIEVEMENTS TROPHY CASE TAB -->
       <section id="achievements" class="tab-panel">
         <div class="panel-card full-panel">
           <div class="store-header-bar">
@@ -1015,7 +998,6 @@
         </div>
       </section>
 
-      <!-- STORE TAB -->
       <section id="store" class="tab-panel">
         <div class="panel-card full-panel">
           <div class="store-header-bar">
@@ -1049,7 +1031,6 @@
         </div>
       </section>
 
-      <!-- SETTINGS TAB -->
       <section id="settings" class="tab-panel">
         <div class="panel-card full-panel">
           <h2>SETTINGS</h2>
@@ -1069,13 +1050,9 @@
     </main>
   </div>
 
-  <!-- Habit Card Hover Stats Popover -->
   <div class="habit-popover" id="habit-popover" aria-hidden="true"></div>
-
-  <!-- Trophy Case Dotted-Circle Hover Tooltip -->
   <div class="award-tooltip" id="award-tooltip" aria-hidden="true"></div>
 
-  <!-- Add / Edit Habit Modal -->
   <div class="modal-overlay" id="habit-modal" aria-hidden="true">
     <div class="modal-card">
       <div class="panel-header">
@@ -1159,7 +1136,6 @@
     </div>
   </div>
 
-  <!-- Restart Progress Confirmation Modal -->
   <div class="modal-overlay" id="restart-modal" aria-hidden="true">
     <div class="modal-card">
       <div class="panel-header">
@@ -1231,7 +1207,6 @@
       { id: "gold", name: "Solar Gold", icon: "✨", price: 300, desc: "Obsidian dark base with warm amber-gold borders." }
     ];
 
-    // Helper: pick highest unlocked tier index (-1 if none)
     function getTierIndexByValue(val, thresholds) {
       let idx = -1;
       thresholds.forEach((t, i) => { if (val >= t) idx = i; });
@@ -1255,7 +1230,9 @@
     }
 
     function hexToRgba(hex, alpha) {
-      if (!hex || !hex.startsWith("#") || hex.length !== 7) return `rgba(255, 255, 255, ${alpha})`;
+      if (!hex || typeof hex !== "string" || !hex.startsWith("#") || hex.length !== 7) {
+        return `rgba(255, 255, 255, ${alpha})`;
+      }
       const r = parseInt(hex.slice(1, 3), 16);
       const g = parseInt(hex.slice(3, 5), 16);
       const b = parseInt(hex.slice(5, 7), 16);
@@ -1263,7 +1240,7 @@
     }
 
     function getHabitHexColor(habit) {
-      return habit.color || PILLAR_DEFAULT_HEX[habit.pillar] || "#5cc8ff";
+      return (habit && habit.color) || PILLAR_DEFAULT_HEX[habit && habit.pillar] || "#5cc8ff";
     }
 
     function getNextSlotCost(currentMaxSlots) {
@@ -1282,8 +1259,10 @@
     }
 
     function parseDateKey(dateKey) {
+      if (!dateKey || typeof dateKey !== "string" || !dateKey.includes("-")) return new Date();
       const [y, m, d] = dateKey.split("-").map(Number);
-      return new Date(y, m - 1, d);
+      const dt = new Date(y, (m || 1) - 1, d || 1);
+      return isNaN(dt.getTime()) ? new Date() : dt;
     }
 
     function formatShortDate(dateKey) {
@@ -1300,24 +1279,43 @@
     }
 
     function loadState() {
-      const saved = localStorage.getItem("consecrated_state");
       const base = createDefaultState();
-      const parsed = saved ? { ...base, ...JSON.parse(saved) } : base;
-      if (!parsed.dailyLogs) parsed.dailyLogs = {};
-      if (!parsed.frozenDates) parsed.frozenDates = [];
-      if (!parsed.backloggedDays) parsed.backloggedDays = [];
-      if (!parsed.inventory) parsed.inventory = { streakFreezes: 0, pointMultipliers: 0 };
-      if (!parsed.unlockedThemes) parsed.unlockedThemes = ["navy"];
-      if (!parsed.activeTheme) parsed.activeTheme = "navy";
-      if (typeof parsed.totalSpent !== "number") parsed.totalSpent = 0;
-      if (typeof parsed.bonusPointsEarned !== "number") parsed.bonusPointsEarned = 0;
-      if (typeof parsed.storePurchases !== "number") parsed.storePurchases = 0;
-      if (typeof parsed.multipliersUsed !== "number") parsed.multipliersUsed = 0;
-      return parsed;
+      try {
+        const saved = localStorage.getItem("consecrated_state");
+        if (!saved) return base;
+        const parsed = JSON.parse(saved);
+        if (!parsed || typeof parsed !== "object") return base;
+        return {
+          ...base,
+          ...parsed,
+          habits: Array.isArray(parsed.habits) ? parsed.habits : [],
+          dailyLogs: parsed.dailyLogs && typeof parsed.dailyLogs === "object" ? parsed.dailyLogs : {},
+          frozenDates: Array.isArray(parsed.frozenDates) ? parsed.frozenDates : [],
+          backloggedDays: Array.isArray(parsed.backloggedDays) ? parsed.backloggedDays : [],
+          unlockedThemes: Array.isArray(parsed.unlockedThemes) ? parsed.unlockedThemes : ["navy"],
+          inventory: {
+            streakFreezes: Number(parsed.inventory?.streakFreezes) || 0,
+            pointMultipliers: Number(parsed.inventory?.pointMultipliers) || 0
+          },
+          totalSpent: Number(parsed.totalSpent) || 0,
+          bonusPointsEarned: Number(parsed.bonusPointsEarned) || 0,
+          storePurchases: Number(parsed.storePurchases) || 0,
+          multipliersUsed: Number(parsed.multipliersUsed) || 0,
+          maxHabitSlots: Math.max(1, Number(parsed.maxHabitSlots) || 1),
+          activeTheme: parsed.activeTheme || "navy"
+        };
+      } catch (err) {
+        console.warn("Could not read saved state, starting fresh:", err);
+        return base;
+      }
     }
 
     function saveState(state) {
-      localStorage.setItem("consecrated_state", JSON.stringify(state));
+      try {
+        localStorage.setItem("consecrated_state", JSON.stringify(state));
+      } catch (err) {
+        console.warn("Could not save state:", err);
+      }
     }
 
     let appState = loadState();
@@ -1336,14 +1334,14 @@
     }
 
     function getHabitValue(dateKey, habitId) {
-      return (appState.dailyLogs[dateKey] && appState.dailyLogs[dateKey][habitId]) || 0;
+      return (appState.dailyLogs[dateKey] && Number(appState.dailyLogs[dateKey][habitId])) || 0;
     }
 
     function getHabitPointsForDay(habit, value) {
       if (habit.polarity === "positive") {
-        return value >= habit.goal ? habit.points : 0;
+        return value >= habit.goal ? (Number(habit.points) || 0) : 0;
       }
-      return value > 0 ? -habit.points : 0;
+      return value > 0 ? -(Number(habit.points) || 0) : 0;
     }
 
     function getLifetimeEarnedPoints() {
@@ -1400,7 +1398,7 @@
       const startKey = toDateKey(startDate);
       const dayKeys = [];
       const cursor = new Date(startDate);
-      while (cursor <= todayDate) {
+      while (cursor <= todayDate && dayKeys.length < 2000) {
         dayKeys.push(toDateKey(cursor));
         cursor.setDate(cursor.getDate() + 1);
       }
@@ -1418,9 +1416,7 @@
           daysMet += 1;
           runningStreak += 1;
           if (runningStreak > bestStreak) bestStreak = runningStreak;
-        } else if (isFrozen) {
-          // Freeze preserves streak
-        } else {
+        } else if (!isFrozen) {
           runningStreak = 0;
         }
       });
@@ -1479,10 +1475,11 @@
       };
     }
 
-    // Compute Pillar-wide streak (days where all habits in that pillar met their goal)
     function computePillarStats(pillar) {
       const pHabits = appState.habits.filter((h) => h.pillar === pillar);
-      if (pHabits.length === 0) return { hasHabits: false, bestStreak: 0, currentStreak: 0, badgeTier: null, isGlistening: false };
+      if (pHabits.length === 0) {
+        return { hasHabits: false, bestStreak: 0, currentStreak: 0, badgeTier: null, isGlistening: false };
+      }
 
       const todayKey = getTodayKey();
       const todayDate = parseDateKey(todayKey);
@@ -1500,7 +1497,7 @@
 
       const dayKeys = [];
       const cur = new Date(startDate);
-      while (cur <= todayDate) {
+      while (cur <= todayDate && dayKeys.length < 2000) {
         dayKeys.push(toDateKey(cur));
         cur.setDate(cur.getDate() + 1);
       }
@@ -1538,13 +1535,11 @@
       return { hasHabits: true, bestStreak, currentStreak, badgeTier, isGlistening };
     }
 
-    // Compute the 12 right-shelf achievements
     function computeRightShelfAchievements() {
       const statsList = appState.habits.map((h) => ({ h, s: computeHabitStats(h) }));
       const negStats = statsList.filter((x) => x.h.polarity === "negative");
       const highWeightStats = statsList.filter((x) => (x.h.weight || 0) >= 12);
 
-      // The All-Rounder: streak >= X across Y habits
       const allRounderTiers = [
         { streak: 3, habits: 3 }, { streak: 7, habits: 5 }, { streak: 14, habits: 6 },
         { streak: 30, habits: 7 }, { streak: 60, habits: 8 }, { streak: 90, habits: 9 },
@@ -1557,20 +1552,20 @@
       });
       const arNext = allRounderTiers[arIdx + 1];
 
-      // Shadow Slayer (negative habits)
       const shadowBest = negStats.reduce((m, x) => Math.max(m, x.s.bestStreak), 0);
       const shadowThresholds = [7, 30, 60, 90, 120, 150, 180, 365];
       const shIdx = getTierIndexByValue(shadowBest, shadowThresholds);
       const shNext = shadowThresholds[shIdx + 1];
 
-      // The Perfectionist (overall daily 100%+ streak)
       let perfBest = 0, perfRun = 0;
       const logDates = Object.keys(appState.dailyLogs).sort();
       if (logDates.length > 0 && appState.habits.length > 0) {
         const dStart = parseDateKey(logDates[0]);
         const dEnd = parseDateKey(getTodayKey());
         const c = new Date(dStart);
-        while (c <= dEnd) {
+        let guard = 0;
+        while (c <= dEnd && guard < 2000) {
+          guard += 1;
           const k = toDateKey(c);
           if (getDayPercent(k) >= 100) {
             perfRun += 1;
@@ -1585,13 +1580,11 @@
       const pfIdx = getTierIndexByValue(perfBest, perfThresholds);
       const pfNext = perfThresholds[pfIdx + 1];
 
-      // Point Tycoon
       const lifetimePts = getLifetimeEarnedPoints();
       const ptThresholds = [100, 250, 500, 1000, 2500, 5000, 10000, 25000];
       const ptIdx = getTierIndexByValue(lifetimePts, ptThresholds);
       const ptNext = ptThresholds[ptIdx + 1];
 
-      // The Overachiever (days where a habit hit >= 150%)
       let overDays = 0;
       Object.keys(appState.dailyLogs).forEach((k) => {
         const anyOver = appState.habits.some((h) => h.goal > 0 && (getHabitValue(k, h.id) / h.goal) >= 1.5);
@@ -1601,31 +1594,26 @@
       const ovIdx = getTierIndexByValue(overDays, overThresholds);
       const ovNext = overThresholds[ovIdx + 1];
 
-      // Comeback Kid (count of habits with best >= 7 and current >= 7 after gap; simplified placeholder counter)
       const comebackCount = statsList.filter((x) => x.s.bestStreak >= 7 && x.s.totalDays > x.s.bestStreak + 1).length;
       const cbThresholds = [1, 2, 3, 5, 7, 10, 15, 20];
       const cbIdx = getTierIndexByValue(comebackCount, cbThresholds);
       const cbNext = cbThresholds[cbIdx + 1];
 
-      // The Collector (Store purchases)
       const purchases = appState.storePurchases || 0;
       const colThresholds = [1, 3, 5, 8, 12, 18, 25, 40];
       const colIdx = getTierIndexByValue(purchases, colThresholds);
       const colNext = colThresholds[colIdx + 1];
 
-      // The Architect (high-weight habit streak)
       const archBest = highWeightStats.reduce((m, x) => Math.max(m, x.s.bestStreak), 0);
       const archThresholds = [3, 7, 14, 30, 60, 90, 180, 365];
       const arcIdx = getTierIndexByValue(archBest, archThresholds);
       const arcNext = archThresholds[arcIdx + 1];
 
-      // The Time Traveler (past days caught up)
       const backlogged = (appState.backloggedDays || []).length;
       const ttThresholds = [3, 7, 14, 30, 60, 90, 120, 180];
       const ttIdx = getTierIndexByValue(backlogged, ttThresholds);
       const ttNext = ttThresholds[ttIdx + 1];
 
-      // The Ironclad (streak with 0 freezes used)
       const ironBest = (appState.frozenDates || []).length === 0
         ? statsList.reduce((m, x) => Math.max(m, x.s.bestStreak), 0)
         : 0;
@@ -1633,14 +1621,12 @@
       const irIdx = getTierIndexByValue(ironBest, ironThresholds);
       const irNext = ironThresholds[irIdx + 1];
 
-      // Multiplier Master
       const multUsed = appState.multipliersUsed || 0;
       const mmThresholds = [1, 3, 5, 10, 15, 25, 40, 60];
       const mmIdx = getTierIndexByValue(multUsed, mmThresholds);
       const mmNext = mmThresholds[mmIdx + 1];
 
-      // Weekend Warrior (consecutive weekends with >= 80% day score)
-      let weekendCount = 0;
+      const weekendCount = 0;
       const wkThresholds = [2, 4, 8, 12, 18, 26, 36, 52];
       const wkIdx = getTierIndexByValue(weekendCount, wkThresholds);
       const wkNext = wkThresholds[wkIdx + 1];
@@ -1657,7 +1643,7 @@
 
       return [
         makeItem("The All-Rounder", "🌐", arIdx,
-          `See habit streaks`, arNext ? `${arNext.streak}-day streak across ${arNext.habits} habits` : ""),
+          "See habit streaks", arNext ? `${arNext.streak}-day streak across ${arNext.habits} habits` : ""),
         makeItem("Shadow Slayer", "🛡️", shIdx,
           `${shadowBest} days`, `${shNext}-day streak avoiding a negative habit`),
         makeItem("The Perfectionist", "💯", pfIdx,
@@ -1685,6 +1671,7 @@
 
     function showAwardTooltip(el, title, tierLabel, nextHtml) {
       const tip = document.getElementById("award-tooltip");
+      if (!tip) return;
       tip.innerHTML = `
         <div class="award-tooltip-title">${title}</div>
         <div class="award-tooltip-tier">${tierLabel}</div>
@@ -1715,19 +1702,21 @@
     }
 
     function renderAchievements() {
+      const shell = document.getElementById("trophy-case-shell");
+      if (!shell) return;
+
       const statsList = appState.habits.map((h) => ({ habit: h, stats: computeHabitStats(h) }));
       const totalDaysCompleted = statsList.reduce((sum, s) => sum + s.stats.daysMet, 0);
-      document.getElementById("ach-total-days").textContent = totalDaysCompleted;
-      document.getElementById("ach-freezes").textContent = appState.inventory.streakFreezes;
+      const totalDaysEl = document.getElementById("ach-total-days");
+      const freezesEl = document.getElementById("ach-freezes");
+      if (totalDaysEl) totalDaysEl.textContent = totalDaysCompleted;
+      if (freezesEl) freezesEl.textContent = appState.inventory.streakFreezes;
 
-      const shell = document.getElementById("trophy-case-shell");
       const tooltipData = [];
-
       function registerTooltip(id, title, tierLabel, nextHtml) {
         tooltipData.push({ id, title, tierLabel, nextHtml });
       }
 
-      // LEFT SIDE: 3 shelves of 4 = 12 habit badge spots
       const leftShelves = [];
       for (let s = 0; s < 3; s++) {
         let spotsHtml = "";
@@ -1772,7 +1761,6 @@
         leftShelves.push(`<div class="glass-shelf">${spotsHtml}</div>`);
       }
 
-      // CENTER: 4 Pillar Awards + Top-Center Consecration Award
       const pillarKeys = ["physical", "spiritual", "social", "intellectual"];
       const pillarResults = pillarKeys.map((p) => ({ pillar: p, ...computePillarStats(p) }));
       const lowestTierIdx = pillarResults.reduce((minIdx, p) => {
@@ -1814,7 +1802,6 @@
         `;
       }).join("");
 
-      // RIGHT SIDE: 3 shelves of 4 = 12 achievements
       const rightItems = computeRightShelfAchievements();
       const rightShelves = [];
       for (let s = 0; s < 3; s++) {
@@ -1859,7 +1846,6 @@
         </div>
       `;
 
-      // Bind hover tooltips to every dotted circle
       tooltipData.forEach((data) => {
         const el = shell.querySelector(`[data-spot-id="${data.id}"]`);
         if (!el) return;
@@ -1871,6 +1857,7 @@
 
     function showHabitPopover(cardEl, habit) {
       const popover = document.getElementById("habit-popover");
+      if (!popover) return;
       const stats = computeHabitStats(habit);
       const lineColor = getHabitHexColor(habit);
       const ptsClass = stats.totalPoints < 0 ? "neg" : "pos";
@@ -1936,13 +1923,9 @@
       const popH = popover.offsetHeight || 240;
 
       let left = rect.right + 12;
-      if (left + popW > window.innerWidth - 10) {
-        left = Math.max(10, rect.left - popW - 12);
-      }
+      if (left + popW > window.innerWidth - 10) left = Math.max(10, rect.left - popW - 12);
       let top = rect.top;
-      if (top + popH > window.innerHeight - 10) {
-        top = Math.max(10, window.innerHeight - popH - 10);
-      }
+      if (top + popH > window.innerHeight - 10) top = Math.max(10, window.innerHeight - popH - 10);
 
       popover.style.left = `${left}px`;
       popover.style.top = `${top}px`;
@@ -1972,17 +1955,13 @@
       return Math.round(weightedSum / totalWeight);
     }
 
-    function easeOutCubic(t) {
-      return 1 - Math.pow(1 - t, 3);
-    }
+    function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
 
     function animateChartGrowth(dateKey, habitId, fromHabitVal, toHabitVal, fromDayPct, toDayPct, duration = 650) {
       const startTime = performance.now();
-
       function frame(now) {
         const progress = Math.min(1, (now - startTime) / duration);
         const eased = easeOutCubic(progress);
-
         if (progress < 1) {
           chartAnimationState = {
             dateKey,
@@ -1997,7 +1976,6 @@
           renderChart();
         }
       }
-
       requestAnimationFrame(frame);
     }
 
@@ -2007,12 +1985,10 @@
 
       const pillEl = targetEl.closest(".ticker-pill");
       const endRect = targetEl.getBoundingClientRect();
-
       const startX = startRect.left + startRect.width / 2;
       const startY = startRect.top + startRect.height / 2;
       const endX = endRect.left + endRect.width / 2;
       const endY = endRect.top + endRect.height / 2;
-
       const coinCount = Math.min(12, Math.max(4, Math.round(pointsEarned / 2)));
       const targetTotal = appState.totalPoints;
       const startDisplayTotal = Math.max(0, targetTotal - pointsEarned);
@@ -2049,13 +2025,11 @@
             ],
             { duration: 420 + Math.random() * 140, easing: "cubic-bezier(0.5, 0, 0.75, 0)", fill: "forwards" }
           );
-
           flyAnim.onfinish = () => {
             coin.remove();
             landedCount += 1;
             const progress = landedCount / coinCount;
             targetEl.textContent = Math.round(startDisplayTotal + pointsEarned * progress);
-
             if (pillEl) {
               pillEl.classList.remove("ticker-pop");
               void pillEl.offsetWidth;
@@ -2108,24 +2082,21 @@
 
       const newDayPct = getDayPercent(dateKey);
       const pct = habit.goal > 0 ? Math.round((cleanVal / habit.goal) * 100) : 0;
-      document.getElementById("daily-alert-text").textContent =
-        `Saved ${formatShortDate(dateKey)}: "${habit.name}" set to ${cleanVal} ${habit.unit} (${pct}%).${bonusMsg}`;
+      const alertEl = document.getElementById("daily-alert-text");
+      if (alertEl) {
+        alertEl.textContent = `Saved ${formatShortDate(dateKey)}: "${habit.name}" set to ${cleanVal} ${habit.unit} (${pct}%).${bonusMsg}`;
+      }
 
       const pointsGained = Math.max(0, newPts - prevPts) + (bonusMsg ? newPts : 0);
-
       renderAll();
 
-      if (pointsGained > 0 && startRect) {
-        launchCoinBurst(startRect, pointsGained);
-      }
-
-      if (prevVal !== cleanVal) {
-        animateChartGrowth(dateKey, habitId, prevVal, cleanVal, prevDayPct, newDayPct);
-      }
+      if (pointsGained > 0 && startRect) launchCoinBurst(startRect, pointsGained);
+      if (prevVal !== cleanVal) animateChartGrowth(dateKey, habitId, prevVal, cleanVal, prevDayPct, newDayPct);
     }
 
     function showStoreToast(msg) {
       const el = document.getElementById("store-toast");
+      if (!el) return;
       el.textContent = msg;
       setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, 3500);
     }
@@ -2162,7 +2133,7 @@
       appState.inventory.pointMultipliers += 1;
       recalculateTotalPoints();
       saveState(appState);
-      showStoreToast(`Bought 1 Point Multiplier (2×) for ${cost} pts! Applies to your next completed habit.`);
+      showStoreToast(`Bought 1 Point Multiplier (2×) for ${cost} pts!`);
       renderAll();
     }
 
@@ -2193,108 +2164,103 @@
 
     function renderStore() {
       recalculateTotalPoints();
-      document.getElementById("store-balance").textContent = `${appState.totalPoints} pts`;
-      document.getElementById("store-freezes").textContent = appState.inventory.streakFreezes;
-      document.getElementById("store-multipliers").textContent = appState.inventory.pointMultipliers;
+      const balEl = document.getElementById("store-balance");
+      const frzEl = document.getElementById("store-freezes");
+      const mltEl = document.getElementById("store-multipliers");
+      if (balEl) balEl.textContent = `${appState.totalPoints} pts`;
+      if (frzEl) frzEl.textContent = appState.inventory.streakFreezes;
+      if (mltEl) mltEl.textContent = appState.inventory.pointMultipliers;
 
       const slotCost = getNextSlotCost(appState.maxHabitSlots);
       const nextSlotNum = appState.maxHabitSlots + 1;
-      const freezeCost = 40;
-      const multCost = 75;
-
       const upgradesGrid = document.getElementById("store-upgrades-grid");
-      upgradesGrid.innerHTML = `
-        <div class="store-card">
-          <div>
-            <div class="store-card-top">
-              <span class="store-icon">➕</span>
-              <span class="store-badge">OWNED: ${appState.maxHabitSlots}</span>
-            </div>
-            <h3>Habit Slot #${nextSlotNum}</h3>
-            <p>Unlock an additional habit slot. No maximum cap (2nd: 25, 3rd: 100, 4th: 250, 5th+: 1000).</p>
-          </div>
-          <button type="button" class="buy-btn" id="buy-slot-btn" ${appState.totalPoints < slotCost ? "disabled" : ""}>
-            Buy · ${slotCost} pts
-          </button>
-        </div>
-
-        <div class="store-card">
-          <div>
-            <div class="store-card-top">
-              <span class="store-icon">❄️</span>
-              <span class="store-badge">IN BAG: ${appState.inventory.streakFreezes}</span>
-            </div>
-            <h3>Streak Freeze</h3>
-            <p>Protects your daily streak if you miss a day of logging.</p>
-          </div>
-          <button type="button" class="buy-btn" id="buy-freeze-btn" ${appState.totalPoints < freezeCost ? "disabled" : ""}>
-            Buy · ${freezeCost} pts
-          </button>
-        </div>
-
-        <div class="store-card">
-          <div>
-            <div class="store-card-top">
-              <span class="store-icon">⚡</span>
-              <span class="store-badge">IN BAG: ${appState.inventory.pointMultipliers}</span>
-            </div>
-            <h3>2× Point Multiplier</h3>
-            <p>Automatically doubles the points earned on your next completed positive habit.</p>
-          </div>
-          <button type="button" class="buy-btn" id="buy-mult-btn" ${appState.totalPoints < multCost ? "disabled" : ""}>
-            Buy · ${multCost} pts
-          </button>
-        </div>
-      `;
-
-      document.getElementById("buy-slot-btn").addEventListener("click", purchaseHabitSlot);
-      document.getElementById("buy-freeze-btn").addEventListener("click", purchaseStreakFreeze);
-      document.getElementById("buy-mult-btn").addEventListener("click", purchaseMultiplier);
-
-      const themesGrid = document.getElementById("store-themes-grid");
-      themesGrid.innerHTML = STORE_THEMES.map((t) => {
-        const owned = appState.unlockedThemes.includes(t.id);
-        const equipped = appState.activeTheme === t.id;
-        let btnHtml = "";
-
-        if (equipped) {
-          btnHtml = `<button type="button" class="buy-btn equipped" disabled>Equipped</button>`;
-        } else if (owned) {
-          btnHtml = `<button type="button" class="buy-btn equip" data-theme-id="${t.id}">Equip Theme</button>`;
-        } else {
-          btnHtml = `<button type="button" class="buy-btn" data-theme-id="${t.id}" ${appState.totalPoints < t.price ? "disabled" : ""}>Buy · ${t.price} pts</button>`;
-        }
-
-        return `
+      if (upgradesGrid) {
+        upgradesGrid.innerHTML = `
           <div class="store-card">
             <div>
               <div class="store-card-top">
-                <span class="store-icon">${t.icon}</span>
-                <span class="store-badge">${equipped ? "ACTIVE" : owned ? "OWNED" : "THEME"}</span>
+                <span class="store-icon">➕</span>
+                <span class="store-badge">OWNED: ${appState.maxHabitSlots}</span>
               </div>
-              <h3>${t.name}</h3>
-              <p>${t.desc}</p>
+              <h3>Habit Slot #${nextSlotNum}</h3>
+              <p>Unlock an additional habit slot. No maximum cap (2nd: 25, 3rd: 100, 4th: 250, 5th+: 1000).</p>
             </div>
-            ${btnHtml}
+            <button type="button" class="buy-btn" id="buy-slot-btn" ${appState.totalPoints < slotCost ? "disabled" : ""}>Buy · ${slotCost} pts</button>
+          </div>
+          <div class="store-card">
+            <div>
+              <div class="store-card-top">
+                <span class="store-icon">❄️</span>
+                <span class="store-badge">IN BAG: ${appState.inventory.streakFreezes}</span>
+              </div>
+              <h3>Streak Freeze</h3>
+              <p>Protects your daily streak if you miss a day of logging.</p>
+            </div>
+            <button type="button" class="buy-btn" id="buy-freeze-btn" ${appState.totalPoints < 40 ? "disabled" : ""}>Buy · 40 pts</button>
+          </div>
+          <div class="store-card">
+            <div>
+              <div class="store-card-top">
+                <span class="store-icon">⚡</span>
+                <span class="store-badge">IN BAG: ${appState.inventory.pointMultipliers}</span>
+              </div>
+              <h3>2× Point Multiplier</h3>
+              <p>Automatically doubles the points earned on your next completed positive habit.</p>
+            </div>
+            <button type="button" class="buy-btn" id="buy-mult-btn" ${appState.totalPoints < 75 ? "disabled" : ""}>Buy · 75 pts</button>
           </div>
         `;
-      }).join("");
+        document.getElementById("buy-slot-btn")?.addEventListener("click", purchaseHabitSlot);
+        document.getElementById("buy-freeze-btn")?.addEventListener("click", purchaseStreakFreeze);
+        document.getElementById("buy-mult-btn")?.addEventListener("click", purchaseMultiplier);
+      }
 
-      themesGrid.querySelectorAll("[data-theme-id]").forEach((btn) => {
-        btn.addEventListener("click", () => handleThemeAction(btn.dataset.themeId));
-      });
+      const themesGrid = document.getElementById("store-themes-grid");
+      if (themesGrid) {
+        themesGrid.innerHTML = STORE_THEMES.map((t) => {
+          const owned = appState.unlockedThemes.includes(t.id);
+          const equipped = appState.activeTheme === t.id;
+          let btnHtml = equipped
+            ? `<button type="button" class="buy-btn equipped" disabled>Equipped</button>`
+            : owned
+            ? `<button type="button" class="buy-btn equip" data-theme-id="${t.id}">Equip Theme</button>`
+            : `<button type="button" class="buy-btn" data-theme-id="${t.id}" ${appState.totalPoints < t.price ? "disabled" : ""}>Buy · ${t.price} pts</button>`;
+          return `
+            <div class="store-card">
+              <div>
+                <div class="store-card-top">
+                  <span class="store-icon">${t.icon}</span>
+                  <span class="store-badge">${equipped ? "ACTIVE" : owned ? "OWNED" : "THEME"}</span>
+                </div>
+                <h3>${t.name}</h3>
+                <p>${t.desc}</p>
+              </div>
+              ${btnHtml}
+            </div>
+          `;
+        }).join("");
+        themesGrid.querySelectorAll("[data-theme-id]").forEach((btn) => {
+          btn.addEventListener("click", () => handleThemeAction(btn.dataset.themeId));
+        });
+      }
     }
 
     function renderTopBar() {
       recalculateTotalPoints();
-      document.getElementById("total-points").textContent = appState.totalPoints;
-      document.getElementById("habit-slots").textContent = `${appState.habits.length} / ${appState.maxHabitSlots}`;
-      const bestActive = appState.habits.reduce((m, h) => Math.max(m, computeHabitStats(h).currentStreak), 0);
-      document.getElementById("daily-streak").textContent = `${bestActive} DAY${bestActive === 1 ? "" : "S"}`;
+      const ptsEl = document.getElementById("total-points");
+      const slotsEl = document.getElementById("habit-slots");
+      const streakEl = document.getElementById("daily-streak");
+      if (ptsEl) ptsEl.textContent = appState.totalPoints;
+      if (slotsEl) slotsEl.textContent = `${appState.habits.length} / ${appState.maxHabitSlots}`;
+      if (streakEl) {
+        const bestActive = appState.habits.reduce((m, h) => Math.max(m, computeHabitStats(h).currentStreak), 0);
+        streakEl.textContent = `${bestActive} DAY${bestActive === 1 ? "" : "S"}`;
+      }
     }
 
     function renderHabits() {
       const listEl = document.getElementById("habits-list");
+      if (!listEl) return;
       listEl.innerHTML = "";
       hideHabitPopover();
 
@@ -2362,17 +2328,17 @@
         card.addEventListener("mouseleave", hideHabitPopover);
 
         const input = card.querySelector(`#log-input-${habit.id}`);
-        card.querySelector(`[data-edit-id="${habit.id}"]`).addEventListener("click", () => {
+        card.querySelector(`[data-edit-id="${habit.id}"]`)?.addEventListener("click", () => {
           hideHabitPopover();
           openEditHabitModal(habit.id);
         });
-        card.querySelector(`[data-sub-id="${habit.id}"]`).addEventListener("click", () => {
+        card.querySelector(`[data-sub-id="${habit.id}"]`)?.addEventListener("click", () => {
           setHabitValueForDate(selectedDate, habit.id, val - 1);
         });
-        card.querySelector(`[data-add-id="${habit.id}"]`).addEventListener("click", () => {
+        card.querySelector(`[data-add-id="${habit.id}"]`)?.addEventListener("click", () => {
           setHabitValueForDate(selectedDate, habit.id, val + 1);
         });
-        card.querySelector(`[data-set-id="${habit.id}"]`).addEventListener("click", () => {
+        card.querySelector(`[data-set-id="${habit.id}"]`)?.addEventListener("click", () => {
           setHabitValueForDate(selectedDate, habit.id, input.value);
         });
 
@@ -2383,7 +2349,9 @@
     function renderRightColumn() {
       const overviewEl = document.getElementById("goal-overview");
       const scorecardEl = document.getElementById("momentum-scorecard");
-      document.getElementById("scorecard-heading").textContent = `Scorecard · ${formatShortDate(selectedDate)}`;
+      const headingEl = document.getElementById("scorecard-heading");
+      if (headingEl) headingEl.textContent = `Scorecard · ${formatShortDate(selectedDate)}`;
+      if (!overviewEl || !scorecardEl) return;
 
       if (appState.habits.length === 0) {
         overviewEl.innerHTML = `<div class="empty-slot-box compact"><p class="placeholder-text">Add a habit to track pillar tags.</p></div>`;
@@ -2426,6 +2394,7 @@
     function renderChart() {
       const canvas = document.getElementById("polarity-chart");
       const metaEl = document.getElementById("chart-last-delta");
+      if (!canvas || !canvas.parentElement) return;
       const rect = canvas.parentElement.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) return;
 
@@ -2449,7 +2418,7 @@
         });
       }
 
-      metaEl.textContent = `${formatShortDate(selectedDate)}: ${getDayPercent(selectedDate)}%`;
+      if (metaEl) metaEl.textContent = `${formatShortDate(selectedDate)}: ${getDayPercent(selectedDate)}%`;
 
       const padX = 46;
       const padY = 44;
@@ -2523,12 +2492,7 @@
         ctx.stroke();
         ctx.restore();
 
-        chartHitLines.push({
-          id: String(habit.id),
-          name: habit.name,
-          color: hex,
-          coords
-        });
+        chartHitLines.push({ id: String(habit.id), name: habit.name, color: hex, coords });
       });
 
       const overallCoords = series.map((s, idx) => ({
@@ -2548,12 +2512,7 @@
         ctx.stroke();
       }
 
-      chartHitLines.push({
-        id: "overall",
-        name: "Overall Progress",
-        color: "#00c853",
-        coords: overallCoords
-      });
+      chartHitLines.push({ id: "overall", name: "Overall Progress", color: "#00c853", coords: overallCoords });
 
       ctx.font = "11px ui-monospace, monospace";
       const labelStep = series.length > 14 ? 4 : series.length > 7 ? 2 : 1;
@@ -2586,6 +2545,7 @@
     function setupChartHover() {
       const canvas = document.getElementById("polarity-chart");
       const tooltip = document.getElementById("chart-tooltip");
+      if (!canvas || !tooltip || !canvas.parentElement) return;
       const wrapper = canvas.parentElement;
 
       canvas.addEventListener("mousemove", (e) => {
@@ -2654,28 +2614,37 @@
       });
     }
 
+    function safeCall(fn, label) {
+      try {
+        fn();
+      } catch (err) {
+        console.error(`Error in ${label}:`, err);
+      }
+    }
+
     function renderAll() {
       applyTheme(appState.activeTheme);
-      renderTopBar();
-      renderHabits();
-      renderRightColumn();
-      renderChart();
-      renderAchievements();
-      renderStore();
+      safeCall(renderTopBar, "renderTopBar");
+      safeCall(renderHabits, "renderHabits");
+      safeCall(renderRightColumn, "renderRightColumn");
+      safeCall(renderChart, "renderChart");
+      safeCall(renderAchievements, "renderAchievements");
+      safeCall(renderStore, "renderStore");
     }
 
     function setupDateControls() {
       const dateInput = document.getElementById("active-date");
-      dateInput.value = selectedDate;
-      dateInput.min = getMinDateKey();
-      dateInput.max = getTodayKey();
-
-      dateInput.addEventListener("change", () => {
-        if (dateInput.value) {
-          selectedDate = dateInput.value;
-          renderAll();
-        }
-      });
+      if (dateInput) {
+        dateInput.value = selectedDate;
+        dateInput.min = getMinDateKey();
+        dateInput.max = getTodayKey();
+        dateInput.addEventListener("change", () => {
+          if (dateInput.value) {
+            selectedDate = dateInput.value;
+            renderAll();
+          }
+        });
+      }
 
       const rangeBtns = document.querySelectorAll(".range-btn");
       rangeBtns.forEach((btn) => {
@@ -2729,6 +2698,7 @@
       const closeBtn = document.getElementById("close-modal-btn");
       const deleteBtn = document.getElementById("delete-habit-btn");
       const form = document.getElementById("habit-form");
+      if (!modal || !openBtn || !closeBtn || !deleteBtn || !form) return;
 
       const pillarSelect = document.getElementById("habit-pillar");
       const colorInput = document.getElementById("habit-color");
@@ -2846,6 +2816,7 @@
       const closeBtn = document.getElementById("close-restart-modal-btn");
       const noBtn = document.getElementById("restart-no-btn");
       const yesBtn = document.getElementById("restart-yes-btn");
+      if (!modal || !openBtn || !closeBtn || !noBtn || !yesBtn) return;
 
       function closeRestartModal() {
         modal.classList.remove("open");
@@ -2887,29 +2858,33 @@
           buttons.forEach((b) => b.classList.remove("active"));
           panels.forEach((p) => p.classList.remove("active"));
           btn.classList.add("active");
-          document.getElementById(targetId).classList.add("active");
-          if (targetId === "dashboard") renderChart();
-          if (targetId === "store") renderStore();
-          if (targetId === "achievements") renderAchievements();
+          const panel = document.getElementById(targetId);
+          if (panel) panel.classList.add("active");
+          if (targetId === "dashboard") safeCall(renderChart, "renderChart");
+          if (targetId === "store") safeCall(renderStore, "renderStore");
+          if (targetId === "achievements") safeCall(renderAchievements, "renderAchievements");
         });
       });
     }
 
-    window.addEventListener("resize", () => {
-      hideHabitPopover();
-      hideAwardTooltip();
-      renderChart();
+    document.addEventListener("DOMContentLoaded", () => {
+      window.addEventListener("resize", () => {
+        hideHabitPopover();
+        hideAwardTooltip();
+        safeCall(renderChart, "renderChart");
+      });
+      window.addEventListener("scroll", () => {
+        hideHabitPopover();
+        hideAwardTooltip();
+      });
+
+      safeCall(setupTabs, "setupTabs");
+      safeCall(setupDateControls, "setupDateControls");
+      safeCall(setupChartHover, "setupChartHover");
+      safeCall(setupHabitModal, "setupHabitModal");
+      safeCall(setupRestartModal, "setupRestartModal");
+      renderAll();
     });
-    window.addEventListener("scroll", () => {
-      hideHabitPopover();
-      hideAwardTooltip();
-    });
-    setupDateControls();
-    setupChartHover();
-    renderAll();
-    setupHabitModal();
-    setupRestartModal();
-    setupTabs();
   </script>
 </body>
 </html>
