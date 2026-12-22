@@ -221,6 +221,108 @@
     .tooltip-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
     .tooltip-sub { color: var(--text-muted); font-size: 0.7rem; }
 
+    /* Habit Card Stats Hover Popover */
+    .habit-popover {
+      position: fixed;
+      pointer-events: none;
+      display: none;
+      z-index: 250;
+      width: 270px;
+      background: rgba(7, 22, 38, 0.96);
+      border: 1px solid rgba(103, 182, 214, 0.48);
+      border-radius: 12px;
+      padding: 14px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+      color: var(--text-main);
+    }
+    .habit-popover-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 9px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .habit-popover-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+    .habit-popover-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .popover-stat {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(103, 182, 214, 0.16);
+      border-radius: 8px;
+      padding: 7px 9px;
+    }
+    .popover-stat-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+    .popover-stat-val {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .popover-stat-val.pos { color: var(--pos-green); }
+    .popover-stat-val.neg { color: #ff6b61; }
+    .popover-week {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 9px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(103, 182, 214, 0.16);
+      border-radius: 8px;
+      margin-bottom: 9px;
+    }
+    .popover-week-label {
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .popover-dots {
+      display: flex;
+      gap: 5px;
+    }
+    .popover-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: rgba(147, 176, 201, 0.22);
+      border: 1px solid rgba(147, 176, 201, 0.35);
+    }
+    .popover-dot.hit {
+      background: var(--pos-green);
+      border-color: rgba(0, 200, 83, 0.8);
+      box-shadow: 0 0 6px rgba(0, 200, 83, 0.45);
+    }
+    .popover-dot.miss {
+      background: var(--neg-red);
+      border-color: rgba(255, 59, 48, 0.8);
+    }
+    .popover-footer {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
     .sub-card { flex: 1; display: flex; flex-direction: column; }
     .alert-card {
       background: var(--neg-bg); border-color: var(--neg-border);
@@ -235,7 +337,9 @@
       position: relative; padding: 12px 14px; border-radius: 8px;
       border: 1px solid var(--glass-border); background: var(--glass-bg-inner);
       display: flex; flex-direction: column; gap: 6px;
+      transition: border-color 0.15s ease;
     }
+    .habit-card:hover { border-color: rgba(92, 200, 255, 0.55); }
     .habit-card.pillar-physical { background: rgba(255, 183, 128, 0.12); border-color: rgba(255, 183, 128, 0.35); }
     .habit-card.pillar-spiritual { background: rgba(203, 166, 247, 0.12); border-color: rgba(203, 166, 247, 0.35); }
     .habit-card.pillar-social { background: rgba(135, 206, 250, 0.12); border-color: rgba(135, 206, 250, 0.35); }
@@ -387,11 +491,7 @@
       gap: 14px;
       max-width: 680px;
     }
-    .settings-card h3 {
-      font-size: 0.96rem;
-      color: #ff6b61;
-      margin-bottom: 4px;
-    }
+    .settings-card h3 { font-size: 0.96rem; color: #ff6b61; margin-bottom: 4px; }
     .restart-btn {
       padding: 10px 18px;
       border-radius: 8px;
@@ -403,10 +503,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .restart-btn:hover {
-      background: var(--neg-red);
-      color: #fff;
-    }
+    .restart-btn:hover { background: var(--neg-red); color: #fff; }
 
     /* Modal */
     .modal-overlay {
@@ -446,9 +543,7 @@
       padding-top: 8px; border-top: 1px solid var(--glass-border); font-size: 0.85rem;
     }
     .weight-summary strong { font-family: var(--font-mono); color: var(--pos-green); }
-    .modal-actions {
-      display: flex; gap: 10px; margin-top: 4px;
-    }
+    .modal-actions { display: flex; gap: 10px; margin-top: 4px; }
     .submit-btn {
       flex: 1; padding: 10px; border: none; border-radius: 8px;
       background: var(--pos-green); color: #06182c; font-weight: 700;
@@ -494,9 +589,7 @@
       100% { transform: scale(1); }
     }
 
-    .ticker-pop {
-      animation: counter-pop 0.18s ease-out;
-    }
+    .ticker-pop { animation: counter-pop 0.18s ease-out; }
 
     @media (max-width: 1080px) { .dashboard-grid { grid-template-columns: 1fr; } }
   </style>
@@ -677,6 +770,9 @@
     </main>
   </div>
 
+  <!-- Habit Card Hover Stats Popover -->
+  <div class="habit-popover" id="habit-popover" aria-hidden="true"></div>
+
   <!-- Add / Edit Habit Modal -->
   <div class="modal-overlay" id="habit-modal" aria-hidden="true">
     <div class="modal-card">
@@ -845,9 +941,13 @@
       return `${y}-${m}-${d}`;
     }
 
-    function formatShortDate(dateKey) {
+    function parseDateKey(dateKey) {
       const [y, m, d] = dateKey.split("-").map(Number);
-      const dt = new Date(y, m - 1, d);
+      return new Date(y, m - 1, d);
+    }
+
+    function formatShortDate(dateKey) {
+      const dt = parseDateKey(dateKey);
       return dt.toLocaleDateString([], { month: "short", day: "numeric" });
     }
 
@@ -900,6 +1000,190 @@
         return value >= habit.goal ? habit.points : 0;
       }
       return value > 0 ? -habit.points : 0;
+    }
+
+    // Calculate detailed stats for a single habit's hover popover
+    function computeHabitStats(habit) {
+      const todayKey = getTodayKey();
+      const todayDate = parseDateKey(todayKey);
+      const isNeg = habit.polarity === "negative";
+
+      // Determine earliest tracked date (either habit.createdAt, habit.id timestamp, or earliest log)
+      let startDate = habit.createdAt
+        ? parseDateKey(habit.createdAt)
+        : (typeof habit.id === "number" && habit.id > 1000000000000 ? new Date(habit.id) : new Date());
+      startDate = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
+
+      let totalPoints = 0;
+      let totalLoggedSum = 0;
+      let lastLoggedKey = null;
+
+      Object.keys(appState.dailyLogs).forEach((dateKey) => {
+        const val = getHabitValue(dateKey, habit.id);
+        if (val > 0) {
+          const dt = parseDateKey(dateKey);
+          if (dt < startDate) startDate = dt;
+          if (!lastLoggedKey || dateKey > lastLoggedKey) lastLoggedKey = dateKey;
+          totalLoggedSum += val;
+          totalPoints += getHabitPointsForDay(habit, val);
+        }
+      });
+
+      if (startDate > todayDate) startDate = new Date(todayDate);
+
+      const startKey = toDateKey(startDate);
+      const dayKeys = [];
+      const cursor = new Date(startDate);
+      while (cursor <= todayDate) {
+        dayKeys.push(toDateKey(cursor));
+        cursor.setDate(cursor.getDate() + 1);
+      }
+
+      const totalDays = Math.max(1, dayKeys.length);
+      let daysMet = 0;
+      let bestStreak = 0;
+      let runningStreak = 0;
+
+      dayKeys.forEach((key) => {
+        const val = getHabitValue(key, habit.id);
+        const met = isNeg ? val === 0 : val >= habit.goal;
+        if (met) {
+          daysMet += 1;
+          runningStreak += 1;
+          if (runningStreak > bestStreak) bestStreak = runningStreak;
+        } else {
+          runningStreak = 0;
+        }
+      });
+
+      // Current streak counting backward from today
+      let currentStreak = 0;
+      for (let i = dayKeys.length - 1; i >= 0; i--) {
+        const key = dayKeys[i];
+        const val = getHabitValue(key, habit.id);
+        const met = isNeg ? val === 0 : val >= habit.goal;
+        if (met) {
+          currentStreak += 1;
+        } else if (i === dayKeys.length - 1 && !isNeg) {
+          // Allow today to still be in progress without breaking yesterday's active streak
+          continue;
+        } else {
+          break;
+        }
+      }
+
+      // Last 7 days mini dots (oldest -> today)
+      const last7 = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(todayDate);
+        d.setDate(todayDate.getDate() - i);
+        const key = toDateKey(d);
+        const val = getHabitValue(key, habit.id);
+        const hasLog = val > 0;
+        if (isNeg) {
+          last7.push({ key, status: hasLog ? "miss" : (d >= startDate ? "hit" : "none") });
+        } else {
+          last7.push({ key, status: val >= habit.goal ? "hit" : (hasLog || d < todayDate && d >= startDate ? "miss" : "none") });
+        }
+      }
+
+      const completionPct = Math.round((daysMet / totalDays) * 100);
+      const dailyAvg = Number((totalLoggedSum / totalDays).toFixed(1));
+
+      return {
+        currentStreak,
+        bestStreak,
+        completionPct,
+        daysMet,
+        totalDays,
+        totalPoints,
+        dailyAvg,
+        startKey,
+        lastLoggedKey,
+        last7
+      };
+    }
+
+    function showHabitPopover(cardEl, habit) {
+      const popover = document.getElementById("habit-popover");
+      const stats = computeHabitStats(habit);
+      const lineColor = getHabitHexColor(habit);
+      const ptsClass = stats.totalPoints < 0 ? "neg" : "pos";
+      const ptsSign = stats.totalPoints > 0 ? "+" : "";
+
+      const dotsHtml = stats.last7.map((d) =>
+        `<span class="popover-dot ${d.status}" title="${formatShortDate(d.key)}"></span>`
+      ).join("");
+
+      popover.innerHTML = `
+        <div class="habit-popover-header">
+          <div class="habit-popover-title">
+            <span class="habit-color-dot" style="background:${lineColor};"></span>
+            <span>${habit.name}</span>
+          </div>
+          <span style="font-size:0.95rem;">${PILLAR_ICONS[habit.pillar] || "◆"}</span>
+        </div>
+
+        <div class="habit-popover-grid">
+          <div class="popover-stat">
+            <div class="popover-stat-label">Current Streak</div>
+            <div class="popover-stat-val pos">${stats.currentStreak} day${stats.currentStreak === 1 ? "" : "s"}</div>
+          </div>
+          <div class="popover-stat">
+            <div class="popover-stat-label">Best Streak</div>
+            <div class="popover-stat-val">${stats.bestStreak} day${stats.bestStreak === 1 ? "" : "s"}</div>
+          </div>
+          <div class="popover-stat">
+            <div class="popover-stat-label">Completion Rate</div>
+            <div class="popover-stat-val">${stats.completionPct}% <small style="color:var(--text-muted);font-weight:400;">(${stats.daysMet}/${stats.totalDays})</small></div>
+          </div>
+          <div class="popover-stat">
+            <div class="popover-stat-label">Total Points</div>
+            <div class="popover-stat-val ${ptsClass}">${ptsSign}${stats.totalPoints} pts</div>
+          </div>
+          <div class="popover-stat" style="grid-column: span 2;">
+            <div class="popover-stat-label">Daily Average Logged</div>
+            <div class="popover-stat-val">${stats.dailyAvg} ${habit.unit} / day <small style="color:var(--text-muted);font-weight:400;">(goal: ${habit.goal})</small></div>
+          </div>
+        </div>
+
+        <div class="popover-week">
+          <span class="popover-week-label">Last 7 Days</span>
+          <div class="popover-dots">${dotsHtml}</div>
+        </div>
+
+        <div class="popover-footer">
+          <span>Since ${formatShortDate(stats.startKey)} (${stats.totalDays}d)</span>
+          <span>Last: ${stats.lastLoggedKey ? formatShortDate(stats.lastLoggedKey) : "—"}</span>
+        </div>
+      `;
+
+      popover.style.display = "block";
+      popover.setAttribute("aria-hidden", "false");
+
+      const rect = cardEl.getBoundingClientRect();
+      const popW = popover.offsetWidth || 270;
+      const popH = popover.offsetHeight || 240;
+
+      let left = rect.right + 12;
+      if (left + popW > window.innerWidth - 10) {
+        left = Math.max(10, rect.left - popW - 12);
+      }
+      let top = rect.top;
+      if (top + popH > window.innerHeight - 10) {
+        top = Math.max(10, window.innerHeight - popH - 10);
+      }
+
+      popover.style.left = `${left}px`;
+      popover.style.top = `${top}px`;
+    }
+
+    function hideHabitPopover() {
+      const popover = document.getElementById("habit-popover");
+      if (popover) {
+        popover.style.display = "none";
+        popover.setAttribute("aria-hidden", "true");
+      }
     }
 
     function recalculateTotalPoints() {
@@ -1027,7 +1311,8 @@
       const habit = appState.habits.find((h) => h.id === habitId);
       if (!habit) return;
 
-      // Capture card position and previous chart values BEFORE renderAll() rebuilds the DOM
+      hideHabitPopover();
+
       const sourceCard = document.querySelector(`[data-edit-id="${habitId}"]`)?.closest(".habit-card");
       const startRect = sourceCard ? sourceCard.getBoundingClientRect() : null;
       const prevDayPct = getDayPercent(dateKey);
@@ -1241,6 +1526,7 @@
     function renderHabits() {
       const listEl = document.getElementById("habits-list");
       listEl.innerHTML = "";
+      hideHabitPopover();
 
       if (appState.habits.length === 0) {
         const openSlots = appState.maxHabitSlots - appState.habits.length;
@@ -1291,8 +1577,19 @@
           </div>
         `;
 
+        // Show stats popover only when hovering non-interactive card space
+        card.addEventListener("mousemove", (e) => {
+          if (e.target.closest("button, input, select, .log-row, .habit-card-actions")) {
+            hideHabitPopover();
+            return;
+          }
+          showHabitPopover(card, habit);
+        });
+        card.addEventListener("mouseleave", hideHabitPopover);
+
         const input = card.querySelector(`#log-input-${habit.id}`);
         card.querySelector(`[data-edit-id="${habit.id}"]`).addEventListener("click", () => {
+          hideHabitPopover();
           openEditHabitModal(habit.id);
         });
         card.querySelector(`[data-sub-id="${habit.id}"]`).addEventListener("click", () => {
@@ -1755,7 +2052,11 @@
             document.getElementById("daily-alert-text").textContent = `Updated habit "${habitData.name}".`;
           }
         } else {
-          appState.habits.push({ id: Date.now(), ...habitData });
+          appState.habits.push({
+            id: Date.now(),
+            createdAt: getTodayKey(),
+            ...habitData
+          });
         }
 
         recalculateTotalPoints();
@@ -1809,6 +2110,7 @@
       const panels = document.querySelectorAll(".tab-panel");
       buttons.forEach((btn) => {
         btn.addEventListener("click", () => {
+          hideHabitPopover();
           const targetId = btn.dataset.tab;
           buttons.forEach((b) => b.classList.remove("active"));
           panels.forEach((p) => p.classList.remove("active"));
@@ -1820,7 +2122,11 @@
       });
     }
 
-    window.addEventListener("resize", renderChart);
+    window.addEventListener("resize", () => {
+      hideHabitPopover();
+      renderChart();
+    });
+    window.addEventListener("scroll", hideHabitPopover);
     setupDateControls();
     setupChartHover();
     renderAll();
