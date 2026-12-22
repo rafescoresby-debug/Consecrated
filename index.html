@@ -66,17 +66,20 @@
       text-shadow: 0 1px 4px rgba(255, 253, 245, 0.95);
     }
     body.theme-daylight #achievements .award-spot {
-      border: 2px dashed rgba(138, 109, 59, 0.7);
-      background: rgba(255, 253, 245, 0.35);
+      border: 2px dashed rgba(138, 109, 59, 0.65);
+      background: rgba(255, 253, 245, 0.32);
     }
     body.theme-daylight #achievements .award-spot:hover {
       border-color: rgba(138, 109, 59, 1);
-      box-shadow: 0 0 18px rgba(138, 109, 59, 0.3);
+      box-shadow: 0 0 22px rgba(138, 109, 59, 0.38);
     }
     body.theme-daylight #achievements .award-spot.unlocked {
       border: 2px solid #8a6d3b;
-      background: radial-gradient(circle, rgba(245, 185, 66, 0.24) 0%, rgba(255, 253, 245, 0.65) 80%);
-      box-shadow: 0 0 16px rgba(138, 109, 59, 0.35);
+      background: radial-gradient(circle at 30% 25%, rgba(255, 253, 245, 0.85), rgba(245, 185, 66, 0.28) 70%);
+      box-shadow: 0 8px 20px rgba(138, 109, 59, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    }
+    body.theme-daylight #achievements .award-spot::before {
+      background: radial-gradient(ellipse at center, rgba(138, 109, 59, 0.38) 0%, transparent 72%);
     }
 
     body.theme-emerald {
@@ -290,34 +293,73 @@
     .popover-dot.frozen { background: #7dd3fc; border-color: #bae6fd; box-shadow: 0 0 6px rgba(125, 211, 252, 0.6); }
     .popover-footer { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); }
 
+    /* 3D FUTURISTIC MEDALS & GEMS */
     .streak-badge-chip {
       position: relative; display: inline-flex; align-items: center; justify-content: center;
       width: 22px; height: 22px; border-radius: 50%; overflow: hidden; flex-shrink: 0; font-size: 0.85rem; line-height: 1;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.6), inset 0 -2px 4px rgba(0, 0, 0, 0.4);
     }
     .streak-badge-chip.large { width: 52px; height: 52px; font-size: 1.6rem; }
     .streak-badge-chip.xlarge { width: 72px; height: 72px; font-size: 2.2rem; }
-    .streak-badge-chip.metal-bronze { background: radial-gradient(circle at 30% 30%, #f0b27a, #b87333 65%, #6e3b12); border: 1px solid #f0b27a; }
-    .streak-badge-chip.metal-silver { background: radial-gradient(circle at 30% 30%, #f8fafc, #b8c4d0 65%, #5b6978); border: 1px solid #e2e8f0; }
-    .streak-badge-chip.metal-gold { background: radial-gradient(circle at 30% 30%, #fff3b0, #f5b942 65%, #9e6b0b); border: 1px solid #ffe082; }
-    .streak-badge-chip.gem-emerald { border-radius: 8px; transform: rotate(45deg) scale(0.84); background: radial-gradient(circle at 30% 30%, #a7f3d0, #10b981 60%, #065f46); border: 1px solid #6ee7b7; }
-    .streak-badge-chip.gem-sapphire { border-radius: 8px; transform: rotate(45deg) scale(0.84); background: radial-gradient(circle at 30% 30%, #bfdbfe, #2563eb 60%, #1e3a8a); border: 1px solid #93c5fd; }
-    .streak-badge-chip.gem-ruby { border-radius: 8px; transform: rotate(45deg) scale(0.84); background: radial-gradient(circle at 30% 30%, #fecdd3, #e11d48 60%, #881337); border: 1px solid #fda4af; }
-    .streak-badge-chip.gem-diamond { border-radius: 8px; transform: rotate(45deg) scale(0.84); background: radial-gradient(circle at 30% 30%, #ffffff, #e0f2fe 50%, #7dd3fc); border: 1px solid #f8fafc; }
-    .streak-badge-chip.astral-star { background: conic-gradient(from 0deg, #ff7eb3, #ffd97d, #6ee7b7, #7dd3fc, #c084fc, #ff7eb3); border: 1px solid #ffffff; animation: astral-spin 6s linear infinite; }
-    .streak-badge-chip.astral-star::before { content: "✦"; color: #fff; font-size: 0.9rem; text-shadow: 0 0 8px rgba(255, 255, 255, 0.95); animation: astral-spin-reverse 6s linear infinite; }
+    .streak-badge-chip.metal-bronze {
+      background: radial-gradient(circle at 28% 24%, #ffdfb8 0%, #e09145 36%, #9c5319 72%, #4a2305 100%);
+      border: 1.5px solid #ffd19e;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5), 0 0 12px rgba(224, 145, 69, 0.45), inset 0 2px 5px rgba(255, 240, 220, 0.75), inset 0 -3px 6px rgba(60, 25, 0, 0.6);
+    }
+    .streak-badge-chip.metal-silver {
+      background: radial-gradient(circle at 28% 24%, #ffffff 0%, #dce5f0 38%, #7d8ea1 74%, #3c4854 100%);
+      border: 1.5px solid #f1f5f9;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5), 0 0 14px rgba(203, 213, 225, 0.55), inset 0 2px 5px rgba(255, 255, 255, 0.9), inset 0 -3px 6px rgba(30, 41, 59, 0.5);
+    }
+    .streak-badge-chip.metal-gold {
+      background: radial-gradient(circle at 28% 24%, #ffffd6 0%, #ffd24d 38%, #d4900a 74%, #704500 100%);
+      border: 1.5px solid #fff0a6;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5), 0 0 18px rgba(245, 185, 66, 0.65), inset 0 2px 5px rgba(255, 255, 230, 0.95), inset 0 -3px 6px rgba(90, 50, 0, 0.55);
+    }
+    .streak-badge-chip.gem-emerald {
+      border-radius: 10px; transform: rotate(45deg) scale(0.82);
+      background: radial-gradient(circle at 28% 28%, #d1fae5 0%, #34d399 35%, #059669 70%, #064e3b 100%);
+      border: 1.5px solid #a7f3d0;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.7), inset 0 2px 6px rgba(255, 255, 255, 0.85), inset 0 -3px 6px rgba(6, 78, 59, 0.75);
+    }
+    .streak-badge-chip.gem-sapphire {
+      border-radius: 10px; transform: rotate(45deg) scale(0.82);
+      background: radial-gradient(circle at 28% 28%, #dbeafe 0%, #60a5fa 35%, #2563eb 70%, #1e3a8a 100%);
+      border: 1.5px solid #bfdbfe;
+      box-shadow: 0 0 18px rgba(59, 130, 246, 0.75), inset 0 2px 6px rgba(255, 255, 255, 0.85), inset 0 -3px 6px rgba(30, 58, 138, 0.75);
+    }
+    .streak-badge-chip.gem-ruby {
+      border-radius: 10px; transform: rotate(45deg) scale(0.82);
+      background: radial-gradient(circle at 28% 28%, #ffe4e6 0%, #fb7185 35%, #e11d48 70%, #881337 100%);
+      border: 1.5px solid #fecdd3;
+      box-shadow: 0 0 18px rgba(244, 63, 94, 0.75), inset 0 2px 6px rgba(255, 255, 255, 0.85), inset 0 -3px 6px rgba(136, 19, 55, 0.75);
+    }
+    .streak-badge-chip.gem-diamond {
+      border-radius: 10px; transform: rotate(45deg) scale(0.82);
+      background: radial-gradient(circle at 28% 28%, #ffffff 0%, #e0f2fe 38%, #7dd3fc 72%, #38bdf8 100%);
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 0 24px rgba(186, 230, 253, 0.9), inset 0 2px 8px rgba(255, 255, 255, 1), inset 0 -3px 6px rgba(14, 116, 144, 0.55);
+    }
+    .streak-badge-chip.astral-star {
+      background: conic-gradient(from 0deg, #ff7eb3, #ffd97d, #6ee7b7, #7dd3fc, #c084fc, #ff7eb3);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 28px rgba(192, 132, 252, 0.85), 0 0 16px rgba(125, 211, 252, 0.75), inset 0 0 10px rgba(255, 255, 255, 0.9);
+      animation: astral-spin 6s linear infinite;
+    }
+    .streak-badge-chip.astral-star::before { content: "✦"; color: #fff; font-size: 0.9rem; text-shadow: 0 0 10px rgba(255, 255, 255, 1); animation: astral-spin-reverse 6s linear infinite; }
     .streak-badge-chip.large.astral-star::before { font-size: 1.7rem; }
     .streak-badge-chip.xlarge.astral-star::before { font-size: 2.4rem; }
-    .streak-badge-chip.is-glistening { box-shadow: 0 0 12px rgba(255, 255, 255, 0.6), 0 0 18px rgba(245, 185, 66, 0.5); }
+    .streak-badge-chip.is-glistening { box-shadow: 0 0 14px rgba(255, 255, 255, 0.75), 0 0 22px rgba(245, 185, 66, 0.65); }
     .streak-badge-chip.is-glistening::after {
       content: ""; position: absolute; inset: -40%;
-      background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.85) 50%, transparent 70%);
+      background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.9) 50%, transparent 70%);
       transform: translateX(-120%) rotate(25deg); animation: badge-sheen 2.4s ease-in-out infinite;
     }
     @keyframes badge-sheen { 0%, 40% { transform: translateX(-130%) rotate(25deg); } 75%, 100% { transform: translateX(130%) rotate(25deg); } }
     @keyframes astral-spin { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }
     @keyframes astral-spin-reverse { from { transform: scale(1); } 50% { transform: scale(1.18); } to { transform: scale(1); } }
 
-    /* ACHIEVEMENTS TROPHY CASE - EXACT PERCENTAGE ALIGNMENT */
+    /* ACHIEVEMENTS TROPHY CASE - LEVITATING 3D DISPLAY */
     #achievements .full-panel {
       display: flex;
       flex-direction: column;
@@ -337,6 +379,17 @@
         url("trophy-case-bg.jpg") center / 100% 100% no-repeat;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 40px rgba(0, 0, 0, 0.45);
       overflow: hidden;
+      perspective: 900px;
+    }
+
+    @keyframes award-float {
+      0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+      50%      { transform: translate(-50%, -50%) translateY(-7px); }
+    }
+
+    @keyframes shadow-pulse {
+      0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.85; }
+      50%      { transform: translateX(-50%) scale(0.76); opacity: 0.4; }
     }
 
     #achievements .award-spot {
@@ -344,26 +397,48 @@
       z-index: 5;
       transform: translate(-50%, -50%);
       border-radius: 50%;
-      border: 2px dashed rgba(186, 230, 253, 0.8);
-      background: rgba(6, 20, 36, 0.32);
+      border: 2px dashed rgba(186, 230, 253, 0.72);
+      background: rgba(6, 20, 36, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      animation: award-float 4.2s ease-in-out infinite;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    /* Soft glowing hover shadow resting on the glass pedestal beneath each award */
+    #achievements .award-spot::before {
+      content: "";
+      position: absolute;
+      bottom: -36%;
+      left: 50%;
+      width: 78%;
+      height: 18%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(92, 200, 255, 0.45) 0%, transparent 72%);
+      pointer-events: none;
+      animation: shadow-pulse 4.2s ease-in-out infinite;
+      animation-delay: inherit;
     }
 
     #achievements .award-spot:hover {
-      transform: translate(-50%, -54%) scale(1.08);
+      animation-play-state: paused;
+      transform: translate(-50%, -50%) translateY(-10px) scale(1.12);
       border-color: rgba(186, 230, 253, 1);
-      box-shadow: 0 0 18px rgba(92, 200, 255, 0.55);
-      z-index: 10;
+      box-shadow: 0 12px 28px rgba(92, 200, 255, 0.55);
+      filter: brightness(1.12);
+      z-index: 12;
+    }
+
+    #achievements .award-spot:hover::before {
+      animation-play-state: paused;
     }
 
     #achievements .award-spot.unlocked {
-      border: 2px solid #5cc8ff;
-      background: radial-gradient(circle, rgba(92, 200, 255, 0.26) 0%, rgba(7, 22, 38, 0.6) 80%);
-      box-shadow: 0 0 16px rgba(92, 200, 255, 0.45);
+      border: 2px solid rgba(125, 211, 252, 0.9);
+      background: radial-gradient(circle at 30% 25%, rgba(186, 230, 253, 0.3), rgba(7, 22, 38, 0.62) 78%);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45), 0 0 18px rgba(92, 200, 255, 0.48), inset 0 1px 3px rgba(255, 255, 255, 0.55);
     }
 
     #achievements .award-spot.shelf-spot {
@@ -384,19 +459,19 @@
     }
     #achievements .award-spot.consecration-spot.unlocked {
       border: 2.5px solid #f5b942;
-      box-shadow: 0 0 26px rgba(245, 185, 66, 0.55);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 30px rgba(245, 185, 66, 0.65), inset 0 2px 4px rgba(255, 255, 255, 0.65);
     }
 
     #achievements .award-spot .streak-badge-chip.large,
     #achievements .award-spot .streak-badge-chip.xlarge {
-      width: 82%;
-      height: 82%;
+      width: 84%;
+      height: 84%;
       font-size: clamp(1rem, 2vw, 1.8rem);
     }
 
     #achievements .award-spot .spot-label {
       position: absolute;
-      top: 106%;
+      top: 108%;
       left: 50%;
       transform: translateX(-50%);
       font-size: clamp(0.48rem, 0.72vw, 0.66rem);
@@ -407,8 +482,8 @@
       pointer-events: none;
     }
 
-    .pillar-spot-icon { font-size: clamp(0.9rem, 1.6vw, 1.4rem); opacity: 0.72; pointer-events: none; }
-    .spot-placeholder-icon { font-size: clamp(0.8rem, 1.3vw, 1.15rem); opacity: 0.55; pointer-events: none; }
+    .pillar-spot-icon { font-size: clamp(0.9rem, 1.6vw, 1.4rem); opacity: 0.75; pointer-events: none; }
+    .spot-placeholder-icon { font-size: clamp(0.8rem, 1.3vw, 1.15rem); opacity: 0.58; pointer-events: none; }
 
     .award-tooltip {
       position: fixed; pointer-events: none; display: none; z-index: 300; width: 255px;
@@ -682,7 +757,7 @@
           <div class="store-header-bar">
             <div>
               <h2>TROPHY CASE &amp; ACHIEVEMENTS</h2>
-              <p class="placeholder-text">Hover over any dotted circle to see its title and how to unlock the next medal or gem.</p>
+              <p class="placeholder-text">Hover over any levitating award or dotted circle to see its title and next tier.</p>
             </div>
             <div class="store-wallet">
               <div class="ticker-pill ticker-highlight">
@@ -1324,8 +1399,8 @@
         tooltipData.push({ id, title, tierLabel, nextHtml });
       }
 
-      // Exact shelf pedestal coordinates (%) matching trophy-case-bg.jpg / daylight
-      const rowY = [27.5, 53.0, 77.5];
+      // Lifted shelf coordinates (%) so awards levitate cleanly above each glass pedestal
+      const rowY = [24.2, 49.6, 74.0];
       const leftX = [9.2, 16.0, 22.8, 29.6];
       const rightX = [70.4, 77.2, 84.0, 90.8];
 
@@ -1335,7 +1410,8 @@
           const i = s * 4 + c;
           const entry = statsList[i];
           const spotId = `spot-left-${i}`;
-          const posStyle = `left:${leftX[c]}%;top:${rowY[s]}%;`;
+          const delay = ((i * 0.37) % 3.2).toFixed(2);
+          const posStyle = `left:${leftX[c]}%;top:${rowY[s]}%;animation-delay:-${delay}s;`;
           if (entry) {
             const { habit, stats } = entry;
             const tier = stats.badgeTier;
@@ -1387,7 +1463,7 @@
           : `<strong>Supreme Mastery!</strong> All 4 Pillars have reached the Prismatic Astral Star.`
       );
       spotsHtml.push(`
-        <div class="award-spot consecration-spot ${consecrationTier ? "unlocked" : ""}" style="left:50%;top:25.5%;" data-spot-id="spot-consecration">
+        <div class="award-spot consecration-spot ${consecrationTier ? "unlocked" : ""}" style="left:50%;top:22.2%;animation-delay:-0.5s;" data-spot-id="spot-consecration">
           ${consecrationTier ? renderBadgeChipHtml(consecrationTier, true, "xlarge") : `<span class="spot-placeholder-icon" style="font-size:clamp(1.2rem,2.4vw,2rem);color:#f5b942;">✦</span>`}
           <span class="spot-label">Consecration</span>
         </div>
@@ -1395,15 +1471,16 @@
 
       // CENTER BOTTOM: 4 Pillar Awards (2x2 on the two middle pedestals)
       const pillarCoords = [
-        { x: 44.3, y: 50.8 },
-        { x: 55.7, y: 50.8 },
-        { x: 44.3, y: 75.5 },
-        { x: 55.7, y: 75.5 }
+        { x: 44.3, y: 47.5 },
+        { x: 55.7, y: 47.5 },
+        { x: 44.3, y: 72.0 },
+        { x: 55.7, y: 72.0 }
       ];
       pillarResults.forEach((p, idx) => {
         const spotId = `spot-pillar-${p.pillar}`;
         const label = p.pillar.charAt(0).toUpperCase() + p.pillar.slice(1);
         const nextTier = STREAK_BADGE_TIERS.find((t) => t.days > p.bestStreak);
+        const delay = ((idx * 0.85) % 3.2).toFixed(2);
         registerTooltip(
           spotId,
           `${label} Pillar Award`,
@@ -1415,7 +1492,7 @@
             : `Add at least one <strong>${label}</strong> habit to begin tracking this award.`
         );
         spotsHtml.push(`
-          <div class="award-spot pillar-spot ${p.badgeTier ? "unlocked" : ""}" style="left:${pillarCoords[idx].x}%;top:${pillarCoords[idx].y}%;" data-spot-id="${spotId}">
+          <div class="award-spot pillar-spot ${p.badgeTier ? "unlocked" : ""}" style="left:${pillarCoords[idx].x}%;top:${pillarCoords[idx].y}%;animation-delay:-${delay}s;" data-spot-id="${spotId}">
             ${p.badgeTier ? renderBadgeChipHtml(p.badgeTier, p.isGlistening, "large") : `<span class="pillar-spot-icon">${PILLAR_ICONS[p.pillar]}</span>`}
             <span class="spot-label">${label}</span>
           </div>
@@ -1429,9 +1506,10 @@
           const i = s * 4 + c;
           const item = rightItems[i];
           const spotId = `spot-right-${i}`;
+          const delay = (((i + 5) * 0.43) % 3.2).toFixed(2);
           registerTooltip(spotId, item.title, item.tierLabel, item.nextHtml);
           spotsHtml.push(`
-            <div class="award-spot shelf-spot ${item.tier ? "unlocked" : ""}" style="left:${rightX[c]}%;top:${rowY[s]}%;" data-spot-id="${spotId}">
+            <div class="award-spot shelf-spot ${item.tier ? "unlocked" : ""}" style="left:${rightX[c]}%;top:${rowY[s]}%;animation-delay:-${delay}s;" data-spot-id="${spotId}">
               ${item.tier ? renderBadgeChipHtml(item.tier, false, "large") : `<span class="spot-placeholder-icon">${item.icon}</span>`}
               <span class="spot-label">${item.title}</span>
             </div>
