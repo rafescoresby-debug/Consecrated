@@ -216,22 +216,10 @@
       white-space: nowrap;
     }
     .tooltip-row {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-weight: 700;
-      margin-bottom: 2px;
+      display: flex; align-items: center; gap: 7px; font-weight: 700; margin-bottom: 2px;
     }
-    .tooltip-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-    .tooltip-sub {
-      color: var(--text-muted);
-      font-size: 0.7rem;
-    }
+    .tooltip-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .tooltip-sub { color: var(--text-muted); font-size: 0.7rem; }
 
     .sub-card { flex: 1; display: flex; flex-direction: column; }
     .alert-card {
@@ -252,9 +240,30 @@
     .habit-card.pillar-spiritual { background: rgba(203, 166, 247, 0.12); border-color: rgba(203, 166, 247, 0.35); }
     .habit-card.pillar-social { background: rgba(135, 206, 250, 0.12); border-color: rgba(135, 206, 250, 0.35); }
     .habit-card.pillar-intellectual { background: rgba(166, 227, 161, 0.12); border-color: rgba(166, 227, 161, 0.35); }
-    .habit-pillar-icon { position: absolute; top: 10px; right: 12px; font-size: 1rem; opacity: 0.9; }
+
+    .habit-card-actions {
+      position: absolute; top: 9px; right: 10px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .habit-edit-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--glass-border);
+      color: var(--text-muted);
+      border-radius: 5px;
+      padding: 2px 6px;
+      font-size: 0.72rem;
+      line-height: 1.2;
+      cursor: pointer;
+    }
+    .habit-edit-btn:hover {
+      color: var(--text-main);
+      background: rgba(92, 200, 255, 0.22);
+      border-color: rgba(92, 200, 255, 0.5);
+    }
+    .habit-pillar-icon { font-size: 0.95rem; opacity: 0.9; line-height: 1; }
+
     .habit-card-title {
-      font-size: 0.92rem; font-weight: 700; padding-right: 26px; color: var(--text-main);
+      font-size: 0.92rem; font-weight: 700; padding-right: 56px; color: var(--text-main);
       display: flex; align-items: center; gap: 7px;
     }
     .habit-color-dot {
@@ -402,12 +411,21 @@
       padding-top: 8px; border-top: 1px solid var(--glass-border); font-size: 0.85rem;
     }
     .weight-summary strong { font-family: var(--font-mono); color: var(--pos-green); }
+    .modal-actions {
+      display: flex; gap: 10px; margin-top: 4px;
+    }
     .submit-btn {
-      margin-top: 4px; padding: 10px; border: none; border-radius: 8px;
+      flex: 1; padding: 10px; border: none; border-radius: 8px;
       background: var(--pos-green); color: #06182c; font-weight: 700;
       font-size: 0.9rem; cursor: pointer;
     }
     .submit-btn:hover { filter: brightness(1.08); }
+    .delete-btn {
+      display: none; padding: 10px 14px; border: 1px solid var(--neg-border); border-radius: 8px;
+      background: var(--neg-bg); color: #ff6b61; font-weight: 700;
+      font-size: 0.85rem; cursor: pointer;
+    }
+    .delete-btn:hover { background: var(--neg-red); color: #fff; }
 
     @media (max-width: 1080px) { .dashboard-grid { grid-template-columns: 1fr; } }
   </style>
@@ -569,11 +587,11 @@
     </main>
   </div>
 
-  <!-- Add Habit Modal -->
+  <!-- Add / Edit Habit Modal -->
   <div class="modal-overlay" id="habit-modal" aria-hidden="true">
     <div class="modal-card">
       <div class="panel-header">
-        <h2>Add New Habit</h2>
+        <h2 id="modal-title">Add New Habit</h2>
         <button type="button" class="icon-btn" id="close-modal-btn" title="Close">&times;</button>
       </div>
 
@@ -645,7 +663,10 @@
           </div>
         </div>
 
-        <button type="submit" class="submit-btn">Save Habit</button>
+        <div class="modal-actions">
+          <button type="button" class="delete-btn" id="delete-habit-btn">Delete</button>
+          <button type="submit" class="submit-btn" id="submit-habit-btn">Save Habit</button>
+        </div>
       </form>
     </div>
   </div>
@@ -700,7 +721,6 @@
       return habit.color || PILLAR_DEFAULT_HEX[habit.pillar] || "#5cc8ff";
     }
 
-    // Slot pricing: 2nd = 25, 3rd = 100, 4th = 250, 5th+ = 1000 each (uncapped)
     function getNextSlotCost(currentMaxSlots) {
       const nextSlotNumber = currentMaxSlots + 1;
       if (nextSlotNumber === 2) return 25;
@@ -749,8 +769,9 @@
     const appState = loadState();
     let selectedDate = getTodayKey();
     let chartRangeDays = 7;
-    let chartHitLines = []; // Stores line segments for hover detection
+    let chartHitLines = [];
     let hoveredLineId = null;
+    let editingHabitId = null; // null = adding new habit; number = editing existing habit
 
     function applyTheme(themeId) {
       document.body.classList.remove("theme-emerald", "theme-amethyst", "theme-gold");
@@ -1025,7 +1046,10 @@
         const barWidth = Math.min(100, truePct);
 
         card.innerHTML = `
-          <span class="habit-pillar-icon" title="${habit.pillar}">${PILLAR_ICONS[habit.pillar] || "◆"}</span>
+          <div class="habit-card-actions">
+            <button type="button" class="habit-edit-btn" data-edit-id="${habit.id}" title="Edit habit">✎</button>
+            <span class="habit-pillar-icon" title="${habit.pillar}">${PILLAR_ICONS[habit.pillar] || "◆"}</span>
+          </div>
           <div class="habit-card-title">
             <span class="habit-color-dot" style="background:${lineColor};" title="Graph line color"></span>
             <span>${habit.name}</span>
@@ -1047,6 +1071,9 @@
         `;
 
         const input = card.querySelector(`#log-input-${habit.id}`);
+        card.querySelector(`[data-edit-id="${habit.id}"]`).addEventListener("click", () => {
+          openEditHabitModal(habit.id);
+        });
         card.querySelector(`[data-sub-id="${habit.id}"]`).addEventListener("click", () => {
           setHabitValueForDate(selectedDate, habit.id, val - 1);
         });
@@ -1096,7 +1123,6 @@
       }).join("");
     }
 
-    // Distance from a point (px, py) to a line segment (x1, y1) -> (x2, y2)
     function distToSegment(px, py, x1, y1, x2, y2) {
       const dx = x2 - x1;
       const dy = y2 - y1;
@@ -1180,10 +1206,9 @@
         ctx.fillRect(x, padY + h - barH, barW, barH);
       });
 
-      // Reset hover hit-testing data
       chartHitLines = [];
 
-      // Individual habit lines (using each habit's chosen color)
+      // Individual habit lines
       habitSeries.forEach(({ habit, points }) => {
         const hex = getHabitHexColor(habit);
         const isHovered = hoveredLineId === String(habit.id);
@@ -1277,9 +1302,8 @@
         const my = e.clientY - rect.top;
 
         let closest = null;
-        let minDist = 10; // pixel snap threshold
+        let minDist = 10;
 
-        // Check habit lines first so hovering a habit line gets priority over overall when close
         chartHitLines.forEach((line) => {
           for (let i = 1; i < line.coords.length; i++) {
             const a = line.coords[i - 1];
@@ -1371,58 +1395,107 @@
       });
     }
 
+    function updateWeightPreview() {
+      const d = Number(document.getElementById("slider-difficulty").value);
+      const t = Number(document.getElementById("slider-time").value);
+      const i = Number(document.getElementById("slider-importance").value);
+      document.getElementById("val-difficulty").textContent = d;
+      document.getElementById("val-time").textContent = t;
+      document.getElementById("val-importance").textContent = i;
+      document.getElementById("weight-total").textContent = `${d + t + i} pts`;
+    }
+
+    function openEditHabitModal(habitId) {
+      const habit = appState.habits.find((h) => h.id === habitId);
+      if (!habit) return;
+
+      editingHabitId = habitId;
+      document.getElementById("modal-title").textContent = "Edit Habit";
+      document.getElementById("submit-habit-btn").textContent = "Save Changes";
+      document.getElementById("delete-habit-btn").style.display = "inline-block";
+
+      document.getElementById("habit-name").value = habit.name;
+      document.getElementById("habit-polarity").value = habit.polarity;
+      document.getElementById("habit-pillar").value = habit.pillar;
+      document.getElementById("habit-color").value = getHabitHexColor(habit);
+      document.getElementById("habit-unit").value = habit.unit;
+      document.getElementById("habit-goal").value = habit.goal;
+      document.getElementById("slider-difficulty").value = habit.difficulty || 3;
+      document.getElementById("slider-time").value = habit.time || 3;
+      document.getElementById("slider-importance").value = habit.importance || 3;
+      updateWeightPreview();
+
+      const modal = document.getElementById("habit-modal");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
     function setupHabitModal() {
       const modal = document.getElementById("habit-modal");
       const openBtn = document.getElementById("add-habit-btn");
       const closeBtn = document.getElementById("close-modal-btn");
+      const deleteBtn = document.getElementById("delete-habit-btn");
       const form = document.getElementById("habit-form");
 
       const pillarSelect = document.getElementById("habit-pillar");
       const colorInput = document.getElementById("habit-color");
 
-      // Automatically suggest the pillar's default color when switching categories
       pillarSelect.addEventListener("change", () => {
-        colorInput.value = PILLAR_DEFAULT_HEX[pillarSelect.value] || "#5cc8ff";
+        if (editingHabitId === null) {
+          colorInput.value = PILLAR_DEFAULT_HEX[pillarSelect.value] || "#5cc8ff";
+        }
       });
 
       const sDiff = document.getElementById("slider-difficulty");
       const sTime = document.getElementById("slider-time");
       const sImp = document.getElementById("slider-importance");
 
-      const vDiff = document.getElementById("val-difficulty");
-      const vTime = document.getElementById("val-time");
-      const vImp = document.getElementById("val-importance");
-      const weightTotalEl = document.getElementById("weight-total");
-
-      function updateWeightPreview() {
-        const d = Number(sDiff.value);
-        const t = Number(sTime.value);
-        const i = Number(sImp.value);
-        vDiff.textContent = d;
-        vTime.textContent = t;
-        vImp.textContent = i;
-        weightTotalEl.textContent = `${d + t + i} pts`;
-      }
-
       [sDiff, sTime, sImp].forEach((slider) => {
         slider.addEventListener("input", updateWeightPreview);
       });
+
+      function closeModal() {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        editingHabitId = null;
+      }
 
       openBtn.addEventListener("click", () => {
         if (appState.habits.length >= appState.maxHabitSlots) {
           alert(`All habit slots are full (${appState.habits.length}/${appState.maxHabitSlots}). Buy another slot in the Store!`);
           return;
         }
+        editingHabitId = null;
+        form.reset();
+        document.getElementById("modal-title").textContent = "Add New Habit";
+        document.getElementById("submit-habit-btn").textContent = "Save Habit";
+        deleteBtn.style.display = "none";
         colorInput.value = PILLAR_DEFAULT_HEX[pillarSelect.value] || "#ffb780";
         updateWeightPreview();
         modal.classList.add("open");
         modal.setAttribute("aria-hidden", "false");
       });
 
-      function closeModal() {
-        modal.classList.remove("open");
-        modal.setAttribute("aria-hidden", "true");
-      }
+      deleteBtn.addEventListener("click", () => {
+        if (editingHabitId === null) return;
+        const habit = appState.habits.find((h) => h.id === editingHabitId);
+        if (!habit) return;
+        if (!confirm(`Delete "${habit.name}"? This will also remove its logged entries.`)) return;
+
+        appState.habits = appState.habits.filter((h) => h.id !== editingHabitId);
+        Object.keys(appState.dailyLogs).forEach((dateKey) => {
+          delete appState.dailyLogs[dateKey][editingHabitId];
+          if (Object.keys(appState.dailyLogs[dateKey]).length === 0) {
+            delete appState.dailyLogs[dateKey];
+          }
+        });
+
+        recalculateTotalPoints();
+        saveState(appState);
+        document.getElementById("daily-alert-text").textContent = `Deleted habit "${habit.name}".`;
+        renderAll();
+        closeModal();
+      });
 
       closeBtn.addEventListener("click", closeModal);
       modal.addEventListener("click", (e) => {
@@ -1436,8 +1509,7 @@
         const importance = Number(sImp.value);
         const weight = difficulty + time + importance;
 
-        const newHabit = {
-          id: Date.now(),
+        const habitData = {
           name: document.getElementById("habit-name").value.trim(),
           polarity: document.getElementById("habit-polarity").value,
           pillar: pillarSelect.value,
@@ -1451,7 +1523,17 @@
           points: weight
         };
 
-        appState.habits.push(newHabit);
+        if (editingHabitId !== null) {
+          const idx = appState.habits.findIndex((h) => h.id === editingHabitId);
+          if (idx !== -1) {
+            appState.habits[idx] = { ...appState.habits[idx], ...habitData };
+            document.getElementById("daily-alert-text").textContent = `Updated habit "${habitData.name}".`;
+          }
+        } else {
+          appState.habits.push({ id: Date.now(), ...habitData });
+        }
+
+        recalculateTotalPoints();
         saveState(appState);
         renderAll();
         form.reset();
