@@ -456,6 +456,108 @@
     @keyframes astral-spin { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }
     @keyframes astral-spin-reverse { from { transform: scale(1); } 50% { transform: scale(1.18); } to { transform: scale(1); } }
 
+    /* SOCIAL TAB */
+    .social-topbar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 12px; padding: 14px 16px; border-radius: 10px;
+      background: var(--glass-bg-inner); border: 1px solid var(--glass-border); margin-bottom: 14px;
+    }
+    .friend-code-box { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .friend-code-pill {
+      padding: 6px 12px; border-radius: 6px; font-family: var(--font-mono); font-size: 0.84rem; font-weight: 700;
+      background: rgba(92, 200, 255, 0.14); border: 1px solid rgba(92, 200, 255, 0.4); color: var(--pillar-spiritual);
+    }
+    .social-add-form { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .social-input {
+      padding: 7px 11px; border-radius: 6px; border: 1px solid var(--glass-border);
+      background: var(--glass-bg); color: var(--text-main); font-family: var(--font-mono); font-size: 0.82rem; outline: none;
+    }
+    .social-input:focus { border-color: var(--pillar-spiritual); }
+    .social-grid {
+      display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 14px; align-items: start;
+    }
+    .social-col { display: flex; flex-direction: column; gap: 14px; }
+    .social-subpanel {
+      background: var(--glass-bg-inner); border: 1px solid var(--glass-border);
+      border-radius: 10px; padding: 14px;
+    }
+    .social-subhead {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
+    }
+    .social-subhead h3 { font-size: 0.84rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-main); }
+    .pill-toggle { display: flex; gap: 4px; background: rgba(128, 128, 128, 0.14); padding: 3px; border-radius: 7px; }
+    .pill-toggle button {
+      padding: 4px 10px; border-radius: 5px; border: none; background: transparent;
+      color: var(--text-muted); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    }
+    .pill-toggle button.active { background: var(--glass-bg); color: var(--text-main); box-shadow: 0 2px 6px rgba(0,0,0,0.18); }
+
+    .lb-list { display: flex; flex-direction: column; gap: 8px; }
+    .lb-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 8px; background: var(--glass-bg);
+      border: 1px solid var(--glass-border); cursor: pointer; transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+    .lb-row:hover { border-color: var(--pillar-spiritual); transform: translateY(-1px); }
+    .lb-row.is-me { border-color: var(--pos-border); background: var(--pos-bg); }
+    .lb-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .lb-rank { font-family: var(--font-mono); font-weight: 800; font-size: 0.88rem; width: 24px; color: var(--text-muted); }
+    .avatar-pet-chip {
+      position: relative; display: inline-flex; align-items: center; justify-content: center;
+      width: 48px; height: 34px; border-radius: 99px; background: var(--glass-bg-inner);
+      border: 1px solid var(--glass-border); font-size: 1.25rem; flex-shrink: 0; gap: 1px;
+    }
+    .avatar-pet-chip.large { width: 96px; height: 64px; font-size: 2.3rem; gap: 4px; margin: 0 auto 10px; }
+    .lb-name-wrap { display: flex; flex-direction: column; min-width: 0; }
+    .lb-name { font-weight: 700; font-size: 0.9rem; color: var(--text-main); display: flex; align-items: center; gap: 6px; }
+    .lb-sub { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); }
+    .bot-tag {
+      font-family: var(--font-mono); font-size: 0.62rem; padding: 1px 5px; border-radius: 4px;
+      background: rgba(92, 200, 255, 0.16); color: var(--pillar-spiritual); border: 1px solid rgba(92, 200, 255, 0.35);
+    }
+    .lb-right { display: flex; align-items: center; gap: 8px; }
+    .lb-score { font-family: var(--font-mono); font-weight: 800; font-size: 0.86rem; color: var(--text-main); white-space: nowrap; }
+    .mini-action-btn {
+      padding: 5px 8px; border-radius: 6px; border: 1px solid var(--glass-border);
+      background: var(--glass-bg-inner); color: var(--text-main); font-size: 0.78rem;
+      cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .mini-action-btn:hover:not(:disabled) { border-color: var(--pillar-spiritual); background: rgba(92, 200, 255, 0.14); }
+    .mini-action-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .feed-list { display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow-y: auto; }
+    .feed-item {
+      padding: 8px 10px; border-radius: 8px; background: var(--glass-bg);
+      border: 1px solid var(--glass-border); font-size: 0.82rem; line-height: 1.4;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+    }
+    .feed-time { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); white-space: nowrap; }
+
+    .challenge-card, .coop-card {
+      padding: 12px; border-radius: 8px; background: var(--glass-bg);
+      border: 1px solid var(--glass-border); display: flex; flex-direction: column; gap: 8px;
+    }
+    .duel-bar-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; font-family: var(--font-mono); font-size: 0.78rem; }
+    .duel-vs { font-weight: 800; color: var(--text-muted); font-size: 0.7rem; }
+
+    /* PRIVACY SETTINGS */
+    .privacy-card {
+      margin-top: 16px; background: var(--glass-bg-inner); border: 1px solid var(--glass-border);
+      border-radius: 10px; padding: 18px; max-width: 720px;
+    }
+    .privacy-card h3 { font-size: 0.96rem; color: var(--text-main); margin-bottom: 4px; }
+    .privacy-grid { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .privacy-row {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      padding: 10px 12px; border-radius: 8px; background: var(--glass-bg); border: 1px solid var(--glass-border);
+    }
+    .privacy-row-label { font-size: 0.86rem; font-weight: 600; color: var(--text-main); }
+    .privacy-row-desc { font-size: 0.74rem; color: var(--text-muted); }
+    .privacy-select {
+      padding: 6px 10px; border-radius: 6px; border: 1px solid var(--glass-border);
+      background: var(--glass-bg-inner); color: var(--text-main); font-family: var(--font-mono); font-size: 0.78rem;
+    }
+
     /* ACHIEVEMENTS TROPHY CASE - LEVITATING 3D DISPLAY */
     #achievements .full-panel { display: flex; flex-direction: column; padding: 18px 22px 20px; }
     #achievements .trophy-case-shell {
@@ -576,9 +678,7 @@
       background: var(--glass-bg-inner); border: 1px solid var(--glass-border);
     }
     .overview-pillar-row.overall-row {
-      border-width: 1.5px;
-      border-color: var(--pillar-spiritual);
-      padding: 11px 11px;
+      border-width: 1.5px; border-color: var(--pillar-spiritual); padding: 11px 11px;
     }
     .overview-pillar-top {
       display: flex; justify-content: space-between; align-items: center;
@@ -624,11 +724,11 @@
       font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; cursor: pointer;
     }
     .preview-btn:hover { border-color: var(--pillar-spiritual); color: var(--pillar-spiritual); }
-    .store-toast { margin-top: 12px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--pos-green); min-height: 1.2em; }
+    .store-toast { margin-top: 10px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--pos-green); min-height: 1.2em; }
 
     .settings-card {
       margin-top: 16px; background: var(--neg-bg); border: 1px solid var(--neg-border);
-      border-radius: 10px; padding: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; max-width: 680px;
+      border-radius: 10px; padding: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; max-width: 720px;
     }
     .settings-card h3 { font-size: 0.96rem; color: #ff6b61; margin-bottom: 4px; }
     .restart-btn {
@@ -674,7 +774,7 @@
     .confirm-yes-btn { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid var(--neg-border); background: var(--neg-red); color: #fff; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
     .confirm-yes-btn:hover { filter: brightness(1.1); }
 
-    /* LOG PROGRESS MODAL & HOLD-TO-FILL / HOLD-TO-DRAIN BAR */
+    /* LOG PROGRESS MODAL */
     .log-modal-readout { display: flex; justify-content: space-between; align-items: baseline; margin: 8px 0 10px; }
     .log-modal-bigval { font-family: var(--font-mono); font-size: 1.9rem; font-weight: 800; color: var(--text-main); }
     .log-modal-pct { font-family: var(--font-mono); font-size: 1.1rem; font-weight: 700; }
@@ -682,9 +782,7 @@
       width: 100%; height: 28px; border-radius: 99px; background: rgba(128, 128, 128, 0.22);
       border: 1px solid var(--glass-border); overflow: hidden; position: relative; box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.25);
     }
-    .hold-bar-fill {
-      height: 100%; width: 0%; border-radius: 99px; transition: width 0.04s linear, background 0.08s linear;
-    }
+    .hold-bar-fill { height: 100%; width: 0%; border-radius: 99px; transition: width 0.04s linear, background 0.08s linear; }
     .hold-bar-ends { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); margin-top: 6px; }
     .hold-fill-btn {
       width: 100%; margin-top: 14px; padding: 14px; border-radius: 10px;
@@ -697,14 +795,9 @@
       transform: scale(0.97); box-shadow: 0 0 24px rgba(0, 230, 118, 0.6);
       background: linear-gradient(135deg, #00c853, #00e676); color: #06182c;
     }
-    .hold-fill-btn.neg-hold {
-      border-color: var(--neg-border);
-      background: linear-gradient(135deg, rgba(255, 59, 48, 0.26), rgba(255, 149, 0, 0.16));
-    }
+    .hold-fill-btn.neg-hold { border-color: var(--neg-border); background: linear-gradient(135deg, rgba(255, 59, 48, 0.26), rgba(255, 149, 0, 0.16)); }
     .hold-fill-btn.neg-hold:active, .hold-fill-btn.neg-hold.holding {
-      box-shadow: 0 0 24px rgba(255, 100, 50, 0.55);
-      background: linear-gradient(135deg, #ff3b30, #ff9500);
-      color: #fff;
+      box-shadow: 0 0 24px rgba(255, 100, 50, 0.55); background: linear-gradient(135deg, #ff3b30, #ff9500); color: #fff;
     }
     .log-manual-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--glass-border); }
     .log-manual-row input[type="range"] { flex: 1; accent-color: var(--pos-green); cursor: pointer; }
@@ -728,14 +821,14 @@
     .flying-coin.bonus-coin {
       width: 19px; height: 19px;
       background: radial-gradient(circle at 35% 35%, #ffffff 0%, #ffe066 40%, #f59e0b 100%);
-      border: 1.5px solid #fff3b0;
-      box-shadow: 0 0 16px rgba(255, 215, 0, 0.95);
+      border: 1.5px solid #fff3b0; box-shadow: 0 0 16px rgba(255, 215, 0, 0.95);
     }
     @keyframes counter-pop { 0% { transform: scale(1); } 50% { transform: scale(1.16); filter: brightness(1.3); } 100% { transform: scale(1); } }
     .ticker-pop { animation: counter-pop 0.18s ease-out; }
 
     @media (max-width: 1180px) {
       .dashboard-grid { grid-template-columns: 1fr; }
+      .social-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -826,10 +919,67 @@
         </div>
       </section>
 
+      <!-- SOCIAL TAB -->
       <section id="social" class="tab-panel">
         <div class="panel-card full-panel">
-          <h2>Social</h2>
-          <p class="placeholder-text">Friends, accountability, and shared progress will go here.</p>
+          <div class="social-topbar">
+            <div class="friend-code-box">
+              <span class="ticker-label">YOUR FRIEND CODE</span>
+              <span class="friend-code-pill" id="my-friend-code">CONSEC-0000</span>
+              <button type="button" class="preview-btn" id="copy-friend-code-btn" style="padding:6px 10px;">Copy</button>
+            </div>
+            <form class="social-add-form" id="add-friend-form">
+              <input type="text" class="social-input" id="add-friend-input" placeholder="Paste code or username..." required />
+              <button type="submit" class="buy-btn" style="width:auto;padding:7px 14px;">+ Add Friend</button>
+            </form>
+          </div>
+          <div class="store-toast" id="social-toast" style="margin-top:0;margin-bottom:8px;"></div>
+
+          <div class="social-grid">
+            <!-- LEFT: LEADERBOARD + CO-OP HABITS -->
+            <div class="social-col">
+              <div class="social-subpanel">
+                <div class="social-subhead">
+                  <h3>🏆 Leaderboard</h3>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <div class="pill-toggle" id="lb-scope-toggle">
+                      <button type="button" class="active" data-scope="friends">Friends</button>
+                      <button type="button" data-scope="global">Global</button>
+                    </div>
+                    <div class="pill-toggle" id="lb-metric-toggle">
+                      <button type="button" class="active" data-metric="streak">Streak</button>
+                      <button type="button" data-metric="points">Points</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="lb-list" id="leaderboard-list"></div>
+              </div>
+
+              <div class="social-subpanel">
+                <div class="social-subhead">
+                  <h3>🤝 Shared Co-op Habits (+2.00 pt Team Bonus)</h3>
+                </div>
+                <div id="coop-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+              </div>
+            </div>
+
+            <!-- RIGHT: DUELS + ACTIVITY FEED -->
+            <div class="social-col">
+              <div class="social-subpanel">
+                <div class="social-subhead">
+                  <h3>⚔️ Weekly Duel (+10.00 pt Pot)</h3>
+                </div>
+                <div id="duel-container"></div>
+              </div>
+
+              <div class="social-subpanel">
+                <div class="social-subhead">
+                  <h3>⚡ Live Activity Feed</h3>
+                </div>
+                <div class="feed-list" id="activity-feed-list"></div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -890,7 +1040,15 @@
       <section id="settings" class="tab-panel">
         <div class="panel-card full-panel">
           <h2>SETTINGS</h2>
-          <p class="placeholder-text">Manage your saved progress and app preferences.</p>
+          <p class="placeholder-text">Manage your privacy, profile visibility, and saved progress.</p>
+
+          <!-- PRIVACY & PROFILE VISIBILITY -->
+          <div class="privacy-card">
+            <h3>🔒 Privacy &amp; Profile Visibility</h3>
+            <p class="placeholder-text">Choose what friends and anyone on the Global Leaderboard can see on your profile.</p>
+            <div class="privacy-grid" id="privacy-controls"></div>
+          </div>
+
           <div class="settings-card">
             <div>
               <h3>Restart Progress</h3>
@@ -907,6 +1065,17 @@
 
   <div class="habit-popover" id="habit-popover" aria-hidden="true"></div>
   <div class="award-tooltip" id="award-tooltip" aria-hidden="true"></div>
+
+  <!-- FRIEND PROFILE POP-UP MODAL -->
+  <div class="modal-overlay" id="friend-profile-modal" aria-hidden="true">
+    <div class="modal-card" style="max-width:410px;text-align:center;">
+      <div class="panel-header" style="margin-bottom:6px;">
+        <h2 id="fp-title">Friend Profile</h2>
+        <button type="button" class="icon-btn" id="close-fp-modal-btn" title="Close">&times;</button>
+      </div>
+      <div id="fp-body"></div>
+    </div>
+  </div>
 
   <!-- LOG PROGRESS MODAL -->
   <div class="modal-overlay" id="log-progress-modal" aria-hidden="true">
@@ -948,7 +1117,7 @@
     </div>
   </div>
 
-  <!-- NEW MEDAL EARNED MODAL (Shows after celebrations) -->
+  <!-- NEW MEDAL EARNED MODAL -->
   <div class="modal-overlay" id="medal-modal" aria-hidden="true">
     <div class="modal-card celebrate-card">
       <h2 style="font-size:1.18rem;margin-bottom:4px;">🏆 New Medal Earned!</h2>
@@ -1066,12 +1235,39 @@
     function roundPts(n) { return Math.round((Number(n) || 0) * 100) / 100; }
     function fmtPts(n) { return roundPts(n).toFixed(2); }
 
-    // Smooth color gradient from Red (0%) -> Orange -> Yellow -> Green (100%)
     function getProgressColor(pct) {
       const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
       const hue = (clamped / 100) * 125;
       return `hsl(${hue}, 86%, 48%)`;
     }
+
+    function generateFriendCode() {
+      return `CONSEC-${Math.floor(1000 + Math.random() * 9000)}`;
+    }
+
+    const DEFAULT_PRIVACY = {
+      showGlobal: "on",
+      activityFeed: "friends",
+      habitNames: "friends",
+      pillarBars: "everyone",
+      trophyCase: "everyone",
+      totalPoints: "friends",
+      allowInteractions: "everyone"
+    };
+
+    const PETER_BOT = {
+      id: "peter_bot",
+      name: "Peter",
+      handle: "@peter_bot",
+      code: "CONSEC-0001",
+      isBot: true,
+      avatar: "🧑🏻",
+      pet: "🐅",
+      streak: 14,
+      points: 184.50,
+      pillars: { physical: 100, spiritual: 75, social: 60, intellectual: 100 },
+      topMedals: ["silver", "bronze", "gold"]
+    };
 
     function createDefaultState() {
       return {
@@ -1092,7 +1288,19 @@
         unlockedThemes: ["midnight", "daylight"],
         activeTheme: "midnight",
         unlockedCosmetics: ["none"],
-        activeCosmetic: "none"
+        activeCosmetic: "none",
+        friendCode: generateFriendCode(),
+        privacy: { ...DEFAULT_PRIVACY },
+        social: {
+          interactionsToday: {},
+          duel: null,
+          coop: { name: "Read 10 mins", friendId: "peter_bot", streak: 3, meDoneToday: false, friendDoneToday: true, bonusClaimedDate: null },
+          feed: [
+            { text: "🧑🏻🐅 Peter hit a 14-day streak on Morning Run!", time: "2h ago" },
+            { text: "🧑🏻🐅 Peter completed his Physical & Intellectual pillars today!", time: "4h ago" },
+            { text: "Welcome to Consecrated Social! Peter is your starter friend bot.", time: "Today" }
+          ]
+        }
       };
     }
 
@@ -1232,6 +1440,15 @@
           unlockedThemes: [...new Set(unlocked)],
           unlockedCosmetics: [...new Set(unlockedCosm)],
           activeCosmetic: activeCosm,
+          friendCode: parsed.friendCode || base.friendCode,
+          privacy: { ...DEFAULT_PRIVACY, ...(parsed.privacy || {}) },
+          social: {
+            ...base.social,
+            ...(parsed.social || {}),
+            interactionsToday: parsed.social?.interactionsToday || {},
+            feed: Array.isArray(parsed.social?.feed) && parsed.social.feed.length > 0 ? parsed.social.feed : base.social.feed,
+            coop: parsed.social?.coop || base.social.coop
+          },
           inventory: {
             streakFreezes: Math.min(FREEZE_MAX, Number(parsed.inventory?.streakFreezes) || 0),
             pointMultipliers: Math.min(MULTIPLIER_MAX, Number(parsed.inventory?.pointMultipliers) || 0)
@@ -1268,6 +1485,8 @@
     let previewThemeId = null;
     let pendingCelebrationQueue = [];
     let pendingMedalQueue = [];
+    let lbScope = "friends";
+    let lbMetric = "streak";
 
     function applyTheme(themeId) {
       const classes = STORE_THEMES.filter((t) => t.id !== "midnight").map((t) => `theme-${t.id}`);
@@ -1372,9 +1591,7 @@
       }
 
       const totalDays = Math.max(1, dayKeys.length);
-      let daysMet = 0;
-      let bestStreak = 0;
-      let runningStreak = 0;
+      let daysMet = 0, bestStreak = 0, runningStreak = 0;
 
       dayKeys.forEach((key) => {
         const val = getHabitValue(key, habit.id);
@@ -1383,9 +1600,7 @@
           daysMet += 1;
           runningStreak += 1;
           if (runningStreak > bestStreak) bestStreak = runningStreak;
-        } else if (!frozenSet.has(key)) {
-          runningStreak = 0;
-        }
+        } else if (!frozenSet.has(key)) runningStreak = 0;
       });
 
       let currentStreak = 0;
@@ -1466,6 +1681,290 @@
       return { hasHabits: true, bestStreak, currentStreak, badgeTier, isGlistening: Boolean(badgeTier && currentStreak >= bestStreak && bestStreak > 0) };
     }
 
+    function showSocialToast(msg) {
+      const el = document.getElementById("social-toast");
+      if (!el) return;
+      el.textContent = msg;
+      setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, 3500);
+    }
+
+    function pushFeedItem(text) {
+      appState.social.feed.unshift({ text, time: "Just now" });
+      if (appState.social.feed.length > 20) appState.social.feed.pop();
+    }
+
+    function interactWithFriend(friendId, type) {
+      const today = getTodayKey();
+      const key = `${today}:${friendId}:${type}`;
+      if (appState.social.interactionsToday[key]) {
+        showSocialToast(`You already sent a ${type} to Peter today!`);
+        return;
+      }
+      appState.social.interactionsToday[key] = true;
+      if (type === "cheer") {
+        pushFeedItem("You cheered 🧑🏻🐅 Peter! \"Thanks, let's keep the streak alive!\"");
+        showSocialToast("Sent a Cheer 👏 to Peter!");
+      } else {
+        pushFeedItem("You nudged 🧑🏻🐅 Peter! \"On it — finishing my Spiritual goal now!\"");
+        showSocialToast("Sent a Nudge 👋 to Peter!");
+      }
+      saveState(appState);
+      renderSocial();
+    }
+
+    function openFriendProfileModal(person) {
+      const modal = document.getElementById("friend-profile-modal");
+      const titleEl = document.getElementById("fp-title");
+      const bodyEl = document.getElementById("fp-body");
+      if (!modal || !titleEl || !bodyEl) return;
+      titleEl.textContent = `${person.name} (${person.handle})`;
+
+      const pillarsHtml = ["physical", "spiritual", "social", "intellectual"].map((p) => {
+        const pct = person.pillars ? (person.pillars[p] || 0) : 0;
+        const color = getProgressColor(pct);
+        return `
+          <div style="text-align:left;margin-bottom:6px;">
+            <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.74rem;margin-bottom:2px;">
+              <span>${PILLAR_ICONS[p]} ${p.charAt(0).toUpperCase() + p.slice(1)}</span>
+              <strong style="color:${color};">${pct}%</strong>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${color};"></div></div>
+          </div>
+        `;
+      }).join("");
+
+      const medalsHtml = (person.topMedals || []).map((m) => {
+        const tier = STREAK_BADGE_TIERS.find((t) => t.cls.includes(m)) || STREAK_BADGE_TIERS[0];
+        return renderBadgeChipHtml(tier, true, "large");
+      }).join(" ");
+
+      const today = getTodayKey();
+      const cheered = Boolean(appState.social.interactionsToday[`${today}:${person.id}:cheer`]);
+      const nudged = Boolean(appState.social.interactionsToday[`${today}:${person.id}:nudge`]);
+
+      bodyEl.innerHTML = `
+        <div class="avatar-pet-chip large" title="Avatar & Pet">${person.avatar}<span>${person.pet}</span></div>
+        <div style="font-family:var(--font-mono);font-size:0.78rem;color:var(--text-muted);margin-bottom:10px;">
+          Friend Code: <strong style="color:var(--pillar-spiritual);">${person.code}</strong>
+        </div>
+        <div style="display:flex;justify-content:center;gap:12px;margin-bottom:14px;">
+          <div class="ticker-pill"><span class="ticker-label">STREAK</span><span class="ticker-value">${person.streak}d</span></div>
+          <div class="ticker-pill ticker-highlight"><span class="ticker-label">POINTS</span><span class="ticker-value">${fmtPts(person.points)}</span></div>
+        </div>
+        <div style="display:flex;justify-content:center;gap:12px;margin-bottom:14px;">${medalsHtml || `<span class="placeholder-text">No medals yet</span>`}</div>
+        <div class="social-subpanel" style="margin-bottom:14px;">${pillarsHtml}</div>
+        ${person.isBot ? `
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="mini-action-btn" style="flex:1;" id="fp-cheer-btn" ${cheered ? "disabled" : ""}>${cheered ? "Cheered ✓" : "👏 Cheer"}</button>
+            <button type="button" class="mini-action-btn" style="flex:1;" id="fp-nudge-btn" ${nudged ? "disabled" : ""}>${nudged ? "Nudged ✓" : "👋 Nudge"}</button>
+            <button type="button" class="mini-action-btn" style="flex:1;" id="fp-duel-btn">⚔️ Duel</button>
+          </div>
+        ` : `<p class="placeholder-text">This is your profile preview.</p>`}
+      `;
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+
+      document.getElementById("fp-cheer-btn")?.addEventListener("click", () => { interactWithFriend(person.id, "cheer"); modal.classList.remove("open"); });
+      document.getElementById("fp-nudge-btn")?.addEventListener("click", () => { interactWithFriend(person.id, "nudge"); modal.classList.remove("open"); });
+      document.getElementById("fp-duel-btn")?.addEventListener("click", () => {
+        if (!appState.social.duel) {
+          appState.social.duel = { friendId: person.id, goal: "Most 100% days this week", myDays: 0, friendDays: 2, daysLeft: 5 };
+          pushFeedItem(`You challenged 🧑🏻🐅 Peter to a Weekly Duel (+10.00 pt pot)!`);
+          saveState(appState);
+          renderSocial();
+        }
+        modal.classList.remove("open");
+      });
+    }
+
+    function renderSocial() {
+      const codeEl = document.getElementById("my-friend-code");
+      if (codeEl) codeEl.textContent = appState.friendCode;
+
+      const myStreak = appState.habits.reduce((m, h) => Math.max(m, computeHabitStats(h).currentStreak), 0);
+      const myPillars = {};
+      ["physical", "spiritual", "social", "intellectual"].forEach((p) => {
+        const pHabits = appState.habits.filter((h) => h.pillar === p);
+        if (pHabits.length === 0) myPillars[p] = 0;
+        else {
+          const sum = pHabits.reduce((s, h) => s + (h.goal > 0 ? Math.min(100, (getHabitValue(selectedDate, h.id) / h.goal) * 100) : 0), 0);
+          myPillars[p] = Math.round(sum / pHabits.length);
+        }
+      });
+
+      const meObj = {
+        id: "me",
+        name: "You",
+        handle: "@you",
+        code: appState.friendCode,
+        isBot: false,
+        avatar: "🙂",
+        pet: (STORE_COSMETICS.find((c) => c.id === appState.activeCosmetic)?.icon) || "▫️",
+        streak: myStreak,
+        points: appState.totalPoints,
+        pillars: myPillars,
+        topMedals: []
+      };
+
+      let entries = [PETER_BOT];
+      if (lbScope === "friends" || appState.privacy.showGlobal === "on") entries.push(meObj);
+      entries.sort((a, b) => lbMetric === "streak" ? (b.streak - a.streak) : (b.points - a.points));
+
+      const today = getTodayKey();
+      const lbEl = document.getElementById("leaderboard-list");
+      if (lbEl) {
+        lbEl.innerHTML = entries.map((p, idx) => {
+          const cheered = Boolean(appState.social.interactionsToday[`${today}:${p.id}:cheer`]);
+          const nudged = Boolean(appState.social.interactionsToday[`${today}:${p.id}:nudge`]);
+          return `
+            <div class="lb-row ${p.id === "me" ? "is-me" : ""}" data-person-id="${p.id}">
+              <div class="lb-left">
+                <span class="lb-rank">#${idx + 1}</span>
+                <div class="avatar-pet-chip">${p.avatar}<span>${p.pet}</span></div>
+                <div class="lb-name-wrap">
+                  <span class="lb-name">${p.name} ${p.isBot ? `<span class="bot-tag">BOT</span>` : ""}</span>
+                  <span class="lb-sub">${p.handle} · ${p.streak}d streak</span>
+                </div>
+              </div>
+              <div class="lb-right">
+                <span class="lb-score">${lbMetric === "streak" ? `${p.streak}d` : `${fmtPts(p.points)} pts`}</span>
+                ${p.isBot ? `
+                  <button type="button" class="mini-action-btn" data-cheer="${p.id}" ${cheered ? "disabled" : ""} title="Cheer">👏</button>
+                  <button type="button" class="mini-action-btn" data-nudge="${p.id}" ${nudged ? "disabled" : ""} title="Nudge">👋</button>
+                ` : ""}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        lbEl.querySelectorAll(".lb-row").forEach((row) => {
+          row.addEventListener("click", (e) => {
+            if (e.target.closest("button")) return;
+            const pid = row.dataset.personId;
+            openFriendProfileModal(pid === "me" ? meObj : PETER_BOT);
+          });
+        });
+        lbEl.querySelectorAll("[data-cheer]").forEach((btn) => {
+          btn.addEventListener("click", (e) => { e.stopPropagation(); interactWithFriend(btn.dataset.cheer, "cheer"); });
+        });
+        lbEl.querySelectorAll("[data-nudge]").forEach((btn) => {
+          btn.addEventListener("click", (e) => { e.stopPropagation(); interactWithFriend(btn.dataset.nudge, "nudge"); });
+        });
+      }
+
+      // Duel
+      const duelEl = document.getElementById("duel-container");
+      if (duelEl) {
+        const duel = appState.social.duel;
+        if (!duel) {
+          duelEl.innerHTML = `
+            <div class="challenge-card">
+              <p class="placeholder-text">No active duel yet. Challenge <strong>Peter</strong> to a 7-day duel for a <strong>+10.00 pt</strong> bonus pot!</p>
+              <button type="button" class="buy-btn" id="start-duel-btn">⚔️ Challenge Peter (7 Days)</button>
+            </div>
+          `;
+          document.getElementById("start-duel-btn")?.addEventListener("click", () => {
+            appState.social.duel = { friendId: "peter_bot", goal: "Most 100% days this week", myDays: 0, friendDays: 2, daysLeft: 5 };
+            pushFeedItem("You challenged 🧑🏻🐅 Peter to a Weekly Duel (+10.00 pt pot)!");
+            saveState(appState);
+            renderSocial();
+          });
+        } else {
+          duelEl.innerHTML = `
+            <div class="challenge-card">
+              <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.74rem;">
+                <span>${duel.goal}</span>
+                <span style="color:var(--pillar-spiritual);">${duel.daysLeft}d left</span>
+              </div>
+              <div class="duel-bar-row">
+                <div><div style="margin-bottom:3px;">You: ${duel.myDays}/7</div><div class="progress-track"><div class="progress-fill" style="width:${(duel.myDays / 7) * 100}%;background:${getProgressColor((duel.myDays / 7) * 100)};"></div></div></div>
+                <span class="duel-vs">VS</span>
+                <div style="text-align:right;"><div style="margin-bottom:3px;">Peter: ${duel.friendDays}/7</div><div class="progress-track"><div class="progress-fill" style="width:${(duel.friendDays / 7) * 100}%;background:${getProgressColor((duel.friendDays / 7) * 100)};"></div></div></div>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      // Co-op Habit
+      const coopEl = document.getElementById("coop-list");
+      if (coopEl && appState.social.coop) {
+        const c = appState.social.coop;
+        const doneToday = c.bonusClaimedDate === today;
+        coopEl.innerHTML = `
+          <div class="coop-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:0.88rem;">${c.name} <span style="color:var(--text-muted);font-weight:400;">with Peter 🧑🏻🐅</span></strong>
+              <span class="store-badge">STREAK: ${c.streak}d</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);">
+              <span>You: ${c.meDoneToday ? "Done ✓" : "Pending"}</span>
+              <span>Peter: Done ✓</span>
+            </div>
+            <button type="button" class="buy-btn" id="coop-complete-btn" ${doneToday ? "disabled" : ""}>
+              ${doneToday ? "Team Bonus Claimed ✓ (+2.00 pts)" : "Complete Today (+2.00 pt Team Bonus)"}
+            </button>
+          </div>
+        `;
+        document.getElementById("coop-complete-btn")?.addEventListener("click", () => {
+          if (c.bonusClaimedDate === today) return;
+          c.meDoneToday = true;
+          c.streak += 1;
+          c.bonusClaimedDate = today;
+          appState.bonusPointsEarned = roundPts(appState.bonusPointsEarned + 2);
+          pushFeedItem(`You & 🧑🏻🐅 Peter kept your "${c.name}" Co-op Streak alive (${c.streak}d)! +2.00 pts!`);
+          recalculateTotalPoints();
+          saveState(appState);
+          renderAll();
+          showSocialToast("Co-op Streak saved! +2.00 bonus pts added.");
+        });
+      }
+
+      // Activity Feed
+      const feedEl = document.getElementById("activity-feed-list");
+      if (feedEl) {
+        feedEl.innerHTML = appState.social.feed.map((f) => `
+          <div class="feed-item">
+            <span>${f.text}</span>
+            <span class="feed-time">${f.time}</span>
+          </div>
+        `).join("");
+      }
+    }
+
+    function renderPrivacySettings() {
+      const container = document.getElementById("privacy-controls");
+      if (!container) return;
+      const items = [
+        { key: "showGlobal", label: "Show on Global Leaderboard", desc: "Appear in public rankings alongside all players.", options: [["on", "On"], ["off", "Off"]] },
+        { key: "activityFeed", label: "Activity Feed Posts", desc: "Who sees your milestones, medals, and theme unlocks.", options: [["everyone", "Everyone"], ["friends", "Friends Only"], ["nobody", "Nobody"]] },
+        { key: "habitNames", label: "Specific Habit Names", desc: "Hide exact names from strangers on public leaderboards.", options: [["everyone", "Everyone"], ["friends", "Friends Only"], ["nobody", "Nobody"]] },
+        { key: "pillarBars", label: "Daily 4-Pillar Progress Bars", desc: "Show or hide your daily bars on your profile card.", options: [["everyone", "Everyone"], ["friends", "Friends Only"], ["nobody", "Nobody"]] },
+        { key: "trophyCase", label: "Trophy Case & Medals", desc: "Show or hide your top medals/gems on your profile.", options: [["everyone", "Everyone"], ["friends", "Friends Only"], ["nobody", "Nobody"]] },
+        { key: "totalPoints", label: "Total Points Balance", desc: "Hide your exact point total if you only want to show streaks.", options: [["everyone", "Everyone"], ["friends", "Friends Only"], ["nobody", "Nobody"]] },
+        { key: "allowInteractions", label: "Allow Nudges & Cheers", desc: "Control who can send you accountability cheers or nudges.", options: [["everyone", "Everyone"], ["friends", "Friends Only"], ["nobody", "Nobody"]] }
+      ];
+      container.innerHTML = items.map((it) => `
+        <div class="privacy-row">
+          <div>
+            <div class="privacy-row-label">${it.label}</div>
+            <div class="privacy-row-desc">${it.desc}</div>
+          </div>
+          <select class="privacy-select" data-privacy-key="${it.key}">
+            ${it.options.map(([val, text]) => `<option value="${val}" ${appState.privacy[it.key] === val ? "selected" : ""}>${text}</option>`).join("")}
+          </select>
+        </div>
+      `).join("");
+
+      container.querySelectorAll("[data-privacy-key]").forEach((sel) => {
+        sel.addEventListener("change", () => {
+          appState.privacy[sel.dataset.privacyKey] = sel.value;
+          saveState(appState);
+          renderSocial();
+        });
+      });
+    }
+
     function computeRightShelfAchievements() {
       const statsList = appState.habits.map((h) => ({ h, s: computeHabitStats(h) }));
       const negStats = statsList.filter((x) => x.h.polarity === "negative");
@@ -1532,8 +2031,7 @@
       const ttIdx = getTierIndexByValue(backlogged, ttThresholds);
 
       const ironBest = (appState.frozenDates || []).length === 0
-        ? statsList.reduce((m, x) => Math.max(m, x.s.bestStreak), 0)
-        : 0;
+        ? statsList.reduce((m, x) => Math.max(m, x.s.bestStreak), 0) : 0;
       const ironThresholds = [7, 30, 60, 90, 120, 150, 180, 365];
       const irIdx = getTierIndexByValue(ironBest, ironThresholds);
 
@@ -1935,7 +2433,6 @@
         });
       }
 
-      // Check Category (Pillar) Completion Bonus (only if 2+ habits in that category & unclaimed today)
       const pillar = habit.pillar;
       const pHabits = appState.habits.filter((h) => h.pillar === pillar);
       if (!appState.pillarBonusesClaimed[dateKey]) appState.pillarBonusesClaimed[dateKey] = [];
@@ -1957,7 +2454,6 @@
         });
       }
 
-      // Check All-4-Categories Completion Bonus (at least 1 habit in all 4 categories & all met)
       const allPillars = ["physical", "spiritual", "social", "intellectual"];
       const hasAllFour = allPillars.every((p) => appState.habits.some((h) => h.pillar === p));
       if (
@@ -1996,11 +2492,8 @@
       if (totalBurstPts > 0 && startRect) launchCoinBurst(startRect, totalBurstPts, justCompletedGoal || totalBonusAwarded > 0);
       if (prevVal !== cleanVal) animateChartGrowth(dateKey, habitId, prevVal, cleanVal, prevDayPct, newDayPct);
 
-      if (triggerCelebration && pendingCelebrationQueue.length > 0) {
-        showNextCelebrationModal();
-      } else if (triggerCelebration && pendingMedalQueue.length > 0) {
-        showNextMedalModal();
-      }
+      if (triggerCelebration && pendingCelebrationQueue.length > 0) showNextCelebrationModal();
+      else if (triggerCelebration && pendingMedalQueue.length > 0) showNextMedalModal();
     }
 
     function updateLogModalVisuals(habit) {
@@ -2352,20 +2845,14 @@
           <button type="button" class="log-progress-btn ${isNeg ? "neg-btn" : ""}" data-log-id="${habit.id}">Log Progress</button>
           <div class="habit-card-footer"><span>Weight: ${habit.weight}</span><span class="habit-points-badge">+${fmtPts(habit.points)} (+5.00 bonus)</span></div>
         `;
-        card.addEventListener("mouseenter", () => {
-          focusedHabitId = String(habit.id);
-          renderChart();
-        });
+        card.addEventListener("mouseenter", () => { focusedHabitId = String(habit.id); renderChart(); });
         card.addEventListener("mousemove", (e) => {
           if (e.target.closest("button, input, select, .habit-card-actions")) { hideHabitPopover(); return; }
           showHabitPopover(card, habit);
         });
         card.addEventListener("mouseleave", () => {
           hideHabitPopover();
-          if (focusedHabitId !== null) {
-            focusedHabitId = null;
-            renderChart();
-          }
+          if (focusedHabitId !== null) { focusedHabitId = null; renderChart(); }
         });
         card.querySelector(`[data-edit-id="${habit.id}"]`)?.addEventListener("click", () => { hideHabitPopover(); openEditHabitModal(habit.id); });
         card.querySelector(`[data-log-id="${habit.id}"]`)?.addEventListener("click", () => { hideHabitPopover(); openLogProgressModal(habit.id); });
@@ -2381,7 +2868,6 @@
         if (appState.habits.length === 0) {
           overviewEl.innerHTML = `<div class="empty-slot-box compact"><p class="placeholder-text">Add a habit to track pillar progress.</p></div>`;
         } else {
-          // Overall proportional progress bar across all habits
           const totalHabits = appState.habits.length;
           const totalPctSum = appState.habits.reduce((sum, h) => {
             const val = getHabitValue(selectedDate, h.id);
@@ -2440,11 +2926,8 @@
 
       if (stageEl) {
         const active = STORE_COSMETICS.find((c) => c.id === appState.activeCosmetic);
-        if (active && active.id !== "none") {
-          stageEl.innerHTML = `<span class="cosmetic-companion" title="${active.name}">${active.icon}</span>`;
-        } else {
-          stageEl.innerHTML = "";
-        }
+        stageEl.innerHTML = (active && active.id !== "none")
+          ? `<span class="cosmetic-companion" title="${active.name}">${active.icon}</span>` : "";
       }
     }
 
@@ -2656,6 +3139,53 @@
       safeCall(renderChart, "renderChart");
       safeCall(renderAchievements, "renderAchievements");
       safeCall(renderStore, "renderStore");
+      safeCall(renderSocial, "renderSocial");
+      safeCall(renderPrivacySettings, "renderPrivacySettings");
+    }
+
+    function setupSocialControls() {
+      document.getElementById("copy-friend-code-btn")?.addEventListener("click", () => {
+        navigator.clipboard?.writeText(appState.friendCode).catch(() => {});
+        showSocialToast(`Copied ${appState.friendCode}!`);
+      });
+
+      document.getElementById("add-friend-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("add-friend-input");
+        const val = (input?.value || "").trim();
+        if (!val) return;
+        showSocialToast(`Friend request sent to "${val}"! (Cloud sync coming soon.)`);
+        pushFeedItem(`You sent a friend request to ${val}.`);
+        input.value = "";
+        saveState(appState);
+        renderSocial();
+      });
+
+      document.querySelectorAll("#lb-scope-toggle button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#lb-scope-toggle button").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          lbScope = btn.dataset.scope;
+          renderSocial();
+        });
+      });
+
+      document.querySelectorAll("#lb-metric-toggle button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#lb-metric-toggle button").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          lbMetric = btn.dataset.metric;
+          renderSocial();
+        });
+      });
+
+      const fpModal = document.getElementById("friend-profile-modal");
+      document.getElementById("close-fp-modal-btn")?.addEventListener("click", () => {
+        fpModal.classList.remove("open"); fpModal.setAttribute("aria-hidden", "true");
+      });
+      fpModal?.addEventListener("click", (e) => {
+        if (e.target === fpModal) { fpModal.classList.remove("open"); fpModal.setAttribute("aria-hidden", "true"); }
+      });
     }
 
     function setupPreviewBanner() {
@@ -2777,9 +3307,7 @@
         };
         if (editingHabitId !== null) {
           const idx = appState.habits.findIndex((h) => h.id === editingHabitId);
-          if (idx !== -1) {
-            appState.habits[idx] = { ...appState.habits[idx], ...habitData };
-          }
+          if (idx !== -1) appState.habits[idx] = { ...appState.habits[idx], ...habitData };
         } else {
           appState.habits.push({ id: Date.now(), createdAt: getTodayKey(), ...habitData });
         }
@@ -2830,8 +3358,10 @@
           btn.classList.add("active");
           document.getElementById(targetId)?.classList.add("active");
           if (targetId === "dashboard") safeCall(renderChart, "renderChart");
+          if (targetId === "social") safeCall(renderSocial, "renderSocial");
           if (targetId === "store") safeCall(renderStore, "renderStore");
           if (targetId === "achievements") safeCall(renderAchievements, "renderAchievements");
+          if (targetId === "settings") safeCall(renderPrivacySettings, "renderPrivacySettings");
         });
       });
     }
@@ -2843,6 +3373,7 @@
       safeCall(setupPreviewBanner, "setupPreviewBanner");
       safeCall(setupDateControls, "setupDateControls");
       safeCall(setupChartHover, "setupChartHover");
+      safeCall(setupSocialControls, "setupSocialControls");
       safeCall(setupHabitModal, "setupHabitModal");
       safeCall(setupLogProgressModal, "setupLogProgressModal");
       safeCall(setupRestartModal, "setupRestartModal");
