@@ -62,18 +62,33 @@
     }
     body.theme-daylight #achievements .award-spot::before { background: radial-gradient(ellipse at center, rgba(138, 109, 59, 0.38) 0%, transparent 72%); }
 
-    /* WINTER (100 pts) */
+    /* WINTER (100 pts) — Frosty Sky Blue, White & Gray */
     body.theme-winter {
-      --bg-deep: #0b1929;
-      --bg-mid: #16304b;
-      --bg-teal: #2c587c;
-      --glass-bg: rgba(16, 36, 58, 0.74);
-      --glass-bg-inner: rgba(10, 24, 40, 0.68);
-      --glass-border: rgba(186, 230, 253, 0.34);
-      --pillar-spiritual: #bae6fd;
-      --text-main: #f0f9ff;
-      --text-muted: #9cc6e0;
+      --bg-deep: #e8f4fc;
+      --bg-mid: #cfe6f7;
+      --bg-teal: #dfe8ef;
+      --glass-bg: rgba(255, 255, 255, 0.82);
+      --glass-bg-inner: rgba(235, 244, 251, 0.84);
+      --glass-border: rgba(100, 149, 186, 0.35);
+      --pillar-spiritual: #2b7bba;
+      --text-main: #1e2d3b;
+      --text-muted: #52687a;
+      --pos-bg: rgba(0, 168, 72, 0.12);
+      --pos-border: rgba(0, 168, 72, 0.42);
+      --neg-bg: rgba(220, 53, 69, 0.1);
+      --neg-border: rgba(220, 53, 69, 0.4);
     }
+    body.theme-winter .bg-refractions {
+      background:
+        linear-gradient(112deg, transparent 42%, rgba(255, 255, 255, 0.45) 42%, rgba(255, 255, 255, 0.15) 68%, transparent 68%),
+        linear-gradient(128deg, transparent 58%, rgba(162, 206, 238, 0.32) 58%, transparent 86%);
+    }
+    body.theme-winter .date-input { color-scheme: light; background: rgba(255, 255, 255, 0.94); }
+    body.theme-winter .log-input,
+    body.theme-winter .form-group input,
+    body.theme-winter .form-group select { background: rgba(255, 255, 255, 0.94); color: var(--text-main); }
+    body.theme-winter .modal-card { background: #f2f7fb; }
+    body.theme-winter .award-spot .spot-label { color: #1e2d3b; text-shadow: 0 1px 4px rgba(255, 255, 255, 0.95); }
 
     /* FALL (100 pts) */
     body.theme-fall {
@@ -176,6 +191,31 @@
     .app-shell {
       position: relative; z-index: 1; width: 100%; min-height: 100vh;
       display: flex; flex-direction: column; padding: 12px; gap: 12px;
+    }
+
+    /* THEME PREVIEW BANNER */
+    .preview-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: var(--glass-bg);
+      border: 1.5px solid var(--pillar-spiritual);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(12px);
+    }
+    .preview-banner.active { display: flex; }
+    .preview-banner-text {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .preview-banner-actions {
+      display: flex;
+      gap: 8px;
     }
 
     .terminal-header {
@@ -292,21 +332,21 @@
       background: rgba(6, 20, 36, 0.94); border: 1px solid rgba(103, 182, 214, 0.45);
       border-radius: 8px; padding: 8px 11px; backdrop-filter: blur(8px);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-      font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-main); white-space: nowrap;
+      font-family: var(--font-mono); font-size: 0.76rem; color: #f0f6fc; white-space: nowrap;
     }
     .tooltip-row { display: flex; align-items: center; gap: 7px; font-weight: 700; margin-bottom: 2px; }
     .tooltip-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
-    .tooltip-sub { color: var(--text-muted); font-size: 0.7rem; }
+    .tooltip-sub { color: #93b0c9; font-size: 0.7rem; }
 
     .habit-popover {
       position: fixed; pointer-events: none; display: none; z-index: 250; width: 278px;
       background: rgba(7, 22, 38, 0.96); border: 1px solid rgba(103, 182, 214, 0.48);
       border-radius: 12px; padding: 14px; backdrop-filter: blur(14px);
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55); color: var(--text-main);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55); color: #f0f6fc;
     }
     .habit-popover-header {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      padding-bottom: 9px; margin-bottom: 10px; border-bottom: 1px solid var(--glass-border);
+      padding-bottom: 9px; margin-bottom: 10px; border-bottom: 1px solid rgba(103, 182, 214, 0.24);
     }
     .habit-popover-title { display: flex; align-items: center; gap: 7px; font-size: 0.92rem; font-weight: 700; }
     .habit-popover-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
@@ -314,8 +354,8 @@
       background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(103, 182, 214, 0.16);
       border-radius: 8px; padding: 7px 9px;
     }
-    .popover-stat-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 2px; }
-    .popover-stat-val { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: var(--text-main); }
+    .popover-stat-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.06em; color: #93b0c9; margin-bottom: 2px; }
+    .popover-stat-val { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: #f0f6fc; }
     .popover-stat-val.pos { color: var(--pos-green); }
     .popover-stat-val.neg { color: #ff6b61; }
     .popover-week {
@@ -323,7 +363,7 @@
       background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(103, 182, 214, 0.16);
       border-radius: 8px; margin-bottom: 9px;
     }
-    .popover-week-label { font-size: 0.66rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .popover-week-label { font-size: 0.66rem; color: #93b0c9; text-transform: uppercase; letter-spacing: 0.05em; }
     .popover-dots { display: flex; gap: 5px; }
     .popover-dot {
       width: 11px; height: 11px; border-radius: 50%;
@@ -332,7 +372,7 @@
     .popover-dot.hit { background: var(--pos-green); border-color: rgba(0, 200, 83, 0.8); box-shadow: 0 0 6px rgba(0, 200, 83, 0.45); }
     .popover-dot.miss { background: var(--neg-red); border-color: rgba(255, 59, 48, 0.8); }
     .popover-dot.frozen { background: #7dd3fc; border-color: #bae6fd; box-shadow: 0 0 6px rgba(125, 211, 252, 0.6); }
-    .popover-footer { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); }
+    .popover-footer { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.68rem; color: #93b0c9; }
 
     /* 3D FUTURISTIC MEDALS & GEMS */
     .streak-badge-chip {
@@ -540,15 +580,22 @@
     .store-badge { font-family: var(--font-mono); font-size: 0.7rem; padding: 3px 8px; border-radius: 99px; background: rgba(92, 200, 255, 0.14); border: 1px solid rgba(92, 200, 255, 0.35); color: var(--pillar-spiritual); }
     .store-card h3 { font-size: 0.96rem; color: var(--text-main); margin-bottom: 4px; }
     .store-card p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.45; }
+    .store-btn-row { display: flex; gap: 8px; }
     .buy-btn {
-      width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--pos-border);
-      background: var(--pos-bg); color: var(--pos-green); font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700;
-      cursor: pointer; transition: background 0.15s ease, color 0.15s ease;
+      flex: 1; width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--pos-border);
+      background: var(--pos-bg); color: var(--pos-green); font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700;
+      cursor: pointer; transition: background 0.15s ease, color 0.15s ease; white-space: nowrap;
     }
     .buy-btn:hover:not(:disabled) { background: var(--pos-green); color: #06182c; }
     .buy-btn:disabled { opacity: 0.45; cursor: not-allowed; border-color: var(--glass-border); color: var(--text-muted); background: rgba(255, 255, 255, 0.04); }
     .buy-btn.equip { border-color: rgba(92, 200, 255, 0.5); color: var(--pillar-spiritual); background: rgba(92, 200, 255, 0.14); }
     .buy-btn.equipped { border-color: var(--glass-border); color: var(--text-main); background: rgba(255, 255, 255, 0.08); cursor: default; }
+    .preview-btn {
+      padding: 9px 12px; border-radius: 8px; border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.06); color: var(--text-main);
+      font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .preview-btn:hover { border-color: var(--pillar-spiritual); color: var(--pillar-spiritual); }
     .store-toast { margin-top: 12px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--pos-green); min-height: 1.2em; }
 
     .settings-card {
@@ -630,9 +677,10 @@
       background: var(--glass-bg-inner); color: var(--text-main); font-family: var(--font-mono); font-size: 0.84rem; text-align: center;
     }
 
-    /* CELEBRATION POP-UP */
+    /* CELEBRATION & NEW MEDAL POP-UPS */
     .celebrate-card { text-align: center; max-width: 390px; padding: 28px 24px; }
     .celebrate-icon { font-size: 3rem; margin-bottom: 10px; display: inline-block; animation: pop-bounce 0.55s ease-out; }
+    .medal-showcase { display: flex; justify-content: center; margin: 14px 0 18px; }
     @keyframes pop-bounce { 0% { transform: scale(0.4); opacity: 0; } 60% { transform: scale(1.18); opacity: 1; } 100% { transform: scale(1); } }
 
     .flying-coin {
@@ -653,6 +701,15 @@
   <div class="bg-refractions"></div>
 
   <div class="app-shell">
+    <!-- THEME PREVIEW BANNER -->
+    <div class="preview-banner" id="preview-banner">
+      <span class="preview-banner-text" id="preview-banner-text">Previewing Theme</span>
+      <div class="preview-banner-actions">
+        <button type="button" class="buy-btn" id="preview-buy-btn" style="width:auto;padding:7px 14px;">Buy · 100 pts</button>
+        <button type="button" class="preview-btn" id="preview-exit-btn" style="padding:7px 14px;">Exit Preview</button>
+      </div>
+    </div>
+
     <header class="terminal-header">
       <div class="top-row">
         <div class="brand">
@@ -777,7 +834,7 @@
           <div class="store-header-bar">
             <div>
               <h2>STORE &amp; UPGRADES</h2>
-              <p class="placeholder-text">Spend your earned points on extra habit slots, boosts, and themes.</p>
+              <p class="placeholder-text">Spend your earned points on extra habit slots, boosts, and themes. Click <strong>Preview</strong> to test any theme before buying.</p>
             </div>
             <div class="store-wallet">
               <div class="ticker-pill ticker-highlight">
@@ -860,6 +917,17 @@
         You completed your goal today!
       </p>
       <button type="button" class="submit-btn" id="celebration-close-btn" style="width:100%;">Awesome!</button>
+    </div>
+  </div>
+
+  <!-- NEW MEDAL EARNED MODAL (Shows after "Good job!") -->
+  <div class="modal-overlay" id="medal-modal" aria-hidden="true">
+    <div class="modal-card celebrate-card">
+      <h2 style="font-size:1.18rem;margin-bottom:4px;">🏆 New Medal Earned!</h2>
+      <p class="placeholder-text" id="medal-modal-subtitle" style="margin-bottom:6px;"></p>
+      <div class="medal-showcase" id="medal-modal-badge"></div>
+      <p class="placeholder-text" id="medal-modal-tier" style="color:var(--text-main);font-weight:700;margin-bottom:18px;"></p>
+      <button type="button" class="submit-btn" id="medal-close-btn" style="width:100%;">Collect Medal</button>
     </div>
   </div>
 
@@ -996,7 +1064,7 @@
     const STORE_THEMES = [
       { id: "midnight", name: "Midnight",         icon: "🌙", price: 0,   desc: "Default deep midnight navy terminal." },
       { id: "daylight", name: "Daylight",         icon: "☀️", price: 0,   desc: "Free warm ivory light base with beige card outlines." },
-      { id: "winter",   name: "Winter",           icon: "❄️", price: 100, desc: "Frosted slate-blue glass with crisp icy highlights." },
+      { id: "winter",   name: "Winter",           icon: "❄️", price: 100, desc: "Crisp sky winter blue with frosty white and gray glass." },
       { id: "fall",     name: "Fall",             icon: "🍂", price: 100, desc: "Warm espresso, rust, and glowing autumn amber." },
       { id: "summer",   name: "Summer",           icon: "🏖️", price: 100, desc: "Bright ocean teal with warm coastal sunshine gold." },
       { id: "spring",   name: "Spring",           icon: "🌸", price: 100, desc: "Fresh botanical sage with soft cherry-blossom accents." },
@@ -1078,7 +1146,6 @@
 
         const validThemeIds = STORE_THEMES.map((t) => t.id);
         let unlocked = Array.isArray(parsed.unlockedThemes) ? parsed.unlockedThemes : [];
-        // Keep Midnight and Daylight free & unlocked for everyone; remove legacy theme IDs
         unlocked = unlocked
           .map((id) => (id === "navy" ? "midnight" : id))
           .filter((id) => validThemeIds.includes(id));
@@ -1128,11 +1195,36 @@
     let logDraftVal = 0;
     let holdFrameId = null;
     let chartAnimationState = null;
+    let previewThemeId = null;
+    let pendingMedalQueue = [];
 
     function applyTheme(themeId) {
       const classes = STORE_THEMES.filter((t) => t.id !== "midnight").map((t) => `theme-${t.id}`);
       document.body.classList.remove(...classes);
       if (themeId && themeId !== "midnight") document.body.classList.add(`theme-${themeId}`);
+    }
+
+    function startThemePreview(themeId) {
+      const theme = STORE_THEMES.find((t) => t.id === themeId);
+      if (!theme) return;
+      previewThemeId = themeId;
+      applyTheme(themeId);
+      const banner = document.getElementById("preview-banner");
+      const text = document.getElementById("preview-banner-text");
+      const buyBtn = document.getElementById("preview-buy-btn");
+      if (banner && text && buyBtn) {
+        text.textContent = `${theme.icon} Previewing ${theme.name}`;
+        buyBtn.textContent = `Buy · ${theme.price} pts`;
+        buyBtn.disabled = appState.totalPoints < theme.price;
+        banner.classList.add("active");
+      }
+    }
+
+    function exitThemePreview() {
+      if (!previewThemeId) return;
+      previewThemeId = null;
+      applyTheme(appState.activeTheme);
+      document.getElementById("preview-banner")?.classList.remove("active");
     }
 
     function getHabitValue(dateKey, habitId) {
@@ -1144,7 +1236,6 @@
       return dateKey >= startKey;
     }
 
-    // Awards points whenever goal is met — including manually backlogged past dates
     function getHabitPointsForDay(habit, value) {
       if (value >= habit.goal) return Number(habit.points) || 0;
       return 0;
@@ -1383,6 +1474,7 @@
       const makeItem = (title, icon, tierIdx, progressText, nextText) => ({
         title, icon,
         tier: tierIdx >= 0 ? STREAK_BADGE_TIERS[tierIdx] : null,
+        tierIdx,
         tierLabel: tierIdx >= 0 ? STREAK_BADGE_TIERS[tierIdx].name : "Locked (Not Yet Earned)",
         nextHtml: tierIdx >= 7
           ? `<strong>Maxed Out!</strong> You've earned the Prismatic Astral Star.`
@@ -1403,6 +1495,43 @@
         makeItem("Multiplier Master", "⚡", mmIdx, `${multUsed} used`, `${mmThresholds[mmIdx + 1] || 60} total 2× Multipliers used`),
         makeItem("Weekend Warrior", "📅", wkIdx, `${weekendCount} weekends`, `${wkThresholds[wkIdx + 1] || 52} consecutive weekends at 80%+ goal`)
       ];
+    }
+
+    function snapshotAwardTiers() {
+      const snap = {};
+      appState.habits.forEach((h) => {
+        const t = computeHabitStats(h).badgeTier;
+        snap[`habit:${h.id}`] = { label: h.name, idx: t ? STREAK_BADGE_TIERS.findIndex((x) => x.days === t.days) : -1 };
+      });
+      const pillarKeys = ["physical", "spiritual", "social", "intellectual"];
+      let lowestIdx = STREAK_BADGE_TIERS.length - 1;
+      pillarKeys.forEach((p) => {
+        const ps = computePillarStats(p);
+        const idx = ps.hasHabits && ps.badgeTier ? STREAK_BADGE_TIERS.findIndex((x) => x.days === ps.badgeTier.days) : -1;
+        if (!ps.hasHabits) lowestIdx = -1;
+        else lowestIdx = Math.min(lowestIdx, idx);
+        snap[`pillar:${p}`] = { label: `${p.charAt(0).toUpperCase() + p.slice(1)} Pillar Award`, idx };
+      });
+      snap["consecration"] = { label: "The Consecration Award", idx: lowestIdx };
+      computeRightShelfAchievements().forEach((item, i) => {
+        snap[`ach:${i}`] = { label: item.title, idx: item.tierIdx };
+      });
+      return snap;
+    }
+
+    function showNextMedalModal() {
+      if (pendingMedalQueue.length === 0) return;
+      const next = pendingMedalQueue.shift();
+      const modal = document.getElementById("medal-modal");
+      const sub = document.getElementById("medal-modal-subtitle");
+      const badge = document.getElementById("medal-modal-badge");
+      const tierEl = document.getElementById("medal-modal-tier");
+      if (!modal || !sub || !badge || !tierEl) return;
+      sub.textContent = next.label;
+      badge.innerHTML = renderBadgeChipHtml(next.tier, true, "xlarge");
+      tierEl.textContent = next.tier.name;
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
     }
 
     function showAwardTooltip(el, title, tierLabel, nextHtml) {
@@ -1545,9 +1674,9 @@
         <div class="habit-popover-grid">
           <div class="popover-stat"><div class="popover-stat-label">Current Streak</div><div class="popover-stat-val pos">${stats.currentStreak} day${stats.currentStreak === 1 ? "" : "s"}</div></div>
           <div class="popover-stat"><div class="popover-stat-label">Best Streak</div><div class="popover-stat-val">${stats.bestStreak} day${stats.bestStreak === 1 ? "" : "s"}</div></div>
-          <div class="popover-stat"><div class="popover-stat-label">Completion Rate</div><div class="popover-stat-val">${stats.completionPct}% <small style="color:var(--text-muted);font-weight:400;">(${stats.daysMet}/${stats.totalDays})</small></div></div>
+          <div class="popover-stat"><div class="popover-stat-label">Completion Rate</div><div class="popover-stat-val">${stats.completionPct}% <small style="color:#93b0c9;font-weight:400;">(${stats.daysMet}/${stats.totalDays})</small></div></div>
           <div class="popover-stat"><div class="popover-stat-label">Total Points</div><div class="popover-stat-val ${ptsClass}">${ptsSign}${stats.totalPoints} pts</div></div>
-          <div class="popover-stat" style="grid-column: span 2;"><div class="popover-stat-label">Daily Average Logged</div><div class="popover-stat-val">${stats.dailyAvg} ${habit.unit} / day <small style="color:var(--text-muted);font-weight:400;">(goal: ${habit.goal})</small></div></div>
+          <div class="popover-stat" style="grid-column: span 2;"><div class="popover-stat-label">Daily Average Logged</div><div class="popover-stat-val">${stats.dailyAvg} ${habit.unit} / day <small style="color:#93b0c9;font-weight:400;">(goal: ${habit.goal})</small></div></div>
         </div>
         <div class="popover-week"><span class="popover-week-label">Last 7 Days</span><div class="popover-dots">${dotsHtml}</div></div>
         <div class="popover-footer"><span>Since ${formatShortDate(stats.startKey)} (${stats.totalDays}d)</span><span>Last: ${stats.lastLoggedKey ? formatShortDate(stats.lastLoggedKey) : "—"}</span></div>
@@ -1568,7 +1697,6 @@
       if (popover) { popover.style.display = "none"; popover.setAttribute("aria-hidden", "true"); }
     }
 
-    // Includes both active habits and any habit you manually backlogged on that date
     function getDayPercent(dateKey) {
       const activeHabits = appState.habits.filter(
         (h) => isHabitActiveOnDate(h, dateKey) || getHabitValue(dateKey, h.id) > 0
@@ -1669,6 +1797,8 @@
       if (!habit) return;
       hideHabitPopover();
 
+      const beforeSnap = snapshotAwardTiers();
+
       const sourceCard = document.querySelector(`[data-edit-id="${habitId}"]`)?.closest(".habit-card");
       const startRect = sourceCard ? sourceCard.getBoundingClientRect() : null;
       const prevDayPct = getDayPercent(dateKey);
@@ -1697,6 +1827,17 @@
       recalculateTotalPoints();
       saveState(appState);
 
+      // Queue any newly earned or upgraded medals
+      const afterSnap = snapshotAwardTiers();
+      pendingMedalQueue = [];
+      Object.keys(afterSnap).forEach((key) => {
+        const beforeIdx = beforeSnap[key] ? beforeSnap[key].idx : -1;
+        const afterIdx = afterSnap[key].idx;
+        if (afterIdx > beforeIdx && afterIdx >= 0) {
+          pendingMedalQueue.push({ label: afterSnap[key].label, tier: STREAK_BADGE_TIERS[afterIdx] });
+        }
+      });
+
       const newDayPct = getDayPercent(dateKey);
       const pct = habit.goal > 0 ? Math.round((cleanVal / habit.goal) * 100) : 0;
       const alertEl = document.getElementById("daily-alert-text");
@@ -1706,8 +1847,11 @@
       renderAll();
       if (pointsGained > 0 && startRect) launchCoinBurst(startRect, pointsGained);
       if (prevVal !== cleanVal) animateChartGrowth(dateKey, habitId, prevVal, cleanVal, prevDayPct, newDayPct);
+
       if (triggerCelebration && prevPts === 0 && newPts > 0) {
         openCelebrationModal(habit.name, pointsGained, habit.polarity === "negative");
+      } else if (triggerCelebration && pendingMedalQueue.length > 0) {
+        showNextMedalModal();
       }
     }
 
@@ -1811,9 +1955,25 @@
       const celebModal = document.getElementById("celebration-modal");
       const celebClose = document.getElementById("celebration-close-btn");
       if (celebModal && celebClose) {
-        const closeCeleb = () => { celebModal.classList.remove("open"); celebModal.setAttribute("aria-hidden", "true"); };
+        const closeCeleb = () => {
+          celebModal.classList.remove("open");
+          celebModal.setAttribute("aria-hidden", "true");
+          if (pendingMedalQueue.length > 0) showNextMedalModal();
+        };
         celebClose.addEventListener("click", closeCeleb);
         celebModal.addEventListener("click", (e) => { if (e.target === celebModal) closeCeleb(); });
+      }
+
+      const medalModal = document.getElementById("medal-modal");
+      const medalClose = document.getElementById("medal-close-btn");
+      if (medalModal && medalClose) {
+        const closeMedal = () => {
+          medalModal.classList.remove("open");
+          medalModal.setAttribute("aria-hidden", "true");
+          if (pendingMedalQueue.length > 0) showNextMedalModal();
+        };
+        medalClose.addEventListener("click", closeMedal);
+        medalModal.addEventListener("click", (e) => { if (e.target === medalModal) closeMedal(); });
       }
     }
 
@@ -1852,10 +2012,14 @@
       const theme = STORE_THEMES.find((t) => t.id === themeId);
       if (!theme) return;
       if (appState.unlockedThemes.includes(themeId)) {
+        previewThemeId = null;
+        document.getElementById("preview-banner")?.classList.remove("active");
         appState.activeTheme = themeId; applyTheme(themeId); saveState(appState);
         showStoreToast(`Equipped ${theme.name}!`); renderStore(); return;
       }
       if (appState.totalPoints < theme.price) return;
+      previewThemeId = null;
+      document.getElementById("preview-banner")?.classList.remove("active");
       appState.totalSpent += theme.price; appState.storePurchases = (appState.storePurchases || 0) + 1;
       appState.unlockedThemes.push(themeId); appState.activeTheme = themeId;
       applyTheme(themeId); recalculateTotalPoints(); saveState(appState);
@@ -1894,11 +2058,17 @@
             ? `<button type="button" class="buy-btn equipped" disabled>Equipped</button>`
             : owned
             ? `<button type="button" class="buy-btn equip" data-theme-id="${t.id}">Equip Theme</button>`
-            : `<button type="button" class="buy-btn" data-theme-id="${t.id}" ${appState.totalPoints < t.price ? "disabled" : ""}>Buy · ${t.price} pts</button>`;
+            : `<div class="store-btn-row">
+                 <button type="button" class="preview-btn" data-preview-id="${t.id}">Preview</button>
+                 <button type="button" class="buy-btn" data-theme-id="${t.id}" ${appState.totalPoints < t.price ? "disabled" : ""}>Buy · ${t.price} pts</button>
+               </div>`;
           return `<div class="store-card"><div><div class="store-card-top"><span class="store-icon">${t.icon}</span><span class="store-badge">${equipped ? "ACTIVE" : owned ? "OWNED" : "THEME"}</span></div><h3>${t.name}</h3><p>${t.desc}</p></div>${btnHtml}</div>`;
         }).join("");
         themesGrid.querySelectorAll("[data-theme-id]").forEach((btn) => {
           btn.addEventListener("click", () => handleThemeAction(btn.dataset.themeId));
+        });
+        themesGrid.querySelectorAll("[data-preview-id]").forEach((btn) => {
+          btn.addEventListener("click", () => startThemePreview(btn.dataset.previewId));
         });
       }
     }
@@ -2140,13 +2310,20 @@
     }
 
     function renderAll() {
-      applyTheme(appState.activeTheme);
+      applyTheme(previewThemeId || appState.activeTheme);
       safeCall(renderTopBar, "renderTopBar");
       safeCall(renderHabits, "renderHabits");
       safeCall(renderRightColumn, "renderRightColumn");
       safeCall(renderChart, "renderChart");
       safeCall(renderAchievements, "renderAchievements");
       safeCall(renderStore, "renderStore");
+    }
+
+    function setupPreviewBanner() {
+      document.getElementById("preview-exit-btn")?.addEventListener("click", exitThemePreview);
+      document.getElementById("preview-buy-btn")?.addEventListener("click", () => {
+        if (previewThemeId) handleThemeAction(previewThemeId);
+      });
     }
 
     function setupDateControls() {
@@ -2291,6 +2468,8 @@
       yesBtn.addEventListener("click", () => {
         localStorage.removeItem("consecrated_state");
         appState = createDefaultState();
+        previewThemeId = null;
+        document.getElementById("preview-banner")?.classList.remove("active");
         selectedDate = getTodayKey();
         document.getElementById("active-date").value = selectedDate;
         hoveredLineId = null;
@@ -2306,6 +2485,7 @@
         btn.addEventListener("click", () => {
           hideHabitPopover(); hideAwardTooltip();
           const targetId = btn.dataset.tab;
+          if (targetId !== "store" && previewThemeId) exitThemePreview();
           buttons.forEach((b) => b.classList.remove("active"));
           panels.forEach((p) => p.classList.remove("active"));
           btn.classList.add("active");
@@ -2321,6 +2501,7 @@
       window.addEventListener("resize", () => { hideHabitPopover(); hideAwardTooltip(); safeCall(renderChart, "renderChart"); });
       window.addEventListener("scroll", () => { hideHabitPopover(); hideAwardTooltip(); });
       safeCall(setupTabs, "setupTabs");
+      safeCall(setupPreviewBanner, "setupPreviewBanner");
       safeCall(setupDateControls, "setupDateControls");
       safeCall(setupChartHover, "setupChartHover");
       safeCall(setupHabitModal, "setupHabitModal");
