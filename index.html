@@ -303,7 +303,7 @@
     .empty-slot-box.compact { min-height: 120px; }
     .col-center { display: flex; flex-direction: column; }
 
-    /* OPEN COSMETIC COMPANION STAGE (NO CARD, NO BORDER, DIRECTLY ON BACKGROUND) */
+    /* OPEN COSMETIC COMPANION STAGE */
     .cosmetic-stage {
       flex: 1; display: flex; align-items: center; justify-content: center;
       min-height: 170px; background: transparent; border: none;
@@ -552,6 +552,7 @@
     .habit-card-meta { font-size: 0.78rem; color: var(--text-muted); }
 
     .progress-track { width: 100%; height: 8px; border-radius: 99px; background: rgba(128, 128, 128, 0.22); overflow: hidden; margin-top: 2px; }
+    .progress-track.overall { height: 11px; }
     .progress-fill { height: 100%; border-radius: 99px; transition: width 0.25s ease, background 0.25s ease; }
 
     .log-progress-btn {
@@ -567,17 +568,23 @@
     .habit-card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 2px; font-family: var(--font-mono); font-size: 0.76rem; }
     .habit-points-badge { font-weight: 700; color: var(--pos-green); }
 
-    /* GOAL OVERVIEW PILLAR PROGRESS ROWS */
+    /* GOAL OVERVIEW PILLAR & OVERALL PROGRESS ROWS */
     .overview-list { display: flex; flex-direction: column; gap: 10px; font-size: 0.82rem; }
     .overview-pillar-row {
       display: flex; flex-direction: column; gap: 6px;
       padding: 9px 10px; border-radius: 8px;
       background: var(--glass-bg-inner); border: 1px solid var(--glass-border);
     }
+    .overview-pillar-row.overall-row {
+      border-width: 1.5px;
+      border-color: var(--pillar-spiritual);
+      padding: 11px 11px;
+    }
     .overview-pillar-top {
       display: flex; justify-content: space-between; align-items: center;
       font-family: var(--font-mono); font-size: 0.76rem;
     }
+    .overview-pillar-row.overall-row .overview-pillar-top { font-size: 0.82rem; font-weight: 700; }
     .overview-pillar-sub {
       display: flex; justify-content: space-between; align-items: center;
       font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);
@@ -706,7 +713,7 @@
       background: var(--glass-bg-inner); color: var(--text-main); font-family: var(--font-mono); font-size: 0.84rem; text-align: center;
     }
 
-    /* CELEBRATION & NEW MEDAL POP-UPS */
+    /* CELEBRATION, BONUS & NEW MEDAL POP-UPS */
     .celebrate-card { text-align: center; max-width: 390px; padding: 28px 24px; }
     .celebrate-icon { font-size: 3rem; margin-bottom: 10px; display: inline-block; animation: pop-bounce 0.55s ease-out; }
     .medal-showcase { display: flex; justify-content: center; margin: 14px 0 18px; }
@@ -932,8 +939,8 @@
   <!-- GOAL COMPLETED CELEBRATION MODAL -->
   <div class="modal-overlay" id="celebration-modal" aria-hidden="true">
     <div class="modal-card celebrate-card">
-      <div class="celebrate-icon">🎉</div>
-      <h2 style="font-size:1.25rem;margin-bottom:8px;">Good job!</h2>
+      <div class="celebrate-icon" id="celebration-icon">🎉</div>
+      <h2 id="celebration-title" style="font-size:1.25rem;margin-bottom:8px;">Good job!</h2>
       <p class="placeholder-text" id="celebration-text" style="color:var(--text-main);margin-bottom:18px;">
         You completed your goal today!
       </p>
@@ -941,7 +948,7 @@
     </div>
   </div>
 
-  <!-- NEW MEDAL EARNED MODAL (Shows after "Good job!") -->
+  <!-- NEW MEDAL EARNED MODAL (Shows after celebrations) -->
   <div class="modal-overlay" id="medal-modal" aria-hidden="true">
     <div class="modal-card celebrate-card">
       <h2 style="font-size:1.18rem;margin-bottom:4px;">🏆 New Medal Earned!</h2>
@@ -1050,6 +1057,7 @@
 
   <script>
     const GOAL_BONUS_PTS = 5;
+    const ALL_PILLARS_BONUS_PTS = 10;
     const FREEZE_PRICE = 40;
     const FREEZE_MAX = 3;
     const MULTIPLIER_PRICE = 75;
@@ -1061,7 +1069,7 @@
     // Smooth color gradient from Red (0%) -> Orange -> Yellow -> Green (100%)
     function getProgressColor(pct) {
       const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
-      const hue = (clamped / 100) * 125; // 0=red, 30=orange, 55=yellow, 125=green
+      const hue = (clamped / 100) * 125;
       return `hsl(${hue}, 86%, 48%)`;
     }
 
@@ -1076,6 +1084,8 @@
         maxHabitSlots: 1,
         habits: [],
         dailyLogs: {},
+        pillarBonusesClaimed: {},
+        allPillarsBonusesClaimed: [],
         frozenDates: [],
         achievements: [],
         inventory: { streakFreezes: 0, pointMultipliers: 0 },
@@ -1215,6 +1225,8 @@
           ...parsed,
           habits: Array.isArray(parsed.habits) ? parsed.habits : [],
           dailyLogs: parsed.dailyLogs && typeof parsed.dailyLogs === "object" ? parsed.dailyLogs : {},
+          pillarBonusesClaimed: parsed.pillarBonusesClaimed && typeof parsed.pillarBonusesClaimed === "object" ? parsed.pillarBonusesClaimed : {},
+          allPillarsBonusesClaimed: Array.isArray(parsed.allPillarsBonusesClaimed) ? parsed.allPillarsBonusesClaimed : [],
           frozenDates: Array.isArray(parsed.frozenDates) ? parsed.frozenDates : [],
           backloggedDays: Array.isArray(parsed.backloggedDays) ? parsed.backloggedDays : [],
           unlockedThemes: [...new Set(unlocked)],
@@ -1254,6 +1266,7 @@
     let holdFrameId = null;
     let chartAnimationState = null;
     let previewThemeId = null;
+    let pendingCelebrationQueue = [];
     let pendingMedalQueue = [];
 
     function applyTheme(themeId) {
@@ -1580,6 +1593,26 @@
       return snap;
     }
 
+    function showNextCelebrationModal() {
+      if (pendingCelebrationQueue.length === 0) {
+        if (pendingMedalQueue.length > 0) showNextMedalModal();
+        return;
+      }
+      const next = pendingCelebrationQueue.shift();
+      const modal = document.getElementById("celebration-modal");
+      const iconEl = document.getElementById("celebration-icon");
+      const titleEl = document.getElementById("celebration-title");
+      const textEl = document.getElementById("celebration-text");
+      const btnEl = document.getElementById("celebration-close-btn");
+      if (!modal || !iconEl || !titleEl || !textEl || !btnEl) return;
+      iconEl.textContent = next.icon || "🎉";
+      titleEl.textContent = next.title || "Good job!";
+      textEl.textContent = next.text || "";
+      btnEl.textContent = next.btnLabel || "Awesome!";
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
     function showNextMedalModal() {
       if (pendingMedalQueue.length === 0) return;
       const next = pendingMedalQueue.shift();
@@ -1766,7 +1799,7 @@
       let totalWeight = 0, weightedSum = 0;
       activeHabits.forEach((h) => {
         const w = h.weight || 1;
-        const pct = h.goal > 0 ? (getHabitValue(dateKey, h.id) / h.goal) * 100 : 0;
+        const pct = h.goal > 0 ? Math.min(100, (getHabitValue(dateKey, h.id) / h.goal) * 100) : 0;
         totalWeight += w;
         weightedSum += pct * w;
       });
@@ -1848,18 +1881,6 @@
       }
     }
 
-    function openCelebrationModal(habitName, baseGained, isNegative) {
-      const modal = document.getElementById("celebration-modal");
-      const textEl = document.getElementById("celebration-text");
-      if (!modal || !textEl) return;
-      const basePart = baseGained > 0 ? `+${fmtPts(baseGained)} pts + ` : "";
-      textEl.textContent = isNegative
-        ? `Good job! You stayed clean on "${habitName}" today — ${basePart}+${fmtPts(GOAL_BONUS_PTS)} Goal Bonus!`
-        : `Good job! You completed "${habitName}" today — ${basePart}+${fmtPts(GOAL_BONUS_PTS)} Goal Bonus!`;
-      modal.classList.add("open");
-      modal.setAttribute("aria-hidden", "false");
-    }
-
     function setHabitValueForDate(dateKey, habitId, rawValue, triggerCelebration = false) {
       const habit = appState.habits.find((h) => h.id === habitId);
       if (!habit) return;
@@ -1887,12 +1908,72 @@
         appState.dailyLogs[dateKey][habitId] = cleanVal;
       }
 
+      pendingCelebrationQueue = [];
+
       let multBonus = 0;
       if (!prevMet && newMet && appState.inventory.pointMultipliers > 0) {
         appState.inventory.pointMultipliers -= 1;
         appState.multipliersUsed = (appState.multipliersUsed || 0) + 1;
         multBonus = roundPts(newPts);
         appState.bonusPointsEarned = roundPts(appState.bonusPointsEarned + multBonus);
+      }
+
+      const pointsGained = roundPts(Math.max(0, newPts - prevPts) + multBonus);
+      const justCompletedGoal = !prevMet && newMet;
+      let totalBonusAwarded = 0;
+
+      if (triggerCelebration && justCompletedGoal) {
+        const baseGainedOnly = Math.max(0, roundPts(pointsGained - GOAL_BONUS_PTS));
+        const basePart = baseGainedOnly > 0 ? `+${fmtPts(baseGainedOnly)} pts + ` : "";
+        pendingCelebrationQueue.push({
+          icon: "🎉",
+          title: "Good job!",
+          text: habit.polarity === "negative"
+            ? `You stayed clean on "${habit.name}" today — ${basePart}+${fmtPts(GOAL_BONUS_PTS)} Goal Bonus!`
+            : `You completed "${habit.name}" today — ${basePart}+${fmtPts(GOAL_BONUS_PTS)} Goal Bonus!`,
+          btnLabel: "Awesome!"
+        });
+      }
+
+      // Check Category (Pillar) Completion Bonus (only if 2+ habits in that category & unclaimed today)
+      const pillar = habit.pillar;
+      const pHabits = appState.habits.filter((h) => h.pillar === pillar);
+      if (!appState.pillarBonusesClaimed[dateKey]) appState.pillarBonusesClaimed[dateKey] = [];
+      if (
+        pHabits.length >= 2 &&
+        !appState.pillarBonusesClaimed[dateKey].includes(pillar) &&
+        pHabits.every((h) => getHabitValue(dateKey, h.id) >= h.goal)
+      ) {
+        const pBonus = pHabits.length;
+        appState.pillarBonusesClaimed[dateKey].push(pillar);
+        appState.bonusPointsEarned = roundPts(appState.bonusPointsEarned + pBonus);
+        totalBonusAwarded = roundPts(totalBonusAwarded + pBonus);
+        const label = pillar.charAt(0).toUpperCase() + pillar.slice(1);
+        pendingCelebrationQueue.push({
+          icon: PILLAR_ICONS[pillar] || "🏅",
+          title: `${label} Complete!`,
+          text: `Good job! You completed all ${pHabits.length} ${label} habits for ${formatShortDate(dateKey)} and earned +${fmtPts(pBonus)} bonus coins!`,
+          btnLabel: "Claim Bonus"
+        });
+      }
+
+      // Check All-4-Categories Completion Bonus (at least 1 habit in all 4 categories & all met)
+      const allPillars = ["physical", "spiritual", "social", "intellectual"];
+      const hasAllFour = allPillars.every((p) => appState.habits.some((h) => h.pillar === p));
+      if (
+        hasAllFour &&
+        !appState.allPillarsBonusesClaimed.includes(dateKey) &&
+        appState.habits.every((h) => getHabitValue(dateKey, h.id) >= h.goal)
+      ) {
+        appState.allPillarsBonusesClaimed.push(dateKey);
+        appState.bonusPointsEarned = roundPts(appState.bonusPointsEarned + ALL_PILLARS_BONUS_PTS);
+        totalBonusAwarded = roundPts(totalBonusAwarded + ALL_PILLARS_BONUS_PTS);
+        pendingCelebrationQueue.push({
+          icon: "👑",
+          title: "All Categories Complete!",
+          text: `Incredible! You completed every goal across all 4 categories for ${formatShortDate(dateKey)} and earned +${fmtPts(ALL_PILLARS_BONUS_PTS)} bonus coins!`,
+          btnLabel: "Claim Grand Bonus"
+        });
       }
 
       recalculateTotalPoints();
@@ -1909,16 +1990,14 @@
       });
 
       const newDayPct = getDayPercent(dateKey);
-      const pointsGained = roundPts(Math.max(0, newPts - prevPts) + multBonus);
-      const justCompletedGoal = !prevMet && newMet;
+      const totalBurstPts = roundPts(pointsGained + totalBonusAwarded);
 
       renderAll();
-      if (pointsGained > 0 && startRect) launchCoinBurst(startRect, pointsGained, justCompletedGoal);
+      if (totalBurstPts > 0 && startRect) launchCoinBurst(startRect, totalBurstPts, justCompletedGoal || totalBonusAwarded > 0);
       if (prevVal !== cleanVal) animateChartGrowth(dateKey, habitId, prevVal, cleanVal, prevDayPct, newDayPct);
 
-      if (triggerCelebration && justCompletedGoal) {
-        const baseGainedOnly = Math.max(0, roundPts(pointsGained - GOAL_BONUS_PTS));
-        openCelebrationModal(habit.name, baseGainedOnly, habit.polarity === "negative");
+      if (triggerCelebration && pendingCelebrationQueue.length > 0) {
+        showNextCelebrationModal();
       } else if (triggerCelebration && pendingMedalQueue.length > 0) {
         showNextMedalModal();
       }
@@ -2052,7 +2131,7 @@
         const closeCeleb = () => {
           celebModal.classList.remove("open");
           celebModal.setAttribute("aria-hidden", "true");
-          if (pendingMedalQueue.length > 0) showNextMedalModal();
+          showNextCelebrationModal();
         };
         celebClose.addEventListener("click", closeCeleb);
         celebModal.addEventListener("click", (e) => { if (e.target === celebModal) closeCeleb(); });
@@ -2302,12 +2381,41 @@
         if (appState.habits.length === 0) {
           overviewEl.innerHTML = `<div class="empty-slot-box compact"><p class="placeholder-text">Add a habit to track pillar progress.</p></div>`;
         } else {
+          // Overall proportional progress bar across all habits
+          const totalHabits = appState.habits.length;
+          const totalPctSum = appState.habits.reduce((sum, h) => {
+            const val = getHabitValue(selectedDate, h.id);
+            return sum + (h.goal > 0 ? Math.min(100, (val / h.goal) * 100) : 0);
+          }, 0);
+          const overallPct = Number((totalPctSum / totalHabits).toFixed(1));
+          const overallCompleted = appState.habits.filter((h) => getHabitValue(selectedDate, h.id) >= h.goal).length;
+          const overallColor = getProgressColor(overallPct);
+
+          const overallHtml = `
+            <div class="overview-pillar-row overall-row">
+              <div class="overview-pillar-top">
+                <span>◈ Overall Progress</span>
+                <strong style="color:${overallColor};">${overallPct}%</strong>
+              </div>
+              <div class="progress-track overall">
+                <div class="progress-fill" style="width:${overallPct}%;background:${overallColor};"></div>
+              </div>
+              <div class="overview-pillar-sub">
+                <span>${overallCompleted}/${totalHabits} goals completed</span>
+              </div>
+            </div>
+          `;
+
           const pillars = ["physical", "spiritual", "social", "intellectual"];
-          overviewEl.innerHTML = pillars.map((pillar) => {
+          const pillarsHtml = pillars.map((pillar) => {
             const pHabits = appState.habits.filter((h) => h.pillar === pillar);
             const total = pHabits.length;
             const completed = pHabits.filter((h) => getHabitValue(selectedDate, h.id) >= h.goal).length;
-            const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+            const pctSum = pHabits.reduce((sum, h) => {
+              const val = getHabitValue(selectedDate, h.id);
+              return sum + (h.goal > 0 ? Math.min(100, (val / h.goal) * 100) : 0);
+            }, 0);
+            const pct = total > 0 ? Number((pctSum / total).toFixed(1)) : 0;
             const barColor = total > 0 ? getProgressColor(pct) : "transparent";
             const label = pillar.charAt(0).toUpperCase() + pillar.slice(1);
             return `
@@ -2325,6 +2433,8 @@
               </div>
             `;
           }).join("");
+
+          overviewEl.innerHTML = overallHtml + pillarsHtml;
         }
       }
 
@@ -2697,6 +2807,8 @@
         appState = createDefaultState();
         previewThemeId = null;
         focusedHabitId = null;
+        pendingCelebrationQueue = [];
+        pendingMedalQueue = [];
         document.getElementById("preview-banner")?.classList.remove("active");
         selectedDate = getTodayKey();
         document.getElementById("active-date").value = selectedDate;
