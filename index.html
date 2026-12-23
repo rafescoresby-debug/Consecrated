@@ -62,7 +62,7 @@
     }
     body.theme-daylight #achievements .award-spot::before { background: radial-gradient(ellipse at center, rgba(138, 109, 59, 0.38) 0%, transparent 72%); }
 
-    /* WINTER (100 pts) — Frosty Sky Blue, White & Gray */
+    /* WINTER — Frosty Sky Blue, White & Gray */
     body.theme-winter {
       --bg-deep: #e8f4fc;
       --bg-mid: #cfe6f7;
@@ -90,7 +90,7 @@
     body.theme-winter .modal-card { background: #f2f7fb; }
     body.theme-winter .award-spot .spot-label { color: #1e2d3b; text-shadow: 0 1px 4px rgba(255, 255, 255, 0.95); }
 
-    /* FALL (100 pts) */
+    /* FALL */
     body.theme-fall {
       --bg-deep: #24120b;
       --bg-mid: #472112;
@@ -103,7 +103,7 @@
       --text-muted: #e2b89b;
     }
 
-    /* SUMMER (100 pts) — Lighter Coastal Blue & Teal */
+    /* SUMMER — Lighter Coastal Blue & Teal */
     body.theme-summer {
       --bg-deep: #0d6e8a;
       --bg-mid: #169ab8;
@@ -116,14 +116,14 @@
       --text-muted: #c2f0ee;
     }
 
-    /* SPRING (100 pts) — Light White, Blossom Pink & Fresh Green */
+    /* SPRING — Very Soft Pastel Green to Very Soft Pastel Pink Gradient */
     body.theme-spring {
-      --bg-deep: #ffffff;
-      --bg-mid: #f2fbf4;
-      --bg-teal: #fcebf2;
-      --glass-bg: rgba(255, 255, 255, 0.88);
-      --glass-bg-inner: rgba(244, 252, 246, 0.88);
-      --glass-border: rgba(236, 138, 176, 0.42);
+      --bg-deep: #e3f7e8;
+      --bg-mid: #f3f2ee;
+      --bg-teal: #fde8f0;
+      --glass-bg: rgba(255, 255, 255, 0.86);
+      --glass-bg-inner: rgba(246, 252, 248, 0.86);
+      --glass-border: rgba(236, 146, 182, 0.42);
       --pillar-spiritual: #d65a8a;
       --text-main: #233829;
       --text-muted: #52735c;
@@ -134,8 +134,8 @@
     }
     body.theme-spring .bg-refractions {
       background:
-        linear-gradient(112deg, transparent 42%, rgba(249, 168, 212, 0.25) 42%, rgba(134, 239, 172, 0.18) 68%, transparent 68%),
-        linear-gradient(128deg, transparent 58%, rgba(134, 239, 172, 0.22) 58%, transparent 86%);
+        linear-gradient(112deg, transparent 42%, rgba(249, 168, 212, 0.22) 42%, rgba(167, 243, 208, 0.18) 68%, transparent 68%),
+        linear-gradient(128deg, transparent 58%, rgba(167, 243, 208, 0.22) 58%, transparent 86%);
     }
     body.theme-spring .date-input { color-scheme: light; background: rgba(255, 255, 255, 0.96); }
     body.theme-spring .log-input,
@@ -144,7 +144,7 @@
     body.theme-spring .modal-card { background: #fbfef9; }
     body.theme-spring .award-spot .spot-label { color: #233829; text-shadow: 0 1px 4px rgba(255, 255, 255, 0.95); }
 
-    /* SUNRISE GRADIENT (100 pts) — Warm Yellow to Soft Red */
+    /* SUNRISE GRADIENT — Warm Yellow to Soft Red */
     body.theme-sunrise {
       --bg-deep: #ffe082;
       --bg-mid: #ff8a65;
@@ -168,7 +168,7 @@
     body.theme-sunrise .modal-card { background: #fff5ea; }
     body.theme-sunrise .award-spot .spot-label { color: #3e1f14; text-shadow: 0 1px 4px rgba(255, 248, 236, 0.95); }
 
-    /* DUSK (100 pts) */
+    /* DUSK */
     body.theme-dusk {
       --bg-deep: #120d26;
       --bg-mid: #2c1e52;
@@ -208,28 +208,14 @@
 
     /* THEME PREVIEW BANNER */
     .preview-banner {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 10px 18px;
-      border-radius: 10px;
-      background: var(--glass-bg);
-      border: 1.5px solid var(--pillar-spiritual);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-      backdrop-filter: blur(12px);
+      display: none; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      gap: 10px; padding: 10px 18px; border-radius: 10px;
+      background: var(--glass-bg); border: 1.5px solid var(--pillar-spiritual);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); backdrop-filter: blur(12px);
     }
     .preview-banner.active { display: flex; }
-    .preview-banner-text {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-    .preview-banner-actions {
-      display: flex;
-      gap: 8px;
-    }
+    .preview-banner-text { font-size: 0.88rem; font-weight: 700; color: var(--text-main); }
+    .preview-banner-actions { display: flex; gap: 8px; }
 
     .terminal-header {
       background: var(--glass-bg); border: 1px solid var(--glass-border);
@@ -316,6 +302,29 @@
     }
     .empty-slot-box.compact { min-height: 120px; }
     .col-center { display: flex; flex-direction: column; }
+
+    /* OPEN COSMETIC COMPANION STAGE (NO CARD, NO BORDER, DIRECTLY ON BACKGROUND) */
+    .cosmetic-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 170px;
+      background: transparent;
+      border: none;
+      pointer-events: none;
+      user-select: none;
+    }
+    .cosmetic-companion {
+      font-size: 7rem;
+      line-height: 1;
+      filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.28));
+      animation: companion-bob 3.6s ease-in-out infinite;
+    }
+    @keyframes companion-bob {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50%      { transform: translateY(-10px) rotate(1.5deg); }
+    }
 
     .chart-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .range-btn {
@@ -567,13 +576,12 @@
     .habit-card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 2px; font-family: var(--font-mono); font-size: 0.76rem; }
     .habit-points-badge { font-weight: 700; color: var(--pos-green); }
 
-    .overview-list, .scorecard-list { display: flex; flex-direction: column; gap: 8px; font-size: 0.82rem; }
+    .overview-list { display: flex; flex-direction: column; gap: 8px; font-size: 0.82rem; }
     .score-row {
       display: flex; justify-content: space-between; align-items: center;
       padding: 6px 8px; border-radius: 6px; background: var(--glass-bg-inner);
       font-family: var(--font-mono); font-size: 0.78rem;
     }
-    .score-pos { color: var(--pos-green); font-weight: 700; }
 
     .store-header-bar {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
@@ -718,7 +726,7 @@
     <div class="preview-banner" id="preview-banner">
       <span class="preview-banner-text" id="preview-banner-text">Previewing Theme</span>
       <div class="preview-banner-actions">
-        <button type="button" class="buy-btn" id="preview-buy-btn" style="width:auto;padding:7px 14px;">Buy · 100 pts</button>
+        <button type="button" class="buy-btn" id="preview-buy-btn" style="width:auto;padding:7px 14px;">Get Free</button>
         <button type="button" class="preview-btn" id="preview-exit-btn" style="padding:7px 14px;">Exit Preview</button>
       </div>
     </div>
@@ -799,10 +807,7 @@
                 Select a date to log or edit your habits (up to 30 days back).
               </p>
             </div>
-            <div class="panel-card sub-card">
-              <div class="panel-header"><h2 id="scorecard-heading">Daily Scorecard</h2></div>
-              <div id="momentum-scorecard" class="scorecard-list"></div>
-            </div>
+            <div class="cosmetic-stage" id="cosmetic-stage" aria-label="Dashboard companion"></div>
           </aside>
         </div>
       </section>
@@ -847,7 +852,7 @@
           <div class="store-header-bar">
             <div>
               <h2>STORE &amp; UPGRADES</h2>
-              <p class="placeholder-text">Spend your earned points on extra habit slots, boosts, and themes. Click <strong>Preview</strong> to test any theme before buying.</p>
+              <p class="placeholder-text">Everything is currently free except Habit Slots. Click <strong>Preview</strong> to test any theme before unlocking.</p>
             </div>
             <div class="store-wallet">
               <div class="ticker-pill ticker-highlight">
@@ -868,6 +873,8 @@
           <div class="store-grid" id="store-upgrades-grid"></div>
           <div class="store-section-title">Cosmetic Themes</div>
           <div class="store-grid" id="store-themes-grid"></div>
+          <div class="store-section-title">Cosmetic Items</div>
+          <div class="store-grid" id="store-cosmetics-grid"></div>
           <div class="store-toast" id="store-toast"></div>
         </div>
       </section>
@@ -880,7 +887,7 @@
             <div>
               <h3>Restart Progress</h3>
               <p class="placeholder-text">
-                Erases all past entries, habits, points, unlocked slots, inventory, and themes so you can start completely over from 0.
+                Erases all past entries, habits, points, unlocked slots, inventory, themes, and cosmetics so you can start completely over from 0.
               </p>
             </div>
             <button type="button" class="restart-btn" id="open-restart-modal-btn">Restart Progress</button>
@@ -1056,7 +1063,9 @@
         achievements: [],
         inventory: { streakFreezes: 0, pointMultipliers: 0 },
         unlockedThemes: ["midnight", "daylight"],
-        activeTheme: "midnight"
+        activeTheme: "midnight",
+        unlockedCosmetics: ["none"],
+        activeCosmetic: "none"
       };
     }
 
@@ -1075,14 +1084,23 @@
     ];
 
     const STORE_THEMES = [
-      { id: "midnight", name: "Midnight",         icon: "🌙", price: 0,   desc: "Default deep midnight navy terminal." },
-      { id: "daylight", name: "Daylight",         icon: "☀️", price: 0,   desc: "Free warm ivory light base with beige card outlines." },
-      { id: "winter",   name: "Winter",           icon: "❄️", price: 100, desc: "Crisp sky winter blue with frosty white and gray glass." },
-      { id: "fall",     name: "Fall",             icon: "🍂", price: 100, desc: "Warm espresso, rust, and glowing autumn amber." },
-      { id: "summer",   name: "Summer",           icon: "🏖️", price: 100, desc: "Light coastal blue and bright ocean teal with sunshine gold." },
-      { id: "spring",   name: "Spring",           icon: "🌸", price: 100, desc: "Bright white canvas with soft blossom pink and fresh green." },
-      { id: "sunrise",  name: "Sunrise Gradient", icon: "🌅", price: 100, desc: "Warm glowing yellow melting into coral orange and soft red." },
-      { id: "dusk",     name: "Dusk",             icon: "🌆", price: 100, desc: "Twilight indigo, deep violet, and magenta horizon." }
+      { id: "midnight", name: "Midnight",         icon: "🌙", price: 0, desc: "Default deep midnight navy terminal." },
+      { id: "daylight", name: "Daylight",         icon: "☀️", price: 0, desc: "Free warm ivory light base with beige card outlines." },
+      { id: "winter",   name: "Winter",           icon: "❄️", price: 0, desc: "Crisp sky winter blue with frosty white and gray glass." },
+      { id: "fall",     name: "Fall",             icon: "🍂", price: 0, desc: "Warm espresso, rust, and glowing autumn amber." },
+      { id: "summer",   name: "Summer",           icon: "🏖️", price: 0, desc: "Light coastal blue and bright ocean teal with sunshine gold." },
+      { id: "spring",   name: "Spring",           icon: "🌸", price: 0, desc: "Very soft pastel green melting into very soft pastel pink." },
+      { id: "sunrise",  name: "Sunrise Gradient", icon: "🌅", price: 0, desc: "Warm glowing yellow melting into coral orange and soft red." },
+      { id: "dusk",     name: "Dusk",             icon: "🌆", price: 0, desc: "Twilight indigo, deep violet, and magenta horizon." }
+    ];
+
+    const STORE_COSMETICS = [
+      { id: "none",     name: "None",           icon: "▫️", price: 0, desc: "Leave the bottom-right dashboard space open." },
+      { id: "snowman",  name: "Snowman",        icon: "⛄", price: 0, desc: "A cheerful little snowman that hangs out on your dashboard." },
+      { id: "turkey",   name: "Turkey",         icon: "🦃", price: 0, desc: "A festive turkey companion chilling on your dashboard." },
+      { id: "cat",      name: "Black Cat",      icon: "🐈‍⬛", price: 0, desc: "A sleek black cat lounging directly on the background." },
+      { id: "bush",     name: "Flower Bush",    icon: "🌺", price: 0, desc: "A blooming flower bush adding a fresh pop of color." },
+      { id: "umbrella", name: "Beach Umbrella", icon: "🏖️", price: 0, desc: "A sunny beach umbrella for coastal dashboard vibes." }
     ];
 
     function getTierIndexByValue(val, thresholds) {
@@ -1167,6 +1185,14 @@
         let active = parsed.activeTheme === "navy" ? "midnight" : (parsed.activeTheme || "midnight");
         if (!validThemeIds.includes(active)) active = "midnight";
 
+        const validCosmeticIds = STORE_COSMETICS.map((c) => c.id);
+        let unlockedCosm = Array.isArray(parsed.unlockedCosmetics) ? parsed.unlockedCosmetics : [];
+        unlockedCosm = unlockedCosm.filter((id) => validCosmeticIds.includes(id));
+        if (!unlockedCosm.includes("none")) unlockedCosm.unshift("none");
+
+        let activeCosm = parsed.activeCosmetic || "none";
+        if (!validCosmeticIds.includes(activeCosm)) activeCosm = "none";
+
         return {
           ...base,
           ...parsed,
@@ -1175,6 +1201,8 @@
           frozenDates: Array.isArray(parsed.frozenDates) ? parsed.frozenDates : [],
           backloggedDays: Array.isArray(parsed.backloggedDays) ? parsed.backloggedDays : [],
           unlockedThemes: [...new Set(unlocked)],
+          unlockedCosmetics: [...new Set(unlockedCosm)],
+          activeCosmetic: activeCosm,
           inventory: {
             streakFreezes: Number(parsed.inventory?.streakFreezes) || 0,
             pointMultipliers: Number(parsed.inventory?.pointMultipliers) || 0
@@ -1226,7 +1254,7 @@
       const buyBtn = document.getElementById("preview-buy-btn");
       if (banner && text && buyBtn) {
         text.textContent = `${theme.icon} Previewing ${theme.name}`;
-        buyBtn.textContent = `Buy · ${theme.price} pts`;
+        buyBtn.textContent = theme.price === 0 ? "Get Free" : `Buy · ${theme.price} pts`;
         buyBtn.disabled = appState.totalPoints < theme.price;
         banner.classList.add("active");
       }
@@ -1839,7 +1867,6 @@
       recalculateTotalPoints();
       saveState(appState);
 
-      // Queue any newly earned or upgraded medals
       const afterSnap = snapshotAwardTiers();
       pendingMedalQueue = [];
       Object.keys(afterSnap).forEach((key) => {
@@ -2005,19 +2032,15 @@
     }
 
     function purchaseStreakFreeze() {
-      const cost = 40;
-      if (appState.totalPoints < cost) return;
-      appState.totalSpent += cost; appState.storePurchases = (appState.storePurchases || 0) + 1;
+      appState.storePurchases = (appState.storePurchases || 0) + 1;
       appState.inventory.streakFreezes += 1; recalculateTotalPoints(); saveState(appState);
-      showStoreToast(`Bought 1 Streak Freeze for ${cost} pts!`); renderAll();
+      showStoreToast(`Claimed 1 Free Streak Freeze!`); renderAll();
     }
 
     function purchaseMultiplier() {
-      const cost = 75;
-      if (appState.totalPoints < cost) return;
-      appState.totalSpent += cost; appState.storePurchases = (appState.storePurchases || 0) + 1;
+      appState.storePurchases = (appState.storePurchases || 0) + 1;
       appState.inventory.pointMultipliers += 1; recalculateTotalPoints(); saveState(appState);
-      showStoreToast(`Bought 1 Point Multiplier (2×) for ${cost} pts!`); renderAll();
+      showStoreToast(`Claimed 1 Free 2× Point Multiplier!`); renderAll();
     }
 
     function handleThemeAction(themeId) {
@@ -2035,7 +2058,23 @@
       appState.totalSpent += theme.price; appState.storePurchases = (appState.storePurchases || 0) + 1;
       appState.unlockedThemes.push(themeId); appState.activeTheme = themeId;
       applyTheme(themeId); recalculateTotalPoints(); saveState(appState);
-      showStoreToast(`Unlocked & equipped ${theme.name} for ${theme.price} pts!`); renderAll();
+      showStoreToast(`Unlocked & equipped ${theme.name}!`); renderAll();
+    }
+
+    function handleCosmeticAction(cosmeticId) {
+      const item = STORE_COSMETICS.find((c) => c.id === cosmeticId);
+      if (!item) return;
+      if (!appState.unlockedCosmetics.includes(cosmeticId)) {
+        if (appState.totalPoints < item.price) return;
+        appState.totalSpent += item.price;
+        appState.storePurchases = (appState.storePurchases || 0) + 1;
+        appState.unlockedCosmetics.push(cosmeticId);
+      }
+      appState.activeCosmetic = cosmeticId;
+      recalculateTotalPoints();
+      saveState(appState);
+      showStoreToast(cosmeticId === "none" ? "Cleared dashboard companion." : `Equipped ${item.name} on your dashboard!`);
+      renderAll();
     }
 
     function renderStore() {
@@ -2053,8 +2092,8 @@
       if (upgradesGrid) {
         upgradesGrid.innerHTML = `
           <div class="store-card"><div><div class="store-card-top"><span class="store-icon">➕</span><span class="store-badge">OWNED: ${appState.maxHabitSlots}</span></div><h3>Habit Slot #${nextSlotNum}</h3><p>Unlock an additional habit slot. No maximum cap (2nd: 25, 3rd: 100, 4th: 250, 5th+: 1000).</p></div><button type="button" class="buy-btn" id="buy-slot-btn" ${appState.totalPoints < slotCost ? "disabled" : ""}>Buy · ${slotCost} pts</button></div>
-          <div class="store-card"><div><div class="store-card-top"><span class="store-icon">❄️</span><span class="store-badge">IN BAG: ${appState.inventory.streakFreezes}</span></div><h3>Streak Freeze</h3><p>Protects your daily streak if you miss a day of logging.</p></div><button type="button" class="buy-btn" id="buy-freeze-btn" ${appState.totalPoints < 40 ? "disabled" : ""}>Buy · 40 pts</button></div>
-          <div class="store-card"><div><div class="store-card-top"><span class="store-icon">⚡</span><span class="store-badge">IN BAG: ${appState.inventory.pointMultipliers}</span></div><h3>2× Point Multiplier</h3><p>Automatically doubles the points earned on your next completed habit.</p></div><button type="button" class="buy-btn" id="buy-mult-btn" ${appState.totalPoints < 75 ? "disabled" : ""}>Buy · 75 pts</button></div>
+          <div class="store-card"><div><div class="store-card-top"><span class="store-icon">❄️</span><span class="store-badge">IN BAG: ${appState.inventory.streakFreezes}</span></div><h3>Streak Freeze</h3><p>Protects your daily streak if you miss a day of logging.</p></div><button type="button" class="buy-btn" id="buy-freeze-btn">Get Free</button></div>
+          <div class="store-card"><div><div class="store-card-top"><span class="store-icon">⚡</span><span class="store-badge">IN BAG: ${appState.inventory.pointMultipliers}</span></div><h3>2× Point Multiplier</h3><p>Automatically doubles the points earned on your next completed habit.</p></div><button type="button" class="buy-btn" id="buy-mult-btn">Get Free</button></div>
         `;
         document.getElementById("buy-slot-btn")?.addEventListener("click", purchaseHabitSlot);
         document.getElementById("buy-freeze-btn")?.addEventListener("click", purchaseStreakFreeze);
@@ -2072,15 +2111,32 @@
             ? `<button type="button" class="buy-btn equip" data-theme-id="${t.id}">Equip Theme</button>`
             : `<div class="store-btn-row">
                  <button type="button" class="preview-btn" data-preview-id="${t.id}">Preview</button>
-                 <button type="button" class="buy-btn" data-theme-id="${t.id}" ${appState.totalPoints < t.price ? "disabled" : ""}>Buy · ${t.price} pts</button>
+                 <button type="button" class="buy-btn" data-theme-id="${t.id}" ${appState.totalPoints < t.price ? "disabled" : ""}>${t.price === 0 ? "Get Free" : `Buy · ${t.price} pts`}</button>
                </div>`;
-          return `<div class="store-card"><div><div class="store-card-top"><span class="store-icon">${t.icon}</span><span class="store-badge">${equipped ? "ACTIVE" : owned ? "OWNED" : "THEME"}</span></div><h3>${t.name}</h3><p>${t.desc}</p></div>${btnHtml}</div>`;
+          return `<div class="store-card"><div><div class="store-card-top"><span class="store-icon">${t.icon}</span><span class="store-badge">${equipped ? "ACTIVE" : owned ? "OWNED" : "FREE"}</span></div><h3>${t.name}</h3><p>${t.desc}</p></div>${btnHtml}</div>`;
         }).join("");
         themesGrid.querySelectorAll("[data-theme-id]").forEach((btn) => {
           btn.addEventListener("click", () => handleThemeAction(btn.dataset.themeId));
         });
         themesGrid.querySelectorAll("[data-preview-id]").forEach((btn) => {
           btn.addEventListener("click", () => startThemePreview(btn.dataset.previewId));
+        });
+      }
+
+      const cosmeticsGrid = document.getElementById("store-cosmetics-grid");
+      if (cosmeticsGrid) {
+        cosmeticsGrid.innerHTML = STORE_COSMETICS.map((c) => {
+          const owned = appState.unlockedCosmetics.includes(c.id);
+          const equipped = appState.activeCosmetic === c.id;
+          const btnHtml = equipped
+            ? `<button type="button" class="buy-btn equipped" disabled>Equipped</button>`
+            : owned
+            ? `<button type="button" class="buy-btn equip" data-cosmetic-id="${c.id}">Equip</button>`
+            : `<button type="button" class="buy-btn" data-cosmetic-id="${c.id}">${c.price === 0 ? "Get Free" : `Buy · ${c.price} pts`}</button>`;
+          return `<div class="store-card"><div><div class="store-card-top"><span class="store-icon">${c.icon}</span><span class="store-badge">${equipped ? "ACTIVE" : owned ? "OWNED" : "FREE"}</span></div><h3>${c.name}</h3><p>${c.desc}</p></div>${btnHtml}</div>`;
+        }).join("");
+        cosmeticsGrid.querySelectorAll("[data-cosmetic-id]").forEach((btn) => {
+          btn.addEventListener("click", () => handleCosmeticAction(btn.dataset.cosmeticId));
         });
       }
     }
@@ -2151,27 +2207,28 @@
 
     function renderRightColumn() {
       const overviewEl = document.getElementById("goal-overview");
-      const scorecardEl = document.getElementById("momentum-scorecard");
-      const headingEl = document.getElementById("scorecard-heading");
-      if (headingEl) headingEl.textContent = `Scorecard · ${formatShortDate(selectedDate)}`;
-      if (!overviewEl || !scorecardEl) return;
+      const stageEl = document.getElementById("cosmetic-stage");
 
-      if (appState.habits.length === 0) {
-        overviewEl.innerHTML = `<div class="empty-slot-box compact"><p class="placeholder-text">Add a habit to track pillar tags.</p></div>`;
-        scorecardEl.innerHTML = `<p class="placeholder-text">No habits added yet.</p>`;
-        return;
+      if (overviewEl) {
+        if (appState.habits.length === 0) {
+          overviewEl.innerHTML = `<div class="empty-slot-box compact"><p class="placeholder-text">Add a habit to track pillar tags.</p></div>`;
+        } else {
+          const counts = { physical: 0, spiritual: 0, social: 0, intellectual: 0 };
+          appState.habits.forEach((h) => { counts[h.pillar] = (counts[h.pillar] || 0) + 1; });
+          overviewEl.innerHTML = Object.entries(counts)
+            .map(([pillar, count]) => `<div class="score-row"><span>${PILLAR_ICONS[pillar]} ${pillar.charAt(0).toUpperCase() + pillar.slice(1)}</span><strong>${count} habit${count === 1 ? "" : "s"}</strong></div>`)
+            .join("");
+        }
       }
 
-      const counts = { physical: 0, spiritual: 0, social: 0, intellectual: 0 };
-      appState.habits.forEach((h) => { counts[h.pillar] = (counts[h.pillar] || 0) + 1; });
-      overviewEl.innerHTML = Object.entries(counts).map(([pillar, count]) => `<div class="score-row"><span>${PILLAR_ICONS[pillar]} ${pillar.charAt(0).toUpperCase() + pillar.slice(1)}</span><strong>${count} habit${count === 1 ? "" : "s"}</strong></div>`).join("");
-
-      scorecardEl.innerHTML = appState.habits.map((h) => {
-        const val = getHabitValue(selectedDate, h.id);
-        const pct = h.goal > 0 ? Math.round((val / h.goal) * 100) : 0;
-        const pts = getHabitPointsForDay(h, val);
-        return `<div class="score-row"><span>${h.name} <small style="color:var(--text-muted)">(${val} ${h.unit} · ${pct}%)</small></span><span class="score-pos">+${pts} pts</span></div>`;
-      }).join("");
+      if (stageEl) {
+        const active = STORE_COSMETICS.find((c) => c.id === appState.activeCosmetic);
+        if (active && active.id !== "none") {
+          stageEl.innerHTML = `<span class="cosmetic-companion" title="${active.name}">${active.icon}</span>`;
+        } else {
+          stageEl.innerHTML = "";
+        }
+      }
     }
 
     function distToSegment(px, py, x1, y1, x2, y2) {
