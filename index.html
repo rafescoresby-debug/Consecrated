@@ -501,26 +501,26 @@
     .feed-body { font-size: 0.94rem; line-height: 1.5; color: var(--text-main); }
     .feed-actions { display: flex; gap: 8px; padding-top: 6px; border-top: 1px solid var(--glass-border); }
 
-    /* PROFILE VIEW */
+    /* PROFILE VIEW & FULL-BODY AVATAR STAGE */
     .profile-hero-card {
       border-radius: 16px; overflow: hidden;
       background: var(--glass-bg-inner); border: 1px solid var(--glass-border);
     }
     .profile-banner {
-      height: 108px;
+      height: 112px;
       background: linear-gradient(125deg, var(--bg-deep) 0%, var(--pillar-spiritual) 120%);
-      opacity: 0.85; position: relative;
-      display: flex; justify-content: flex-end; align-items: flex-start; padding: 12px 14px;
+      opacity: 0.9; position: relative;
+      display: flex; justify-content: space-between; align-items: flex-start; padding: 12px 14px; gap: 10px;
     }
     .profile-body { padding: 0 24px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; }
-    .profile-avatar-ring {
-      margin-top: -42px; position: relative; z-index: 2;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 12px 22px; border-radius: 99px;
-      background: var(--glass-bg); border: 3px solid var(--pillar-spiritual);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
-      font-size: 2.4rem; line-height: 1;
+    .profile-avatar-stage {
+      margin-top: -54px; position: relative; z-index: 2;
+      display: inline-flex; align-items: flex-end; justify-content: center; gap: 10px;
+      padding: 14px 26px 8px; border-radius: 20px;
+      background: var(--glass-bg); border: 2px solid var(--pillar-spiritual);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
     }
+    .profile-pet-inline { font-size: 3.1rem; line-height: 1; margin-bottom: 10px; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.35)); }
     .profile-name { font-size: 1.3rem; font-weight: 800; margin-top: 12px; color: var(--text-main); }
     .profile-code-row {
       display: flex; align-items: center; gap: 8px; margin-top: 6px;
@@ -537,6 +537,31 @@
       font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.08em;
       text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;
     }
+
+    /* AVATAR CREATOR MODAL */
+    .avatar-creator-layout {
+      display: grid; grid-template-columns: 180px 1fr; gap: 16px; align-items: center;
+    }
+    .avatar-preview-box {
+      display: flex; align-items: flex-end; justify-content: center; gap: 4px;
+      height: 230px; border-radius: 14px;
+      background: var(--glass-bg-inner); border: 1px solid var(--glass-border);
+      padding-bottom: 8px; overflow: hidden;
+    }
+    .swatch-row { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .swatch-btn {
+      width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent;
+      cursor: pointer; transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .swatch-btn:hover { transform: scale(1.12); }
+    .swatch-btn.active { border-color: #fff; box-shadow: 0 0 0 2px var(--pillar-spiritual); }
+    .seg-row { display: flex; gap: 6px; }
+    .seg-btn {
+      flex: 1; padding: 6px 10px; border-radius: 7px; border: 1px solid var(--glass-border);
+      background: var(--glass-bg-inner); color: var(--text-muted);
+      font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+    .seg-btn.active { border-color: var(--pillar-spiritual); color: var(--text-main); background: rgba(92, 200, 255, 0.16); }
 
     /* LEADERBOARD VIEW */
     .social-topbar {
@@ -581,11 +606,10 @@
     .lb-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .lb-rank { font-family: var(--font-mono); font-weight: 800; font-size: 0.92rem; width: 28px; color: var(--text-muted); }
     .avatar-pet-chip {
-      position: relative; display: inline-flex; align-items: center; justify-content: center;
-      width: 52px; height: 36px; border-radius: 99px; background: var(--glass-bg-inner);
-      border: 1px solid var(--glass-border); font-size: 1.3rem; flex-shrink: 0; gap: 2px;
+      position: relative; display: inline-flex; align-items: flex-end; justify-content: center;
+      width: 56px; height: 42px; border-radius: 12px; background: var(--glass-bg-inner);
+      border: 1px solid var(--glass-border); font-size: 1.15rem; flex-shrink: 0; gap: 1px; overflow: hidden; padding-bottom: 1px;
     }
-    .avatar-pet-chip.large { width: 96px; height: 64px; font-size: 2.3rem; gap: 4px; margin: 0 auto 10px; }
     .lb-name-wrap { display: flex; flex-direction: column; min-width: 0; }
     .lb-name { font-weight: 700; font-size: 0.94rem; color: var(--text-main); display: flex; align-items: center; gap: 6px; }
     .lb-sub { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); }
@@ -892,6 +916,9 @@
     @media (max-width: 1180px) {
       .dashboard-grid { grid-template-columns: 1fr; }
     }
+    @media (max-width: 600px) {
+      .avatar-creator-layout { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -1005,7 +1032,7 @@
               <div id="activity-feed-list" style="display:flex;flex-direction:column;gap:12px;"></div>
             </div>
 
-            <!-- SUB-TAB 2: PROFILE (How You Look to Others) -->
+            <!-- SUB-TAB 2: PROFILE (How You Look to Others + Edit Avatar) -->
             <div class="social-view" id="social-view-profile">
               <div class="profile-hero-card" id="my-profile-preview"></div>
             </div>
@@ -1127,6 +1154,62 @@
 
   <div class="habit-popover" id="habit-popover" aria-hidden="true"></div>
   <div class="award-tooltip" id="award-tooltip" aria-hidden="true"></div>
+
+  <!-- FREE AVATAR CREATOR MODAL -->
+  <div class="modal-overlay" id="avatar-modal" aria-hidden="true">
+    <div class="modal-card" style="max-width:520px;">
+      <div class="panel-header">
+        <h2>🎨 Edit Avatar (Free)</h2>
+        <button type="button" class="icon-btn" id="close-avatar-modal-btn" title="Close">&times;</button>
+      </div>
+      <div class="avatar-creator-layout">
+        <div class="avatar-preview-box" id="avatar-creator-preview"></div>
+        <div class="modal-form" style="gap:10px;">
+          <div class="form-group">
+            <label>Build</label>
+            <div class="seg-row" id="av-gender-row">
+              <button type="button" class="seg-btn" data-val="boy">Boy</button>
+              <button type="button" class="seg-btn" data-val="girl">Girl</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Hair Length</label>
+            <div class="seg-row" id="av-hairlen-row">
+              <button type="button" class="seg-btn" data-val="short">Short</button>
+              <button type="button" class="seg-btn" data-val="long">Long</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Hair Texture</label>
+            <div class="seg-row" id="av-hairtex-row">
+              <button type="button" class="seg-btn" data-val="straight">Straight</button>
+              <button type="button" class="seg-btn" data-val="curly">Curly</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Skin Tone</label>
+            <div class="swatch-row" id="av-skin-swatches"></div>
+          </div>
+          <div class="form-group">
+            <label>Hair Color</label>
+            <div class="swatch-row" id="av-hair-swatches"></div>
+          </div>
+          <div class="form-group">
+            <div class="slider-label"><label for="av-height">Height</label><span class="slider-val" id="av-height-val">100%</span></div>
+            <input type="range" id="av-height" min="88" max="110" value="100" />
+          </div>
+          <div class="form-group">
+            <div class="slider-label"><label for="av-width">Width</label><span class="slider-val" id="av-width-val">100%</span></div>
+            <input type="range" id="av-width" min="85" max="118" value="100" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions" style="margin-top:16px;">
+        <button type="button" class="confirm-no-btn" id="cancel-avatar-btn">Cancel</button>
+        <button type="button" class="submit-btn" id="save-avatar-btn">Save Avatar</button>
+      </div>
+    </div>
+  </div>
 
   <!-- FRIEND PROFILE POP-UP MODAL -->
   <div class="modal-overlay" id="friend-profile-modal" aria-hidden="true">
@@ -1307,6 +1390,125 @@
       return `CONSEC-${Math.floor(1000 + Math.random() * 9000)}`;
     }
 
+    const SKIN_TONES = ["#ffe0bd", "#f4c79d", "#e0ac69", "#c68642", "#8d5524", "#5c3317"];
+    const HAIR_COLORS = ["#1f2429", "#4a3222", "#8d5524", "#d6b05c", "#a63a2a", "#9aa5b1"];
+
+    const DEFAULT_AVATAR = {
+      gender: "boy",
+      skin: "#f4c79d",
+      hairColor: "#1f2429",
+      hairLength: "short",
+      hairTexture: "straight",
+      heightPct: 100,
+      widthPct: 100
+    };
+
+    const PETER_AVATAR = {
+      gender: "boy",
+      skin: "#f4c79d",
+      hairColor: "#1f2429",
+      hairLength: "short",
+      hairTexture: "straight",
+      heightPct: 100,
+      widthPct: 100
+    };
+
+    // Layered Full-Body SVG Avatar Engine (ready for future Store gear: hoodie, pants, belt, gloves, boots)
+    function renderFullBodyAvatarSvg(av, heightPx = 150) {
+      const a = { ...DEFAULT_AVATAR, ...(av || {}) };
+      const sx = (a.widthPct || 100) / 100;
+      const sy = (a.heightPct || 100) / 100;
+      const isGirl = a.gender === "girl";
+      const shoulderHalf = isGirl ? 21 : 25;
+      const waistHalf = isGirl ? 16 : 20;
+      const hipHalf = isGirl ? 20 : 19;
+
+      // Hair back layer (for long hair)
+      let hairBack = "";
+      if (a.hairLength === "long") {
+        if (a.hairTexture === "curly") {
+          hairBack = `
+            <circle cx="42" cy="40" r="10" fill="${a.hairColor}"/>
+            <circle cx="78" cy="40" r="10" fill="${a.hairColor}"/>
+            <circle cx="40" cy="54" r="9.5" fill="${a.hairColor}"/>
+            <circle cx="80" cy="54" r="9.5" fill="${a.hairColor}"/>
+            <circle cx="44" cy="65" r="8.5" fill="${a.hairColor}"/>
+            <circle cx="76" cy="65" r="8.5" fill="${a.hairColor}"/>
+          `;
+        } else {
+          hairBack = `<path d="M39 30 Q35 55 37 72 L83 72 Q85 55 81 30 Z" fill="${a.hairColor}"/>`;
+        }
+      }
+
+      // Hair front layer
+      let hairFront = "";
+      if (a.hairTexture === "curly") {
+        hairFront = `
+          <circle cx="60" cy="18" r="11" fill="${a.hairColor}"/>
+          <circle cx="47" cy="22" r="9.5" fill="${a.hairColor}"/>
+          <circle cx="73" cy="22" r="9.5" fill="${a.hairColor}"/>
+          <circle cx="41" cy="31" r="7.5" fill="${a.hairColor}"/>
+          <circle cx="79" cy="31" r="7.5" fill="${a.hairColor}"/>
+        `;
+      } else {
+        hairFront = `<path d="M40 31 C40 15 80 15 80 31 C76 23 68 21 60 22 C52 21 44 24 40 31 Z" fill="${a.hairColor}"/>`;
+      }
+
+      const topColor = "#2f3e46";
+      const pantsColor = "#3d444d";
+      const beltColor = "#1f2429";
+      const bootColor = "#1d2228";
+
+      return `
+        <svg viewBox="0 0 120 190" height="${heightPx}" style="display:block;overflow:visible;" aria-hidden="true">
+          <g transform="translate(60, 184) scale(${sx}, ${sy}) translate(-60, -184)">
+            <!-- Ground Shadow -->
+            <ellipse cx="60" cy="183" rx="28" ry="5" fill="rgba(0,0,0,0.28)"/>
+
+            <!-- Hair Back -->
+            ${hairBack}
+
+            <!-- Neck & Head -->
+            <rect x="54" y="48" width="12" height="12" rx="4" fill="${a.skin}"/>
+            <circle cx="41" cy="35" r="4.5" fill="${a.skin}"/>
+            <circle cx="79" cy="35" r="4.5" fill="${a.skin}"/>
+            <ellipse cx="60" cy="34" rx="19" ry="20" fill="${a.skin}"/>
+
+            <!-- Face -->
+            <circle cx="52.5" cy="33" r="2.2" fill="#1f2429"/>
+            <circle cx="67.5" cy="33" r="2.2" fill="#1f2429"/>
+            <path d="M48 28 Q52.5 26 56 28" stroke="${a.hairColor}" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <path d="M64 28 Q67.5 26 72 28" stroke="${a.hairColor}" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <path d="M54 42 Q60 47 66 42" stroke="#8c5a4a" stroke-width="1.9" stroke-linecap="round" fill="none"/>
+
+            <!-- Hair Front -->
+            ${hairFront}
+
+            <!-- Arms & Hands (Future Gloves Layer) -->
+            <path d="M${60 - shoulderHalf} 62 L${60 - shoulderHalf - 11} 106 L${60 - shoulderHalf - 3} 108 L${60 - shoulderHalf + 5} 72 Z" fill="${topColor}"/>
+            <path d="M${60 + shoulderHalf} 62 L${60 + shoulderHalf + 11} 106 L${60 + shoulderHalf + 3} 108 L${60 + shoulderHalf - 5} 72 Z" fill="${topColor}"/>
+            <circle cx="${60 - shoulderHalf - 7}" cy="111" r="5" fill="${a.skin}"/>
+            <circle cx="${60 + shoulderHalf + 7}" cy="111" r="5" fill="${a.skin}"/>
+
+            <!-- Torso Hoodie (Future Top Layer) -->
+            <path d="M${60 - shoulderHalf} 60 Q60 54 ${60 + shoulderHalf} 60 L${60 + waistHalf} 108 L${60 - waistHalf} 108 Z" fill="${topColor}"/>
+            <path d="M49 58 Q60 66 71 58" stroke="#1f2933" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+            <!-- Belt (Future Belt Layer) -->
+            <rect x="${60 - waistHalf}" y="106" width="${waistHalf * 2}" height="7" rx="2" fill="${beltColor}"/>
+            <rect x="55" y="106.5" width="10" height="6" rx="1.5" fill="#9aa5b1"/>
+
+            <!-- Pants (Future Pants Layer) -->
+            <path d="M${60 - hipHalf} 113 L${60 + hipHalf} 113 L77 162 L64 162 L60 128 L56 162 L43 162 Z" fill="${pantsColor}"/>
+
+            <!-- Boots (Future Boots Layer) -->
+            <path d="M42 158 L57 158 L58 178 Q58 182 52 182 L38 182 Q35 182 36 177 L41 171 Z" fill="${bootColor}"/>
+            <path d="M63 158 L78 158 L79 171 L84 177 Q85 182 82 182 L68 182 Q62 182 62 178 Z" fill="${bootColor}"/>
+          </g>
+        </svg>
+      `;
+    }
+
     const DEFAULT_PRIVACY = {
       showGlobal: "on",
       activityFeed: "friends",
@@ -1323,7 +1525,7 @@
       handle: "@peter_bot",
       code: "CONSEC-0001",
       isBot: true,
-      avatar: "🧑🏻",
+      avatarConfig: PETER_AVATAR,
       pet: "🐅",
       streak: 14,
       points: 184.50,
@@ -1351,14 +1553,15 @@
         activeTheme: "midnight",
         unlockedCosmetics: ["none"],
         activeCosmetic: "none",
+        avatar: { ...DEFAULT_AVATAR },
         friendCode: generateFriendCode(),
         privacy: { ...DEFAULT_PRIVACY },
         social: {
           interactionsToday: {},
           feed: [
-            { author: "Peter", handle: "@peter_bot", avatar: "🧑🏻", pet: "🐅", isBot: true, text: "Hit a 14-day streak on Morning Run! Keeping the momentum going. 🏃‍♂️", time: "2h ago" },
-            { author: "Peter", handle: "@peter_bot", avatar: "🧑🏻", pet: "🐅", isBot: true, text: "Completed both Physical & Intellectual pillars today! 💪📖", time: "4h ago" },
-            { author: "Peter", handle: "@peter_bot", avatar: "🧑🏻", pet: "🐅", isBot: true, text: "Earned the Silver Medal for a 30-day total consistency streak! 🥈", time: "Yesterday" }
+            { author: "Peter", handle: "@peter_bot", avatarConfig: PETER_AVATAR, pet: "🐅", isBot: true, text: "Hit a 14-day streak on Morning Run! Keeping the momentum going. 🏃‍♂️", time: "2h ago" },
+            { author: "Peter", handle: "@peter_bot", avatarConfig: PETER_AVATAR, pet: "🐅", isBot: true, text: "Completed both Physical & Intellectual pillars today! 💪📖", time: "4h ago" },
+            { author: "Peter", handle: "@peter_bot", avatarConfig: PETER_AVATAR, pet: "🐅", isBot: true, text: "Earned the Silver Medal for a 30-day total consistency streak! 🥈", time: "Yesterday" }
           ]
         }
       };
@@ -1489,11 +1692,7 @@
         if (!validCosmeticIds.includes(activeCosm)) activeCosm = "none";
 
         let feedArr = Array.isArray(parsed.social?.feed) ? parsed.social.feed : base.social.feed;
-        // Normalize older plain-string feed items into rich friend post objects
-        feedArr = feedArr.map((f) => {
-          if (typeof f === "object" && f.author) return f;
-          return null;
-        }).filter(Boolean);
+        feedArr = feedArr.map((f) => (typeof f === "object" && f.author ? { ...f, avatarConfig: f.avatarConfig || PETER_AVATAR } : null)).filter(Boolean);
         if (feedArr.length === 0) feedArr = base.social.feed;
 
         return {
@@ -1508,6 +1707,7 @@
           unlockedThemes: [...new Set(unlocked)],
           unlockedCosmetics: [...new Set(unlockedCosm)],
           activeCosmetic: activeCosm,
+          avatar: { ...DEFAULT_AVATAR, ...(parsed.avatar || {}) },
           friendCode: parsed.friendCode || base.friendCode,
           privacy: { ...DEFAULT_PRIVACY, ...(parsed.privacy || {}) },
           social: {
@@ -1553,6 +1753,7 @@
     let lbScope = "friends";
     let lbMetric = "streak";
     let profilePreviewAudience = "friends";
+    let draftAvatar = { ...appState.avatar };
 
     function applyTheme(themeId) {
       const classes = STORE_THEMES.filter((t) => t.id !== "midnight").map((t) => `theme-${t.id}`);
@@ -1764,13 +1965,13 @@
       appState.social.interactionsToday[key] = true;
       if (type === "cheer") {
         appState.social.feed.unshift({
-          author: "Peter", handle: "@peter_bot", avatar: "🧑🏻", pet: "🐅", isBot: true,
+          author: "Peter", handle: "@peter_bot", avatarConfig: PETER_AVATAR, pet: "🐅", isBot: true,
           text: "\"Thanks for the cheer! Let's keep our streaks alive today!\" 👏", time: "Just now"
         });
         showSocialToast("Sent a Cheer 👏 to Peter!");
       } else {
         appState.social.feed.unshift({
-          author: "Peter", handle: "@peter_bot", avatar: "🧑🏻", pet: "🐅", isBot: true,
+          author: "Peter", handle: "@peter_bot", avatarConfig: PETER_AVATAR, pet: "🐅", isBot: true,
           text: "\"Got your nudge! Finishing up my Spiritual goal right now.\" 👋", time: "Just now"
         });
         showSocialToast("Sent a Nudge 👋 to Peter!");
@@ -1784,6 +1985,74 @@
       if (settingVal === "everyone") return true;
       if (settingVal === "friends" && audience === "friends") return true;
       return false;
+    }
+
+    // AVATAR CREATOR MODAL
+    function syncAvatarCreatorUI() {
+      const previewEl = document.getElementById("avatar-creator-preview");
+      if (previewEl) previewEl.innerHTML = renderFullBodyAvatarSvg(draftAvatar, 200);
+
+      document.querySelectorAll("#av-gender-row .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.val === draftAvatar.gender));
+      document.querySelectorAll("#av-hairlen-row .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.val === draftAvatar.hairLength));
+      document.querySelectorAll("#av-hairtex-row .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.val === draftAvatar.hairTexture));
+      document.querySelectorAll("#av-skin-swatches .swatch-btn").forEach((b) => b.classList.toggle("active", b.dataset.color === draftAvatar.skin));
+      document.querySelectorAll("#av-hair-swatches .swatch-btn").forEach((b) => b.classList.toggle("active", b.dataset.color === draftAvatar.hairColor));
+
+      const hSlider = document.getElementById("av-height");
+      const wSlider = document.getElementById("av-width");
+      if (hSlider) hSlider.value = draftAvatar.heightPct;
+      if (wSlider) wSlider.value = draftAvatar.widthPct;
+      document.getElementById("av-height-val").textContent = `${draftAvatar.heightPct}%`;
+      document.getElementById("av-width-val").textContent = `${draftAvatar.widthPct}%`;
+    }
+
+    function openAvatarCreatorModal() {
+      draftAvatar = { ...DEFAULT_AVATAR, ...(appState.avatar || {}) };
+      syncAvatarCreatorUI();
+      const modal = document.getElementById("avatar-modal");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function setupAvatarCreatorModal() {
+      const modal = document.getElementById("avatar-modal");
+      const skinWrap = document.getElementById("av-skin-swatches");
+      const hairWrap = document.getElementById("av-hair-swatches");
+      if (!modal || !skinWrap || !hairWrap) return;
+
+      skinWrap.innerHTML = SKIN_TONES.map((c) => `<button type="button" class="swatch-btn" data-color="${c}" style="background:${c};"></button>`).join("");
+      hairWrap.innerHTML = HAIR_COLORS.map((c) => `<button type="button" class="swatch-btn" data-color="${c}" style="background:${c};"></button>`).join("")
+        + `<input type="color" id="av-hair-custom" value="${draftAvatar.hairColor}" title="Custom hair color" style="width:26px;height:26px;border:none;background:none;cursor:pointer;" />`;
+
+      skinWrap.querySelectorAll(".swatch-btn").forEach((b) => {
+        b.addEventListener("click", () => { draftAvatar.skin = b.dataset.color; syncAvatarCreatorUI(); });
+      });
+      hairWrap.querySelectorAll(".swatch-btn").forEach((b) => {
+        b.addEventListener("click", () => { draftAvatar.hairColor = b.dataset.color; syncAvatarCreatorUI(); });
+      });
+      document.getElementById("av-hair-custom")?.addEventListener("input", (e) => {
+        draftAvatar.hairColor = e.target.value; syncAvatarCreatorUI();
+      });
+
+      document.querySelectorAll("#av-gender-row .seg-btn").forEach((b) => b.addEventListener("click", () => { draftAvatar.gender = b.dataset.val; syncAvatarCreatorUI(); }));
+      document.querySelectorAll("#av-hairlen-row .seg-btn").forEach((b) => b.addEventListener("click", () => { draftAvatar.hairLength = b.dataset.val; syncAvatarCreatorUI(); }));
+      document.querySelectorAll("#av-hairtex-row .seg-btn").forEach((b) => b.addEventListener("click", () => { draftAvatar.hairTexture = b.dataset.val; syncAvatarCreatorUI(); }));
+
+      document.getElementById("av-height")?.addEventListener("input", (e) => { draftAvatar.heightPct = Number(e.target.value); syncAvatarCreatorUI(); });
+      document.getElementById("av-width")?.addEventListener("input", (e) => { draftAvatar.widthPct = Number(e.target.value); syncAvatarCreatorUI(); });
+
+      const close = () => { modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true"); };
+      document.getElementById("close-avatar-modal-btn")?.addEventListener("click", close);
+      document.getElementById("cancel-avatar-btn")?.addEventListener("click", close);
+      modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+
+      document.getElementById("save-avatar-btn")?.addEventListener("click", () => {
+        appState.avatar = { ...draftAvatar };
+        saveState(appState);
+        close();
+        renderSocial();
+        showSocialToast("Avatar saved!");
+      });
     }
 
     function openFriendProfileModal(person) {
@@ -1817,7 +2086,10 @@
       const nudged = Boolean(appState.social.interactionsToday[`${today}:${person.id}:nudge`]);
 
       bodyEl.innerHTML = `
-        <div class="avatar-pet-chip large" title="Avatar & Pet">${person.avatar}<span>${person.pet}</span></div>
+        <div class="profile-avatar-stage" style="margin:0 auto 12px;">
+          ${renderFullBodyAvatarSvg(person.avatarConfig, 128)}
+          ${person.pet && person.pet !== "▫️" ? `<span class="profile-pet-inline" style="font-size:2.4rem;">${person.pet}</span>` : ""}
+        </div>
         <div style="font-family:var(--font-mono);font-size:0.78rem;color:var(--text-muted);margin-bottom:10px;">
           Friend Code: <strong style="color:var(--pillar-spiritual);">${person.code}</strong>
         </div>
@@ -1832,7 +2104,7 @@
             <button type="button" class="mini-action-btn" style="flex:1;" id="fp-cheer-btn" ${cheered ? "disabled" : ""}>${cheered ? "Cheered ✓" : "👏 Cheer"}</button>
             <button type="button" class="mini-action-btn" style="flex:1;" id="fp-nudge-btn" ${nudged ? "disabled" : ""}>${nudged ? "Nudged ✓" : "👋 Nudge"}</button>
           </div>
-        ` : `<p class="placeholder-text">Check out the <strong>Profile</strong> tab to see your full public card.</p>`}
+        ` : `<p class="placeholder-text">Check out the <strong>Profile</strong> tab to edit your avatar.</p>`}
       `;
       modal.classList.add("open");
       modal.setAttribute("aria-hidden", "false");
@@ -1860,7 +2132,7 @@
           <article class="feed-card">
             <div class="feed-card-head">
               <div class="feed-author">
-                <div class="avatar-pet-chip">${f.avatar}<span>${f.pet}</span></div>
+                <div class="avatar-pet-chip">${renderFullBodyAvatarSvg(f.avatarConfig, 38)}<span>${f.pet}</span></div>
                 <div>
                   <div class="feed-author-name">${f.author} ${f.isBot ? `<span class="bot-tag">BOT</span>` : ""}</div>
                   <div class="feed-author-meta">${f.handle} · ${f.time}</div>
@@ -1875,15 +2147,10 @@
           </article>
         `).join("");
 
-        feedEl.querySelectorAll("[data-feed-cheer]").forEach((btn) => {
-          btn.addEventListener("click", () => interactWithFriend(btn.dataset.feedCheer, "cheer"));
-        });
-        feedEl.querySelectorAll("[data-feed-nudge]").forEach((btn) => {
-          btn.addEventListener("click", () => interactWithFriend(btn.dataset.feedNudge, "nudge"));
-        });
+        feedEl.querySelectorAll("[data-feed-cheer]").forEach((btn) => btn.addEventListener("click", () => interactWithFriend(btn.dataset.feedCheer, "cheer")));
+        feedEl.querySelectorAll("[data-feed-nudge]").forEach((btn) => btn.addEventListener("click", () => interactWithFriend(btn.dataset.feedNudge, "nudge")));
       }
 
-      // Compute "Me" stats for Profile & Leaderboard
       const myStreak = appState.habits.reduce((m, h) => Math.max(m, computeHabitStats(h).currentStreak), 0);
       const myPillars = {};
       ["physical", "spiritual", "social", "intellectual"].forEach((p) => {
@@ -1895,10 +2162,7 @@
         }
       });
       const myPetIcon = STORE_COSMETICS.find((c) => c.id === appState.activeCosmetic)?.icon || "▫️";
-      const myEarnedMedals = appState.habits
-        .map((h) => computeHabitStats(h).badgeTier)
-        .filter(Boolean)
-        .slice(0, 3);
+      const myEarnedMedals = appState.habits.map((h) => computeHabitStats(h).badgeTier).filter(Boolean).slice(0, 3);
 
       const meObj = {
         id: "me",
@@ -1906,7 +2170,7 @@
         handle: "@you",
         code: appState.friendCode,
         isBot: false,
-        avatar: "🙂",
+        avatarConfig: appState.avatar,
         pet: myPetIcon,
         streak: myStreak,
         points: appState.totalPoints,
@@ -1914,7 +2178,7 @@
         topMedals: []
       };
 
-      // PROFILE TAB: How your profile looks to others
+      // PROFILE TAB
       const profileEl = document.getElementById("my-profile-preview");
       if (profileEl) {
         const showPoints = canSeePrivacySetting(appState.privacy.totalPoints, profilePreviewAudience);
@@ -1945,13 +2209,17 @@
 
         profileEl.innerHTML = `
           <div class="profile-banner">
+            <button type="button" class="mini-action-btn" id="open-avatar-editor-btn">🎨 Edit Avatar</button>
             <div class="pill-toggle" id="profile-audience-toggle">
               <button type="button" class="${profilePreviewAudience === "friends" ? "active" : ""}" data-aud="friends">As Friend</button>
               <button type="button" class="${profilePreviewAudience === "everyone" ? "active" : ""}" data-aud="everyone">As Everyone</button>
             </div>
           </div>
           <div class="profile-body">
-            <div class="profile-avatar-ring" title="Your Avatar & Companion">${meObj.avatar}<span>${meObj.pet}</span></div>
+            <div class="profile-avatar-stage" title="Your Full-Body Avatar & Companion">
+              ${renderFullBodyAvatarSvg(meObj.avatarConfig, 148)}
+              ${meObj.pet && meObj.pet !== "▫️" ? `<span class="profile-pet-inline">${meObj.pet}</span>` : ""}
+            </div>
             <div class="profile-name">You <span style="color:var(--text-muted);font-weight:400;font-size:0.95rem;">@you</span></div>
             <div class="profile-code-row">
               <span>Friend Code: <strong style="color:var(--pillar-spiritual);">${appState.friendCode}</strong></span>
@@ -1972,6 +2240,7 @@
           </div>
         `;
 
+        document.getElementById("open-avatar-editor-btn")?.addEventListener("click", openAvatarCreatorModal);
         profileEl.querySelectorAll("#profile-audience-toggle button").forEach((btn) => {
           btn.addEventListener("click", () => {
             profilePreviewAudience = btn.dataset.aud;
@@ -1994,7 +2263,7 @@
             <div class="lb-row ${p.id === "me" ? "is-me" : ""}" data-person-id="${p.id}">
               <div class="lb-left">
                 <span class="lb-rank">#${idx + 1}</span>
-                <div class="avatar-pet-chip">${p.avatar}<span>${p.pet}</span></div>
+                <div class="avatar-pet-chip">${renderFullBodyAvatarSvg(p.avatarConfig, 38)}${p.pet && p.pet !== "▫️" ? `<span>${p.pet}</span>` : ""}</div>
                 <div class="lb-name-wrap">
                   <span class="lb-name">${p.name} ${p.isBot ? `<span class="bot-tag">BOT</span>` : ""}</span>
                   <span class="lb-sub">${p.handle} · ${p.streak}d streak</span>
@@ -3238,7 +3507,6 @@
     }
 
     function setupSocialControls() {
-      // Social sub-tabs: Live / Profile / Leaderboard
       const subBtns = document.querySelectorAll(".social-tab-btn");
       const views = document.querySelectorAll(".social-view");
       subBtns.forEach((btn) => {
@@ -3482,6 +3750,7 @@
       safeCall(setupDateControls, "setupDateControls");
       safeCall(setupChartHover, "setupChartHover");
       safeCall(setupSocialControls, "setupSocialControls");
+      safeCall(setupAvatarCreatorModal, "setupAvatarCreatorModal");
       safeCall(setupHabitModal, "setupHabitModal");
       safeCall(setupLogProgressModal, "setupLogProgressModal");
       safeCall(setupRestartModal, "setupRestartModal");
