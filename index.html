@@ -501,12 +501,29 @@
     .feed-body { font-size: 0.94rem; line-height: 1.5; color: var(--text-main); }
     .feed-actions { display: flex; gap: 8px; padding-top: 6px; border-top: 1px solid var(--glass-border); }
 
-    /* AVATAR IMAGE HELPERS */
-    .avatar-img {
-      display: block; object-fit: contain; object-position: bottom center;
-      transform-origin: bottom center; border-radius: 10px;
-      user-select: none; -webkit-user-drag: none;
+    /* LAYERED AVATAR STACK (Paper-Doll PNG Overlays) */
+    .avatar-stack {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      transform-origin: bottom center;
+      flex-shrink: 0;
     }
+    .avatar-stack img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .layer-base    { z-index: 1; }
+    .layer-shoes   { z-index: 2; }
+    .layer-top     { z-index: 3; }
+    .layer-glasses { z-index: 4; }
+    .layer-hat     { z-index: 5; }
 
     /* PROFILE VIEW */
     .profile-hero-card {
@@ -524,11 +541,11 @@
       margin-top: -58px; position: relative; z-index: 2;
       display: inline-flex; align-items: flex-end; justify-content: center; gap: 10px;
       padding: 10px 22px 6px; border-radius: 20px;
-      background: #06182c; border: 2px solid var(--pillar-spiritual);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      background: var(--glass-bg); border: 2px solid var(--pillar-spiritual);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
       overflow: hidden;
     }
-    .profile-pet-inline { font-size: 3.1rem; line-height: 1; margin-bottom: 12px; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.35)); }
+    .profile-pet-inline { font-size: 3.1rem; line-height: 1; margin-bottom: 12px; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.3)); }
     .profile-name { font-size: 1.3rem; font-weight: 800; margin-top: 12px; color: var(--text-main); }
     .profile-code-row {
       display: flex; align-items: center; gap: 8px; margin-top: 6px;
@@ -551,16 +568,21 @@
     .avatar-preview-box {
       display: flex; align-items: flex-end; justify-content: center;
       height: 250px; border-radius: 14px;
-      background: #06182c; border: 1.5px solid var(--pillar-spiritual);
+      background: var(--glass-bg-inner); border: 1.5px solid var(--pillar-spiritual);
       padding: 8px; overflow: hidden;
     }
-    .seg-row { display: flex; gap: 6px; }
-    .seg-btn {
-      flex: 1; padding: 8px 10px; border-radius: 7px; border: 1px solid var(--glass-border);
-      background: var(--glass-bg-inner); color: var(--text-muted);
-      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    .base-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
     }
-    .seg-btn.active { border-color: var(--pillar-spiritual); color: var(--text-main); background: rgba(92, 200, 255, 0.16); }
+    .base-btn {
+      padding: 6px 4px; border-radius: 7px; border: 1px solid var(--glass-border);
+      background: var(--glass-bg-inner); color: var(--text-muted);
+      font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; cursor: pointer;
+    }
+    .base-btn.active {
+      border-color: var(--pillar-spiritual); color: var(--text-main);
+      background: rgba(92, 200, 255, 0.16);
+    }
 
     /* LEADERBOARD VIEW */
     .social-topbar {
@@ -606,7 +628,7 @@
     .lb-rank { font-family: var(--font-mono); font-weight: 800; font-size: 0.92rem; width: 28px; color: var(--text-muted); }
     .avatar-pet-chip {
       position: relative; display: inline-flex; align-items: flex-end; justify-content: center;
-      width: 60px; height: 46px; border-radius: 12px; background: #06182c;
+      width: 60px; height: 46px; border-radius: 12px; background: var(--glass-bg-inner);
       border: 1px solid var(--glass-border); font-size: 1.1rem; flex-shrink: 0; gap: 1px; overflow: hidden; padding: 2px;
     }
     .lb-name-wrap { display: flex; flex-direction: column; min-width: 0; }
@@ -1098,7 +1120,7 @@
           <div class="store-header-bar">
             <div>
               <h2>STORE &amp; UPGRADES</h2>
-              <p class="placeholder-text">Spend your earned points on extra habit slots, boosts, themes, and dashboard companions. Click <strong>Preview</strong> to test any theme before buying.</p>
+              <p class="placeholder-text">Spend your earned points on extra habit slots, boosts, themes, companions, and avatar gear. Click <strong>Preview</strong> to test any theme before buying.</p>
             </div>
             <div class="store-wallet">
               <div class="ticker-pill ticker-highlight">
@@ -1117,6 +1139,8 @@
           </div>
           <div class="store-section-title">Progression &amp; Boosts</div>
           <div class="store-grid" id="store-upgrades-grid"></div>
+          <div class="store-section-title">Avatar Gear (10 pts each)</div>
+          <div class="store-grid" id="store-gear-grid"></div>
           <div class="store-section-title">Cosmetic Themes</div>
           <div class="store-grid" id="store-themes-grid"></div>
           <div class="store-section-title">Cosmetic Items</div>
@@ -1141,7 +1165,7 @@
             <div>
               <h3>Restart Progress</h3>
               <p class="placeholder-text">
-                Erases all past entries, habits, points, unlocked slots, inventory, themes, and cosmetics so you can start completely over from 0.
+                Erases all past entries, habits, points, unlocked slots, inventory, themes, gear, and cosmetics so you can start completely over from 0.
               </p>
             </div>
             <button type="button" class="restart-btn" id="open-restart-modal-btn">Restart Progress</button>
@@ -1154,9 +1178,9 @@
   <div class="habit-popover" id="habit-popover" aria-hidden="true"></div>
   <div class="award-tooltip" id="award-tooltip" aria-hidden="true"></div>
 
-  <!-- FREE AVATAR CREATOR MODAL (Real Illustrated PNGs) -->
+  <!-- FREE AVATAR CREATOR MODAL (6 Transparent Base PNGs + Live Gear Stack) -->
   <div class="modal-overlay" id="avatar-modal" aria-hidden="true">
-    <div class="modal-card" style="max-width:520px;">
+    <div class="modal-card" style="max-width:540px;">
       <div class="panel-header">
         <h2>🎨 Edit Avatar (Free)</h2>
         <button type="button" class="icon-btn" id="close-avatar-modal-btn" title="Close">&times;</button>
@@ -1166,10 +1190,7 @@
         <div class="modal-form" style="gap:12px;">
           <div class="form-group">
             <label>Base Character</label>
-            <div class="seg-row" id="av-gender-row">
-              <button type="button" class="seg-btn" data-val="boy">Boy (avatar-boy1)</button>
-              <button type="button" class="seg-btn" data-val="girl">Girl (avatar-girl1)</button>
-            </div>
+            <div class="base-grid" id="av-base-grid"></div>
           </div>
           <div class="form-group">
             <div class="slider-label"><label for="av-height">Height</label><span class="slider-val" id="av-height-val">100%</span></div>
@@ -1178,14 +1199,6 @@
           <div class="form-group">
             <div class="slider-label"><label for="av-width">Width</label><span class="slider-val" id="av-width-val">100%</span></div>
             <input type="range" id="av-width" min="85" max="118" value="100" />
-          </div>
-          <div class="form-group">
-            <div class="slider-label"><label for="av-hue">Style Tint</label><span class="slider-val" id="av-hue-val">0°</span></div>
-            <input type="range" id="av-hue" min="0" max="360" value="0" />
-          </div>
-          <div class="form-group">
-            <div class="slider-label"><label for="av-bright">Brightness</label><span class="slider-val" id="av-bright-val">100%</span></div>
-            <input type="range" id="av-bright" min="75" max="125" value="100" />
           </div>
         </div>
       </div>
@@ -1375,31 +1388,53 @@
       return `CONSEC-${Math.floor(1000 + Math.random() * 9000)}`;
     }
 
+    const AVATAR_BASES = [
+      { id: "avatar-whiteboy",  label: "Boy · Light" },
+      { id: "avatar-mixedboy",  label: "Boy · Medium" },
+      { id: "avatar-blackboy",  label: "Boy · Dark" },
+      { id: "avatar-whitegirl", label: "Girl · Light" },
+      { id: "avatar-mixedgirl", label: "Girl · Medium" },
+      { id: "avatar-blackgirl", label: "Girl · Dark" }
+    ];
+
+    const STORE_GEAR = [
+      { id: "glasses-sunglasses", slot: "glasses", file: "glasses-sunglasses.png", name: "Black Sunglasses", icon: "🕶️", price: 10, desc: "Sleek black futuristic shades." },
+      { id: "boots-gold",         slot: "shoes",   file: "boots-gold.png",         name: "Gold Boots",       icon: "🥾", price: 10, desc: "Metallic gold lace-up combat boots." },
+      { id: "hat-beanie",         slot: "hat",     file: "hat-beanie.png",         name: "Teal Beanie",      icon: "🧢", price: 10, desc: "Cozy dark teal knit beanie." },
+      { id: "hoodie-crimson",     slot: "top",     file: "hoodie-crimson.png",     name: "Crimson Hoodie",   icon: "🧥", price: 10, desc: "Classic crimson red pullover hoodie." }
+    ];
+
     const DEFAULT_AVATAR = {
-      gender: "boy",
+      baseId: "avatar-whiteboy",
       heightPct: 100,
       widthPct: 100,
-      hueDeg: 0,
-      brightnessPct: 100
+      equipped: { shoes: null, top: null, glasses: null, hat: null }
     };
 
     const PETER_AVATAR = {
-      gender: "boy",
+      baseId: "avatar-whiteboy",
       heightPct: 100,
       widthPct: 100,
-      hueDeg: 0,
-      brightnessPct: 100
+      equipped: { shoes: null, top: null, glasses: null, hat: null }
     };
 
     function renderAvatarImg(av, heightPx = 150) {
       const a = { ...DEFAULT_AVATAR, ...(av || {}) };
-      const src = a.gender === "girl" ? "avatar-girl1.png" : "avatar-boy1.png";
       const sx = (a.widthPct || 100) / 100;
       const sy = (a.heightPct || 100) / 100;
-      const hue = Number(a.hueDeg) || 0;
-      const bright = (Number(a.brightnessPct) || 100) / 100;
-      const filterStr = (hue !== 0 || bright !== 1) ? `hue-rotate(${hue}deg) brightness(${bright})` : "none";
-      return `<img class="avatar-img" src="${src}" alt="Avatar" style="height:${heightPx}px;width:auto;transform:scale(${sx}, ${sy});filter:${filterStr};" />`;
+      const eq = a.equipped || {};
+      const validIds = AVATAR_BASES.map((b) => b.id);
+      const baseFile = validIds.includes(a.baseId) ? a.baseId : "avatar-whiteboy";
+
+      const layers = [
+        `<img class="layer-base" src="${baseFile}.png" alt="Avatar" />`,
+        eq.shoes   ? `<img class="layer-shoes" src="${eq.shoes}" alt="" />` : "",
+        eq.top     ? `<img class="layer-top" src="${eq.top}" alt="" />` : "",
+        eq.glasses ? `<img class="layer-glasses" src="${eq.glasses}" alt="" />` : "",
+        eq.hat     ? `<img class="layer-hat" src="${eq.hat}" alt="" />` : ""
+      ].join("");
+
+      return `<div class="avatar-stack" style="height:${heightPx}px;transform:scale(${sx}, ${sy});">${layers}</div>`;
     }
 
     const DEFAULT_PRIVACY = {
@@ -1446,7 +1481,8 @@
         activeTheme: "midnight",
         unlockedCosmetics: ["none"],
         activeCosmetic: "none",
-        avatar: { ...DEFAULT_AVATAR },
+        unlockedGear: [],
+        avatar: { ...DEFAULT_AVATAR, equipped: { ...DEFAULT_AVATAR.equipped } },
         friendCode: generateFriendCode(),
         privacy: { ...DEFAULT_PRIVACY },
         social: {
@@ -1584,8 +1620,12 @@
         let activeCosm = parsed.activeCosmetic || "none";
         if (!validCosmeticIds.includes(activeCosm)) activeCosm = "none";
 
+        const validBaseIds = AVATAR_BASES.map((b) => b.id);
+        const savedBaseId = parsed.avatar?.baseId;
+        const cleanBaseId = validBaseIds.includes(savedBaseId) ? savedBaseId : DEFAULT_AVATAR.baseId;
+
         let feedArr = Array.isArray(parsed.social?.feed) ? parsed.social.feed : base.social.feed;
-        feedArr = feedArr.map((f) => (typeof f === "object" && f.author ? { ...f, avatarConfig: f.avatarConfig || PETER_AVATAR } : null)).filter(Boolean);
+        feedArr = feedArr.map((f) => (typeof f === "object" && f.author ? { ...f, avatarConfig: PETER_AVATAR } : null)).filter(Boolean);
         if (feedArr.length === 0) feedArr = base.social.feed;
 
         return {
@@ -1599,8 +1639,14 @@
           backloggedDays: Array.isArray(parsed.backloggedDays) ? parsed.backloggedDays : [],
           unlockedThemes: [...new Set(unlocked)],
           unlockedCosmetics: [...new Set(unlockedCosm)],
+          unlockedGear: Array.isArray(parsed.unlockedGear) ? parsed.unlockedGear : [],
           activeCosmetic: activeCosm,
-          avatar: { ...DEFAULT_AVATAR, ...(parsed.avatar || {}) },
+          avatar: {
+            baseId: cleanBaseId,
+            heightPct: Number(parsed.avatar?.heightPct) || 100,
+            widthPct: Number(parsed.avatar?.widthPct) || 100,
+            equipped: { ...DEFAULT_AVATAR.equipped, ...(parsed.avatar?.equipped || {}) }
+          },
           friendCode: parsed.friendCode || base.friendCode,
           privacy: { ...DEFAULT_PRIVACY, ...(parsed.privacy || {}) },
           social: {
@@ -1646,7 +1692,7 @@
     let lbScope = "friends";
     let lbMetric = "streak";
     let profilePreviewAudience = "friends";
-    let draftAvatar = { ...appState.avatar };
+    let draftAvatar = { ...appState.avatar, equipped: { ...appState.avatar.equipped } };
 
     function applyTheme(themeId) {
       const classes = STORE_THEMES.filter((t) => t.id !== "midnight").map((t) => `theme-${t.id}`);
@@ -1885,21 +1931,18 @@
       const previewEl = document.getElementById("avatar-creator-preview");
       if (previewEl) previewEl.innerHTML = renderAvatarImg(draftAvatar, 224);
 
-      document.querySelectorAll("#av-gender-row .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.val === draftAvatar.gender));
+      document.querySelectorAll("#av-base-grid .base-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.baseId === draftAvatar.baseId);
+      });
 
       document.getElementById("av-height").value = draftAvatar.heightPct;
       document.getElementById("av-width").value = draftAvatar.widthPct;
-      document.getElementById("av-hue").value = draftAvatar.hueDeg;
-      document.getElementById("av-bright").value = draftAvatar.brightnessPct;
-
       document.getElementById("av-height-val").textContent = `${draftAvatar.heightPct}%`;
       document.getElementById("av-width-val").textContent = `${draftAvatar.widthPct}%`;
-      document.getElementById("av-hue-val").textContent = `${draftAvatar.hueDeg}°`;
-      document.getElementById("av-bright-val").textContent = `${draftAvatar.brightnessPct}%`;
     }
 
     function openAvatarCreatorModal() {
-      draftAvatar = { ...DEFAULT_AVATAR, ...(appState.avatar || {}) };
+      draftAvatar = { ...appState.avatar, equipped: { ...appState.avatar.equipped } };
       syncAvatarCreatorUI();
       const modal = document.getElementById("avatar-modal");
       modal.classList.add("open");
@@ -1908,16 +1951,19 @@
 
     function setupAvatarCreatorModal() {
       const modal = document.getElementById("avatar-modal");
-      if (!modal) return;
+      const baseGrid = document.getElementById("av-base-grid");
+      if (!modal || !baseGrid) return;
 
-      document.querySelectorAll("#av-gender-row .seg-btn").forEach((b) => {
-        b.addEventListener("click", () => { draftAvatar.gender = b.dataset.val; syncAvatarCreatorUI(); });
+      baseGrid.innerHTML = AVATAR_BASES.map((b) => `
+        <button type="button" class="base-btn" data-base-id="${b.id}">${b.label}</button>
+      `).join("");
+
+      baseGrid.querySelectorAll(".base-btn").forEach((b) => {
+        b.addEventListener("click", () => { draftAvatar.baseId = b.dataset.baseId; syncAvatarCreatorUI(); });
       });
 
       document.getElementById("av-height")?.addEventListener("input", (e) => { draftAvatar.heightPct = Number(e.target.value); syncAvatarCreatorUI(); });
       document.getElementById("av-width")?.addEventListener("input", (e) => { draftAvatar.widthPct = Number(e.target.value); syncAvatarCreatorUI(); });
-      document.getElementById("av-hue")?.addEventListener("input", (e) => { draftAvatar.hueDeg = Number(e.target.value); syncAvatarCreatorUI(); });
-      document.getElementById("av-bright")?.addEventListener("input", (e) => { draftAvatar.brightnessPct = Number(e.target.value); syncAvatarCreatorUI(); });
 
       const close = () => { modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true"); };
       document.getElementById("close-avatar-modal-btn")?.addEventListener("click", close);
@@ -1925,7 +1971,7 @@
       modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
 
       document.getElementById("save-avatar-btn")?.addEventListener("click", () => {
-        appState.avatar = { ...draftAvatar };
+        appState.avatar = { ...draftAvatar, equipped: { ...draftAvatar.equipped } };
         saveState(appState);
         close();
         renderSocial();
@@ -2924,6 +2970,57 @@
       renderAll();
     }
 
+    function handleGearAction(gearId) {
+      const item = STORE_GEAR.find((g) => g.id === gearId);
+      if (!item) return;
+
+      if (!appState.unlockedGear.includes(gearId)) {
+        if (appState.totalPoints < item.price) return;
+        appState.totalSpent = roundPts(appState.totalSpent + item.price);
+        appState.storePurchases = (appState.storePurchases || 0) + 1;
+        appState.unlockedGear.push(gearId);
+        appState.avatar.equipped[item.slot] = item.file;
+        recalculateTotalPoints();
+        saveState(appState);
+        showStoreToast(`Bought & equipped ${item.name} for ${item.price} pts!`);
+        renderAll();
+        return;
+      }
+
+      const isEquipped = appState.avatar.equipped[item.slot] === item.file;
+      appState.avatar.equipped[item.slot] = isEquipped ? null : item.file;
+      saveState(appState);
+      showStoreToast(isEquipped ? `Unequipped ${item.name}.` : `Equipped ${item.name}!`);
+      renderAll();
+    }
+
+    function renderStoreGear() {
+      const gearGrid = document.getElementById("store-gear-grid");
+      if (!gearGrid) return;
+      gearGrid.innerHTML = STORE_GEAR.map((g) => {
+        const owned = appState.unlockedGear.includes(g.id);
+        const equipped = appState.avatar.equipped[g.slot] === g.file;
+        const btnHtml = equipped
+          ? `<button type="button" class="buy-btn equip" data-gear-id="${g.id}">Unequip</button>`
+          : owned
+          ? `<button type="button" class="buy-btn equip" data-gear-id="${g.id}">Equip</button>`
+          : `<button type="button" class="buy-btn" data-gear-id="${g.id}" ${appState.totalPoints < g.price ? "disabled" : ""}>Buy · ${g.price} pts</button>`;
+        return `
+          <div class="store-card">
+            <div>
+              <div class="store-card-top"><span class="store-icon">${g.icon}</span><span class="store-badge">${equipped ? "EQUIPPED" : owned ? "OWNED" : `${g.price} PTS`}</span></div>
+              <h3>${g.name}</h3>
+              <p>${g.desc}</p>
+            </div>
+            ${btnHtml}
+          </div>`;
+      }).join("");
+
+      gearGrid.querySelectorAll("[data-gear-id]").forEach((btn) => {
+        btn.addEventListener("click", () => handleGearAction(btn.dataset.gearId));
+      });
+    }
+
     function handleThemeAction(themeId) {
       const theme = STORE_THEMES.find((t) => t.id === themeId);
       if (!theme) return;
@@ -2985,6 +3082,8 @@
         document.getElementById("buy-freeze-btn")?.addEventListener("click", purchaseStreakFreeze);
         document.getElementById("buy-mult-btn")?.addEventListener("click", purchaseMultiplier);
       }
+
+      renderStoreGear();
 
       const themesGrid = document.getElementById("store-themes-grid");
       if (themesGrid) {
