@@ -103,57 +103,70 @@
       --text-muted: #e2b89b;
     }
 
-    /* SUMMER (100 pts) */
+    /* SUMMER (100 pts) — Lighter Coastal Blue & Teal */
     body.theme-summer {
-      --bg-deep: #06303d;
-      --bg-mid: #0a586b;
-      --bg-teal: #14919b;
-      --glass-bg: rgba(8, 52, 64, 0.72);
-      --glass-bg-inner: rgba(5, 36, 46, 0.66);
-      --glass-border: rgba(253, 224, 71, 0.36);
+      --bg-deep: #0d6e8a;
+      --bg-mid: #169ab8;
+      --bg-teal: #29c2d1;
+      --glass-bg: rgba(10, 74, 94, 0.7);
+      --glass-bg-inner: rgba(8, 56, 72, 0.64);
+      --glass-border: rgba(253, 224, 71, 0.42);
       --pillar-spiritual: #fde047;
-      --text-main: #f0fdfa;
-      --text-muted: #a6e3e0;
+      --text-main: #f4fffe;
+      --text-muted: #c2f0ee;
     }
 
-    /* SPRING (100 pts) */
+    /* SPRING (100 pts) — Light White, Blossom Pink & Fresh Green */
     body.theme-spring {
-      --bg-deep: #0e241b;
-      --bg-mid: #1a4030;
-      --bg-teal: #2e664d;
-      --glass-bg: rgba(18, 44, 34, 0.74);
-      --glass-bg-inner: rgba(12, 30, 22, 0.68);
-      --glass-border: rgba(249, 168, 212, 0.38);
-      --pillar-spiritual: #f9a8d4;
-      --text-main: #f2fbf6;
-      --text-muted: #a7d1bc;
+      --bg-deep: #ffffff;
+      --bg-mid: #f2fbf4;
+      --bg-teal: #fcebf2;
+      --glass-bg: rgba(255, 255, 255, 0.88);
+      --glass-bg-inner: rgba(244, 252, 246, 0.88);
+      --glass-border: rgba(236, 138, 176, 0.42);
+      --pillar-spiritual: #d65a8a;
+      --text-main: #233829;
+      --text-muted: #52735c;
+      --pos-bg: rgba(22, 163, 74, 0.14);
+      --pos-border: rgba(22, 163, 74, 0.45);
+      --neg-bg: rgba(225, 29, 72, 0.1);
+      --neg-border: rgba(225, 29, 72, 0.4);
     }
+    body.theme-spring .bg-refractions {
+      background:
+        linear-gradient(112deg, transparent 42%, rgba(249, 168, 212, 0.25) 42%, rgba(134, 239, 172, 0.18) 68%, transparent 68%),
+        linear-gradient(128deg, transparent 58%, rgba(134, 239, 172, 0.22) 58%, transparent 86%);
+    }
+    body.theme-spring .date-input { color-scheme: light; background: rgba(255, 255, 255, 0.96); }
+    body.theme-spring .log-input,
+    body.theme-spring .form-group input,
+    body.theme-spring .form-group select { background: rgba(255, 255, 255, 0.96); color: var(--text-main); }
+    body.theme-spring .modal-card { background: #fbfef9; }
+    body.theme-spring .award-spot .spot-label { color: #233829; text-shadow: 0 1px 4px rgba(255, 255, 255, 0.95); }
 
-    /* SUNRISE GRADIENT (100 pts) */
+    /* SUNRISE GRADIENT (100 pts) — Warm Yellow to Soft Red */
     body.theme-sunrise {
-      --bg-deep: #2b163d;
-      --bg-mid: #9c3b5c;
-      --bg-teal: #f29d52;
-      --glass-bg: rgba(48, 22, 48, 0.74);
-      --glass-bg-inner: rgba(32, 14, 34, 0.66);
-      --glass-border: rgba(253, 186, 116, 0.4);
-      --pillar-spiritual: #fdba74;
-      --text-main: #fff8f0;
-      --text-muted: #f2c9b3;
+      --bg-deep: #ffe082;
+      --bg-mid: #ff8a65;
+      --bg-teal: #e53935;
+      --glass-bg: rgba(255, 248, 236, 0.86);
+      --glass-bg-inner: rgba(255, 238, 220, 0.84);
+      --glass-border: rgba(229, 57, 53, 0.34);
+      --pillar-spiritual: #c62828;
+      --text-main: #3e1f14;
+      --text-muted: #7a4232;
+      --pos-bg: rgba(0, 168, 72, 0.14);
+      --pos-border: rgba(0, 168, 72, 0.45);
+      --neg-bg: rgba(198, 40, 40, 0.12);
+      --neg-border: rgba(198, 40, 40, 0.42);
     }
-
-    /* RAIN / STORM (100 pts) */
-    body.theme-storm {
-      --bg-deep: #11161d;
-      --bg-mid: #1f2833;
-      --bg-teal: #344454;
-      --glass-bg: rgba(20, 26, 34, 0.8);
-      --glass-bg-inner: rgba(12, 16, 22, 0.74);
-      --glass-border: rgba(125, 211, 252, 0.28);
-      --pillar-spiritual: #7dd3fc;
-      --text-main: #e6edf3;
-      --text-muted: #8b9bb0;
-    }
+    body.theme-sunrise .bg-refractions { opacity: 0.22; }
+    body.theme-sunrise .date-input { color-scheme: light; background: rgba(255, 250, 242, 0.95); }
+    body.theme-sunrise .log-input,
+    body.theme-sunrise .form-group input,
+    body.theme-sunrise .form-group select { background: rgba(255, 250, 242, 0.95); color: var(--text-main); }
+    body.theme-sunrise .modal-card { background: #fff5ea; }
+    body.theme-sunrise .award-spot .spot-label { color: #3e1f14; text-shadow: 0 1px 4px rgba(255, 248, 236, 0.95); }
 
     /* DUSK (100 pts) */
     body.theme-dusk {
@@ -1066,10 +1079,9 @@
       { id: "daylight", name: "Daylight",         icon: "☀️", price: 0,   desc: "Free warm ivory light base with beige card outlines." },
       { id: "winter",   name: "Winter",           icon: "❄️", price: 100, desc: "Crisp sky winter blue with frosty white and gray glass." },
       { id: "fall",     name: "Fall",             icon: "🍂", price: 100, desc: "Warm espresso, rust, and glowing autumn amber." },
-      { id: "summer",   name: "Summer",           icon: "🏖️", price: 100, desc: "Bright ocean teal with warm coastal sunshine gold." },
-      { id: "spring",   name: "Spring",           icon: "🌸", price: 100, desc: "Fresh botanical sage with soft cherry-blossom accents." },
-      { id: "sunrise",  name: "Sunrise Gradient", icon: "🌅", price: 100, desc: "Deep plum melting into coral rose and golden dawn." },
-      { id: "storm",    name: "Rain / Storm",     icon: "⛈️", price: 100, desc: "Moody charcoal slate with electric rain-blue trim." },
+      { id: "summer",   name: "Summer",           icon: "🏖️", price: 100, desc: "Light coastal blue and bright ocean teal with sunshine gold." },
+      { id: "spring",   name: "Spring",           icon: "🌸", price: 100, desc: "Bright white canvas with soft blossom pink and fresh green." },
+      { id: "sunrise",  name: "Sunrise Gradient", icon: "🌅", price: 100, desc: "Warm glowing yellow melting into coral orange and soft red." },
       { id: "dusk",     name: "Dusk",             icon: "🌆", price: 100, desc: "Twilight indigo, deep violet, and magenta horizon." }
     ];
 
