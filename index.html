@@ -710,6 +710,12 @@
       border: 1px solid #ffd97d; box-shadow: 0 0 10px rgba(245, 185, 66, 0.75);
       pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
     }
+    .flying-coin.bonus-coin {
+      width: 19px; height: 19px;
+      background: radial-gradient(circle at 35% 35%, #ffffff 0%, #ffe066 40%, #f59e0b 100%);
+      border: 1.5px solid #fff3b0;
+      box-shadow: 0 0 16px rgba(255, 215, 0, 0.95);
+    }
     @keyframes counter-pop { 0% { transform: scale(1); } 50% { transform: scale(1.16); filter: brightness(1.3); } 100% { transform: scale(1); } }
     .ticker-pop { animation: counter-pop 0.18s ease-out; }
 
@@ -726,7 +732,7 @@
     <div class="preview-banner" id="preview-banner">
       <span class="preview-banner-text" id="preview-banner-text">Previewing Theme</span>
       <div class="preview-banner-actions">
-        <button type="button" class="buy-btn" id="preview-buy-btn" style="width:auto;padding:7px 14px;">Get Free</button>
+        <button type="button" class="buy-btn" id="preview-buy-btn" style="width:auto;padding:7px 14px;">Buy · 100 pts</button>
         <button type="button" class="preview-btn" id="preview-exit-btn" style="padding:7px 14px;">Exit Preview</button>
       </div>
     </div>
@@ -740,7 +746,7 @@
         <div class="status-tickers">
           <div class="ticker-pill ticker-highlight">
             <span class="ticker-label">TOTAL POINTS</span>
-            <span class="ticker-value" id="total-points">0</span>
+            <span class="ticker-value" id="total-points">0.00</span>
           </div>
           <div class="ticker-pill">
             <span class="ticker-label">HABIT SLOTS</span>
@@ -839,7 +845,7 @@
               </div>
               <div class="ticker-pill">
                 <span class="ticker-label">FREEZES</span>
-                <span class="ticker-value" id="ach-freezes">0</span>
+                <span class="ticker-value" id="ach-freezes">0 / 3</span>
               </div>
             </div>
           </div>
@@ -852,20 +858,20 @@
           <div class="store-header-bar">
             <div>
               <h2>STORE &amp; UPGRADES</h2>
-              <p class="placeholder-text">Everything is currently free except Habit Slots. Click <strong>Preview</strong> to test any theme before unlocking.</p>
+              <p class="placeholder-text">Spend your earned points on extra habit slots, boosts, themes, and dashboard companions. Click <strong>Preview</strong> to test any theme before buying.</p>
             </div>
             <div class="store-wallet">
               <div class="ticker-pill ticker-highlight">
                 <span class="ticker-label">BALANCE</span>
-                <span class="ticker-value" id="store-balance">0 pts</span>
+                <span class="ticker-value" id="store-balance">0.00 pts</span>
               </div>
               <div class="ticker-pill">
                 <span class="ticker-label">FREEZES</span>
-                <span class="ticker-value" id="store-freezes">0</span>
+                <span class="ticker-value" id="store-freezes">0 / 3</span>
               </div>
               <div class="ticker-pill">
                 <span class="ticker-label">MULTIPLIERS</span>
-                <span class="ticker-value" id="store-multipliers">0</span>
+                <span class="ticker-value" id="store-multipliers">0 / 10</span>
               </div>
             </div>
           </div>
@@ -961,7 +967,7 @@
       <form id="habit-form" class="modal-form">
         <div class="form-group">
           <label for="habit-name">Habit Name</label>
-          <input type="text" id="habit-name" placeholder="e.g. Pray" required />
+          <input type="text" id="habit-name" placeholder="e.g. Run" required />
         </div>
         <div class="form-row">
           <div class="form-group">
@@ -988,11 +994,11 @@
         <div class="form-row">
           <div class="form-group">
             <label for="habit-unit">Tracking By</label>
-            <input type="text" id="habit-unit" placeholder="e.g. times, minutes, oz" required />
+            <input type="text" id="habit-unit" placeholder="e.g. miles, minutes, oz" required />
           </div>
           <div class="form-group">
             <label for="habit-goal">Goal to Reach</label>
-            <input type="number" id="habit-goal" min="1" step="any" placeholder="e.g. 64" required />
+            <input type="number" id="habit-goal" min="1" step="any" placeholder="e.g. 10" required />
           </div>
         </div>
         <div class="sliders-box">
@@ -1018,8 +1024,8 @@
             <input type="range" id="slider-importance" min="1" max="5" value="3" />
           </div>
           <div class="weight-summary">
-            <span>Weight / Points Awarded:</span>
-            <strong id="weight-total">9 pts</strong>
+            <span>Weight / Base Points (+5.00 bonus at 100%):</span>
+            <strong id="weight-total">9.00 pts</strong>
           </div>
         </div>
         <div class="modal-actions">
@@ -1048,6 +1054,20 @@
   </div>
 
   <script>
+    const GOAL_BONUS_PTS = 5;
+    const FREEZE_PRICE = 40;
+    const FREEZE_MAX = 3;
+    const MULTIPLIER_PRICE = 75;
+    const MULTIPLIER_MAX = 10;
+
+    function roundPts(n) {
+      return Math.round((Number(n) || 0) * 100) / 100;
+    }
+
+    function fmtPts(n) {
+      return roundPts(n).toFixed(2);
+    }
+
     function createDefaultState() {
       return {
         totalPoints: 0,
@@ -1084,23 +1104,23 @@
     ];
 
     const STORE_THEMES = [
-      { id: "midnight", name: "Midnight",         icon: "🌙", price: 0, desc: "Default deep midnight navy terminal." },
-      { id: "daylight", name: "Daylight",         icon: "☀️", price: 0, desc: "Free warm ivory light base with beige card outlines." },
-      { id: "winter",   name: "Winter",           icon: "❄️", price: 0, desc: "Crisp sky winter blue with frosty white and gray glass." },
-      { id: "fall",     name: "Fall",             icon: "🍂", price: 0, desc: "Warm espresso, rust, and glowing autumn amber." },
-      { id: "summer",   name: "Summer",           icon: "🏖️", price: 0, desc: "Light coastal blue and bright ocean teal with sunshine gold." },
-      { id: "spring",   name: "Spring",           icon: "🌸", price: 0, desc: "Very soft pastel green melting into very soft pastel pink." },
-      { id: "sunrise",  name: "Sunrise Gradient", icon: "🌅", price: 0, desc: "Warm glowing yellow melting into coral orange and soft red." },
-      { id: "dusk",     name: "Dusk",             icon: "🌆", price: 0, desc: "Twilight indigo, deep violet, and magenta horizon." }
+      { id: "midnight", name: "Midnight",         icon: "🌙", price: 0,   desc: "Default deep midnight navy terminal." },
+      { id: "daylight", name: "Daylight",         icon: "☀️", price: 0,   desc: "Free warm ivory light base with beige card outlines." },
+      { id: "winter",   name: "Winter",           icon: "❄️", price: 100, desc: "Crisp sky winter blue with frosty white and gray glass." },
+      { id: "fall",     name: "Fall",             icon: "🍂", price: 100, desc: "Warm espresso, rust, and glowing autumn amber." },
+      { id: "summer",   name: "Summer",           icon: "🏖️", price: 100, desc: "Light coastal blue and bright ocean teal with sunshine gold." },
+      { id: "spring",   name: "Spring",           icon: "🌸", price: 100, desc: "Very soft pastel green melting into very soft pastel pink." },
+      { id: "sunrise",  name: "Sunrise Gradient", icon: "🌅", price: 100, desc: "Warm glowing yellow melting into coral orange and soft red." },
+      { id: "dusk",     name: "Dusk",             icon: "🌆", price: 100, desc: "Twilight indigo, deep violet, and magenta horizon." }
     ];
 
     const STORE_COSMETICS = [
-      { id: "none",     name: "None",           icon: "▫️", price: 0, desc: "Leave the bottom-right dashboard space open." },
-      { id: "snowman",  name: "Snowman",        icon: "⛄", price: 0, desc: "A cheerful little snowman that hangs out on your dashboard." },
-      { id: "turkey",   name: "Turkey",         icon: "🦃", price: 0, desc: "A festive turkey companion chilling on your dashboard." },
-      { id: "cat",      name: "Black Cat",      icon: "🐈‍⬛", price: 0, desc: "A sleek black cat lounging directly on the background." },
-      { id: "bush",     name: "Flower Bush",    icon: "🌺", price: 0, desc: "A blooming flower bush adding a fresh pop of color." },
-      { id: "umbrella", name: "Beach Umbrella", icon: "🏖️", price: 0, desc: "A sunny beach umbrella for coastal dashboard vibes." }
+      { id: "none",     name: "None",           icon: "▫️", price: 0,  desc: "Leave the bottom-right dashboard space open." },
+      { id: "snowman",  name: "Snowman",        icon: "⛄", price: 50, desc: "A cheerful little snowman that hangs out on your dashboard." },
+      { id: "turkey",   name: "Turkey",         icon: "🦃", price: 50, desc: "A festive turkey companion chilling on your dashboard." },
+      { id: "cat",      name: "Black Cat",      icon: "🐈‍⬛", price: 50, desc: "A sleek black cat lounging directly on the background." },
+      { id: "bush",     name: "Flower Bush",    icon: "🌺", price: 50, desc: "A blooming flower bush adding a fresh pop of color." },
+      { id: "umbrella", name: "Beach Umbrella", icon: "🏖️", price: 50, desc: "A sunny beach umbrella for coastal dashboard vibes." }
     ];
 
     function getTierIndexByValue(val, thresholds) {
@@ -1204,11 +1224,11 @@
           unlockedCosmetics: [...new Set(unlockedCosm)],
           activeCosmetic: activeCosm,
           inventory: {
-            streakFreezes: Number(parsed.inventory?.streakFreezes) || 0,
-            pointMultipliers: Number(parsed.inventory?.pointMultipliers) || 0
+            streakFreezes: Math.min(FREEZE_MAX, Number(parsed.inventory?.streakFreezes) || 0),
+            pointMultipliers: Math.min(MULTIPLIER_MAX, Number(parsed.inventory?.pointMultipliers) || 0)
           },
-          totalSpent: Number(parsed.totalSpent) || 0,
-          bonusPointsEarned: Number(parsed.bonusPointsEarned) || 0,
+          totalSpent: roundPts(parsed.totalSpent),
+          bonusPointsEarned: roundPts(parsed.bonusPointsEarned),
           storePurchases: Number(parsed.storePurchases) || 0,
           multipliersUsed: Number(parsed.multipliersUsed) || 0,
           maxHabitSlots: Math.max(1, Number(parsed.maxHabitSlots) || 1),
@@ -1276,30 +1296,34 @@
       return dateKey >= startKey;
     }
 
+    // Proportional money-style points (2 decimals, capped at 100% base) + 5.00 completion bonus at goal
     function getHabitPointsForDay(habit, value) {
-      if (value >= habit.goal) return Number(habit.points) || 0;
-      return 0;
+      if (!habit || habit.goal <= 0 || value <= 0) return 0;
+      const ratio = Math.min(1, value / habit.goal);
+      const basePts = roundPts((Number(habit.points) || 0) * ratio);
+      const bonus = value >= habit.goal ? GOAL_BONUS_PTS : 0;
+      return roundPts(basePts + bonus);
     }
 
     function getLifetimeEarnedPoints() {
-      let earned = appState.bonusPointsEarned || 0;
+      let earned = roundPts(appState.bonusPointsEarned);
       Object.keys(appState.dailyLogs).forEach((dateKey) => {
         appState.habits.forEach((habit) => {
           const pts = getHabitPointsForDay(habit, getHabitValue(dateKey, habit.id));
-          if (pts > 0) earned += pts;
+          if (pts > 0) earned = roundPts(earned + pts);
         });
       });
       return earned;
     }
 
     function recalculateTotalPoints() {
-      let earned = appState.bonusPointsEarned || 0;
+      let earned = roundPts(appState.bonusPointsEarned);
       Object.keys(appState.dailyLogs).forEach((dateKey) => {
         appState.habits.forEach((habit) => {
-          earned += getHabitPointsForDay(habit, getHabitValue(dateKey, habit.id));
+          earned = roundPts(earned + getHabitPointsForDay(habit, getHabitValue(dateKey, habit.id)));
         });
       });
-      appState.totalPoints = Math.max(0, earned - (appState.totalSpent || 0));
+      appState.totalPoints = Math.max(0, roundPts(earned - roundPts(appState.totalSpent)));
     }
 
     function computeHabitStats(habit) {
@@ -1323,7 +1347,7 @@
           if (dt < startDate) startDate = dt;
           if (!lastLoggedKey || dateKey > lastLoggedKey) lastLoggedKey = dateKey;
           totalLoggedSum += val;
-          totalPoints += getHabitPointsForDay(habit, val);
+          totalPoints = roundPts(totalPoints + getHabitPointsForDay(habit, val));
         }
       });
 
@@ -1525,7 +1549,7 @@
         makeItem("The All-Rounder", "🌐", arIdx, "See habit streaks", arNext ? `${arNext.streak}-day streak across ${arNext.habits} habits` : ""),
         makeItem("Shadow Slayer", "🛡️", shIdx, `${shadowBest} days`, `${shadowThresholds[shIdx + 1] || 365}-day streak checking in clean on a negative habit`),
         makeItem("The Perfectionist", "💯", pfIdx, `${perfBest} days`, `${perfThresholds[pfIdx + 1] || 365} consecutive days at 100%+ overall goal`),
-        makeItem("Point Tycoon", "💰", ptIdx, `${lifetimePts} lifetime pts`, `${ptThresholds[ptIdx + 1] || 25000} lifetime points earned`),
+        makeItem("Point Tycoon", "💰", ptIdx, `${fmtPts(lifetimePts)} lifetime pts`, `${ptThresholds[ptIdx + 1] || 25000} lifetime points earned`),
         makeItem("The Overachiever", "🚀", ovIdx, `${overDays} days`, `${overThresholds[ovIdx + 1] || 250} days hitting 150%+ on a habit`),
         makeItem("Comeback Kid", "🔁", cbIdx, `${comebackCount} comeback${comebackCount === 1 ? "" : "s"}`, `${cbThresholds[cbIdx + 1] || 20} habit comebacks (7d streak after a miss)`),
         makeItem("The Collector", "🛍️", colIdx, `${purchases} purchase${purchases === 1 ? "" : "s"}`, `${colThresholds[colIdx + 1] || 40} total Store purchases`),
@@ -1604,7 +1628,7 @@
       const totalDaysEl = document.getElementById("ach-total-days");
       const freezesEl = document.getElementById("ach-freezes");
       if (totalDaysEl) totalDaysEl.textContent = totalDaysCompleted;
-      if (freezesEl) freezesEl.textContent = appState.inventory.streakFreezes;
+      if (freezesEl) freezesEl.textContent = `${appState.inventory.streakFreezes} / ${FREEZE_MAX}`;
 
       const tooltipData = [];
       const spotsHtml = [];
@@ -1715,7 +1739,7 @@
           <div class="popover-stat"><div class="popover-stat-label">Current Streak</div><div class="popover-stat-val pos">${stats.currentStreak} day${stats.currentStreak === 1 ? "" : "s"}</div></div>
           <div class="popover-stat"><div class="popover-stat-label">Best Streak</div><div class="popover-stat-val">${stats.bestStreak} day${stats.bestStreak === 1 ? "" : "s"}</div></div>
           <div class="popover-stat"><div class="popover-stat-label">Completion Rate</div><div class="popover-stat-val">${stats.completionPct}% <small style="color:#93b0c9;font-weight:400;">(${stats.daysMet}/${stats.totalDays})</small></div></div>
-          <div class="popover-stat"><div class="popover-stat-label">Total Points</div><div class="popover-stat-val ${ptsClass}">${ptsSign}${stats.totalPoints} pts</div></div>
+          <div class="popover-stat"><div class="popover-stat-label">Total Points</div><div class="popover-stat-val ${ptsClass}">${ptsSign}${fmtPts(stats.totalPoints)} pts</div></div>
           <div class="popover-stat" style="grid-column: span 2;"><div class="popover-stat-label">Daily Average Logged</div><div class="popover-stat-val">${stats.dailyAvg} ${habit.unit} / day <small style="color:#93b0c9;font-weight:400;">(goal: ${habit.goal})</small></div></div>
         </div>
         <div class="popover-week"><span class="popover-week-label">Last 7 Days</span><div class="popover-dots">${dotsHtml}</div></div>
@@ -1771,27 +1795,30 @@
       requestAnimationFrame(frame);
     }
 
-    function launchCoinBurst(startRect, pointsEarned) {
+    function launchCoinBurst(startRect, pointsEarned, includeBonusCoins = false) {
       const targetEl = document.getElementById("total-points");
       if (!startRect || !targetEl || pointsEarned <= 0) return;
       const pillEl = targetEl.closest(".ticker-pill");
       const endRect = targetEl.getBoundingClientRect();
       const startX = startRect.left + startRect.width / 2, startY = startRect.top + startRect.height / 2;
       const endX = endRect.left + endRect.width / 2, endY = endRect.top + endRect.height / 2;
-      const coinCount = Math.min(12, Math.max(4, Math.round(pointsEarned / 2)));
-      const startDisplayTotal = Math.max(0, appState.totalPoints - pointsEarned);
+      const coinCount = includeBonusCoins
+        ? Math.min(12, Math.max(8, Math.round(pointsEarned / 1.5)))
+        : Math.min(6, Math.max(2, Math.round(pointsEarned / 2)));
+      const startDisplayTotal = Math.max(0, roundPts(appState.totalPoints - pointsEarned));
       let landedCount = 0;
-      targetEl.textContent = startDisplayTotal;
+      targetEl.textContent = fmtPts(startDisplayTotal);
 
       for (let i = 0; i < coinCount; i++) {
         const coin = document.createElement("div");
-        coin.className = "flying-coin";
+        const isBonusCoin = includeBonusCoins && i >= coinCount - 3;
+        coin.className = isBonusCoin ? "flying-coin bonus-coin" : "flying-coin";
         coin.style.left = `${startX}px`;
         coin.style.top = `${startY}px`;
         document.body.appendChild(coin);
 
         const angle = (Math.PI * 2 * i) / coinCount + (Math.random() - 0.5) * 0.5;
-        const radius = 38 + Math.random() * 44;
+        const radius = (isBonusCoin ? 52 : 36) + Math.random() * 44;
         const midX = startX + Math.cos(angle) * radius;
         const midY = startY + Math.sin(angle) * radius;
         const delay = i * 35;
@@ -1814,20 +1841,24 @@
           flyAnim.onfinish = () => {
             coin.remove();
             landedCount += 1;
-            targetEl.textContent = Math.round(startDisplayTotal + pointsEarned * (landedCount / coinCount));
+            const currentRoll = landedCount === coinCount
+              ? appState.totalPoints
+              : roundPts(startDisplayTotal + pointsEarned * (landedCount / coinCount));
+            targetEl.textContent = fmtPts(currentRoll);
             if (pillEl) { pillEl.classList.remove("ticker-pop"); void pillEl.offsetWidth; pillEl.classList.add("ticker-pop"); }
           };
         };
       }
     }
 
-    function openCelebrationModal(habitName, pointsEarned, isNegative) {
+    function openCelebrationModal(habitName, baseGained, isNegative) {
       const modal = document.getElementById("celebration-modal");
       const textEl = document.getElementById("celebration-text");
       if (!modal || !textEl) return;
+      const basePart = baseGained > 0 ? `+${fmtPts(baseGained)} pts + ` : "";
       textEl.textContent = isNegative
-        ? `Good job! You stayed clean on "${habitName}" today and earned +${pointsEarned} pts!`
-        : `Good job! You completed your "${habitName}" goal today and earned +${pointsEarned} pts!`;
+        ? `Good job! You stayed clean on "${habitName}" today — ${basePart}+${fmtPts(GOAL_BONUS_PTS)} Goal Bonus!`
+        : `Good job! You completed "${habitName}" today — ${basePart}+${fmtPts(GOAL_BONUS_PTS)} Goal Bonus!`;
       modal.classList.add("open");
       modal.setAttribute("aria-hidden", "false");
     }
@@ -1844,8 +1875,11 @@
       const prevDayPct = getDayPercent(dateKey);
       const prevVal = getHabitValue(dateKey, habitId);
       const prevPts = getHabitPointsForDay(habit, prevVal);
+      const prevMet = prevVal >= habit.goal;
+
       const cleanVal = Math.max(0, Number(Number(rawValue || 0).toFixed(2)));
       const newPts = getHabitPointsForDay(habit, cleanVal);
+      const newMet = cleanVal >= habit.goal;
 
       if (dateKey < getTodayKey() && cleanVal > 0 && !appState.backloggedDays.includes(dateKey)) appState.backloggedDays.push(dateKey);
       if (!appState.dailyLogs[dateKey]) appState.dailyLogs[dateKey] = {};
@@ -1856,12 +1890,14 @@
         appState.dailyLogs[dateKey][habitId] = cleanVal;
       }
 
+      let multBonus = 0;
       let bonusMsg = "";
-      if (prevPts === 0 && newPts > 0 && appState.inventory.pointMultipliers > 0) {
+      if (!prevMet && newMet && appState.inventory.pointMultipliers > 0) {
         appState.inventory.pointMultipliers -= 1;
         appState.multipliersUsed = (appState.multipliersUsed || 0) + 1;
-        appState.bonusPointsEarned = (appState.bonusPointsEarned || 0) + newPts;
-        bonusMsg = ` (2× Multiplier used: +${newPts} bonus pts!)`;
+        multBonus = roundPts(newPts);
+        appState.bonusPointsEarned = roundPts(appState.bonusPointsEarned + multBonus);
+        bonusMsg = ` (2× Multiplier used: +${fmtPts(multBonus)} bonus pts!)`;
       }
 
       recalculateTotalPoints();
@@ -1879,16 +1915,27 @@
 
       const newDayPct = getDayPercent(dateKey);
       const pct = habit.goal > 0 ? Math.round((cleanVal / habit.goal) * 100) : 0;
-      const alertEl = document.getElementById("daily-alert-text");
-      if (alertEl) alertEl.textContent = `Saved ${formatShortDate(dateKey)}: "${habit.name}" set to ${cleanVal} ${habit.unit} (${pct}%).${bonusMsg}`;
+      const pointsGained = roundPts(Math.max(0, newPts - prevPts) + multBonus);
+      const justCompletedGoal = !prevMet && newMet;
 
-      const pointsGained = Math.max(0, newPts - prevPts) + (bonusMsg ? newPts : 0);
+      const alertEl = document.getElementById("daily-alert-text");
+      if (alertEl) {
+        if (justCompletedGoal) {
+          alertEl.textContent = `Goal completed for ${formatShortDate(dateKey)}! "${habit.name}" earned +${fmtPts(pointsGained)} pts (includes +${fmtPts(GOAL_BONUS_PTS)} bonus).${bonusMsg}`;
+        } else if (pointsGained > 0) {
+          alertEl.textContent = `Saved! +${fmtPts(pointsGained)} pts earned on "${habit.name}" (${pct}% complete).`;
+        } else {
+          alertEl.textContent = `Saved ${formatShortDate(dateKey)}: "${habit.name}" set to ${cleanVal} ${habit.unit} (${pct}%).`;
+        }
+      }
+
       renderAll();
-      if (pointsGained > 0 && startRect) launchCoinBurst(startRect, pointsGained);
+      if (pointsGained > 0 && startRect) launchCoinBurst(startRect, pointsGained, justCompletedGoal);
       if (prevVal !== cleanVal) animateChartGrowth(dateKey, habitId, prevVal, cleanVal, prevDayPct, newDayPct);
 
-      if (triggerCelebration && prevPts === 0 && newPts > 0) {
-        openCelebrationModal(habit.name, pointsGained, habit.polarity === "negative");
+      if (triggerCelebration && justCompletedGoal) {
+        const baseGainedOnly = Math.max(0, roundPts(pointsGained - GOAL_BONUS_PTS));
+        openCelebrationModal(habit.name, baseGainedOnly, habit.polarity === "negative");
       } else if (triggerCelebration && pendingMedalQueue.length > 0) {
         showNextMedalModal();
       }
@@ -1915,7 +1962,7 @@
         habit.polarity === "negative"
           ? `Hold to confirm you stayed clean on ${formatShortDate(selectedDate)}`
           : `Logging for ${formatShortDate(selectedDate)}`;
-      document.getElementById("log-modal-goal-label").textContent = `Goal: ${habit.goal} ${habit.unit}`;
+      document.getElementById("log-modal-goal-label").textContent = `Goal: ${habit.goal} ${habit.unit} (+5.00 bonus)`;
       document.getElementById("log-manual-range").max = habit.goal;
       document.getElementById("hold-fill-btn").textContent =
         habit.polarity === "negative" ? "HOLD TO MARK CLEAN" : "HOLD TO FILL";
@@ -2026,21 +2073,34 @@
     function purchaseHabitSlot() {
       const cost = getNextSlotCost(appState.maxHabitSlots);
       if (appState.totalPoints < cost) return;
-      appState.totalSpent += cost; appState.storePurchases = (appState.storePurchases || 0) + 1;
-      appState.maxHabitSlots += 1; recalculateTotalPoints(); saveState(appState);
-      showStoreToast(`Unlocked Habit Slot #${appState.maxHabitSlots} for ${cost} pts!`); renderAll();
+      appState.totalSpent = roundPts(appState.totalSpent + cost);
+      appState.storePurchases = (appState.storePurchases || 0) + 1;
+      appState.maxHabitSlots += 1;
+      recalculateTotalPoints(); saveState(appState);
+      showStoreToast(`Unlocked Habit Slot #${appState.maxHabitSlots} for ${cost} pts!`);
+      renderAll();
     }
 
     function purchaseStreakFreeze() {
+      if (appState.inventory.streakFreezes >= FREEZE_MAX) return;
+      if (appState.totalPoints < FREEZE_PRICE) return;
+      appState.totalSpent = roundPts(appState.totalSpent + FREEZE_PRICE);
       appState.storePurchases = (appState.storePurchases || 0) + 1;
-      appState.inventory.streakFreezes += 1; recalculateTotalPoints(); saveState(appState);
-      showStoreToast(`Claimed 1 Free Streak Freeze!`); renderAll();
+      appState.inventory.streakFreezes += 1;
+      recalculateTotalPoints(); saveState(appState);
+      showStoreToast(`Bought 1 Streak Freeze (${appState.inventory.streakFreezes}/${FREEZE_MAX}) for ${FREEZE_PRICE} pts!`);
+      renderAll();
     }
 
     function purchaseMultiplier() {
+      if (appState.inventory.pointMultipliers >= MULTIPLIER_MAX) return;
+      if (appState.totalPoints < MULTIPLIER_PRICE) return;
+      appState.totalSpent = roundPts(appState.totalSpent + MULTIPLIER_PRICE);
       appState.storePurchases = (appState.storePurchases || 0) + 1;
-      appState.inventory.pointMultipliers += 1; recalculateTotalPoints(); saveState(appState);
-      showStoreToast(`Claimed 1 Free 2× Point Multiplier!`); renderAll();
+      appState.inventory.pointMultipliers += 1;
+      recalculateTotalPoints(); saveState(appState);
+      showStoreToast(`Bought 1 Point Multiplier (${appState.inventory.pointMultipliers}/${MULTIPLIER_MAX}) for ${MULTIPLIER_PRICE} pts!`);
+      renderAll();
     }
 
     function handleThemeAction(themeId) {
@@ -2055,10 +2115,12 @@
       if (appState.totalPoints < theme.price) return;
       previewThemeId = null;
       document.getElementById("preview-banner")?.classList.remove("active");
-      appState.totalSpent += theme.price; appState.storePurchases = (appState.storePurchases || 0) + 1;
+      appState.totalSpent = roundPts(appState.totalSpent + theme.price);
+      appState.storePurchases = (appState.storePurchases || 0) + 1;
       appState.unlockedThemes.push(themeId); appState.activeTheme = themeId;
       applyTheme(themeId); recalculateTotalPoints(); saveState(appState);
-      showStoreToast(`Unlocked & equipped ${theme.name}!`); renderAll();
+      showStoreToast(`Unlocked & equipped ${theme.name} for ${theme.price} pts!`);
+      renderAll();
     }
 
     function handleCosmeticAction(cosmeticId) {
@@ -2066,7 +2128,7 @@
       if (!item) return;
       if (!appState.unlockedCosmetics.includes(cosmeticId)) {
         if (appState.totalPoints < item.price) return;
-        appState.totalSpent += item.price;
+        appState.totalSpent = roundPts(appState.totalSpent + item.price);
         appState.storePurchases = (appState.storePurchases || 0) + 1;
         appState.unlockedCosmetics.push(cosmeticId);
       }
@@ -2082,18 +2144,21 @@
       const balEl = document.getElementById("store-balance");
       const frzEl = document.getElementById("store-freezes");
       const mltEl = document.getElementById("store-multipliers");
-      if (balEl) balEl.textContent = `${appState.totalPoints} pts`;
-      if (frzEl) frzEl.textContent = appState.inventory.streakFreezes;
-      if (mltEl) mltEl.textContent = appState.inventory.pointMultipliers;
+      if (balEl) balEl.textContent = `${fmtPts(appState.totalPoints)} pts`;
+      if (frzEl) frzEl.textContent = `${appState.inventory.streakFreezes} / ${FREEZE_MAX}`;
+      if (mltEl) mltEl.textContent = `${appState.inventory.pointMultipliers} / ${MULTIPLIER_MAX}`;
 
       const slotCost = getNextSlotCost(appState.maxHabitSlots);
       const nextSlotNum = appState.maxHabitSlots + 1;
+      const frzMaxed = appState.inventory.streakFreezes >= FREEZE_MAX;
+      const mltMaxed = appState.inventory.pointMultipliers >= MULTIPLIER_MAX;
+
       const upgradesGrid = document.getElementById("store-upgrades-grid");
       if (upgradesGrid) {
         upgradesGrid.innerHTML = `
           <div class="store-card"><div><div class="store-card-top"><span class="store-icon">➕</span><span class="store-badge">OWNED: ${appState.maxHabitSlots}</span></div><h3>Habit Slot #${nextSlotNum}</h3><p>Unlock an additional habit slot. No maximum cap (2nd: 25, 3rd: 100, 4th: 250, 5th+: 1000).</p></div><button type="button" class="buy-btn" id="buy-slot-btn" ${appState.totalPoints < slotCost ? "disabled" : ""}>Buy · ${slotCost} pts</button></div>
-          <div class="store-card"><div><div class="store-card-top"><span class="store-icon">❄️</span><span class="store-badge">IN BAG: ${appState.inventory.streakFreezes}</span></div><h3>Streak Freeze</h3><p>Protects your daily streak if you miss a day of logging.</p></div><button type="button" class="buy-btn" id="buy-freeze-btn">Get Free</button></div>
-          <div class="store-card"><div><div class="store-card-top"><span class="store-icon">⚡</span><span class="store-badge">IN BAG: ${appState.inventory.pointMultipliers}</span></div><h3>2× Point Multiplier</h3><p>Automatically doubles the points earned on your next completed habit.</p></div><button type="button" class="buy-btn" id="buy-mult-btn">Get Free</button></div>
+          <div class="store-card"><div><div class="store-card-top"><span class="store-icon">❄️</span><span class="store-badge">IN BAG: ${appState.inventory.streakFreezes} / ${FREEZE_MAX}</span></div><h3>Streak Freeze</h3><p>Protects your daily streak if you miss a day of logging (max ${FREEZE_MAX} held).</p></div><button type="button" class="buy-btn" id="buy-freeze-btn" ${(frzMaxed || appState.totalPoints < FREEZE_PRICE) ? "disabled" : ""}>${frzMaxed ? `MAX (${FREEZE_MAX}/${FREEZE_MAX})` : `Buy · ${FREEZE_PRICE} pts`}</button></div>
+          <div class="store-card"><div><div class="store-card-top"><span class="store-icon">⚡</span><span class="store-badge">IN BAG: ${appState.inventory.pointMultipliers} / ${MULTIPLIER_MAX}</span></div><h3>2× Point Multiplier</h3><p>Automatically doubles the points earned on your next completed habit (max ${MULTIPLIER_MAX} held).</p></div><button type="button" class="buy-btn" id="buy-mult-btn" ${(mltMaxed || appState.totalPoints < MULTIPLIER_PRICE) ? "disabled" : ""}>${mltMaxed ? `MAX (${MULTIPLIER_MAX}/${MULTIPLIER_MAX})` : `Buy · ${MULTIPLIER_PRICE} pts`}</button></div>
         `;
         document.getElementById("buy-slot-btn")?.addEventListener("click", purchaseHabitSlot);
         document.getElementById("buy-freeze-btn")?.addEventListener("click", purchaseStreakFreeze);
@@ -2111,9 +2176,9 @@
             ? `<button type="button" class="buy-btn equip" data-theme-id="${t.id}">Equip Theme</button>`
             : `<div class="store-btn-row">
                  <button type="button" class="preview-btn" data-preview-id="${t.id}">Preview</button>
-                 <button type="button" class="buy-btn" data-theme-id="${t.id}" ${appState.totalPoints < t.price ? "disabled" : ""}>${t.price === 0 ? "Get Free" : `Buy · ${t.price} pts`}</button>
+                 <button type="button" class="buy-btn" data-theme-id="${t.id}" ${appState.totalPoints < t.price ? "disabled" : ""}>Buy · ${t.price} pts</button>
                </div>`;
-          return `<div class="store-card"><div><div class="store-card-top"><span class="store-icon">${t.icon}</span><span class="store-badge">${equipped ? "ACTIVE" : owned ? "OWNED" : "FREE"}</span></div><h3>${t.name}</h3><p>${t.desc}</p></div>${btnHtml}</div>`;
+          return `<div class="store-card"><div><div class="store-card-top"><span class="store-icon">${t.icon}</span><span class="store-badge">${equipped ? "ACTIVE" : owned ? "OWNED" : `${t.price} PTS`}</span></div><h3>${t.name}</h3><p>${t.desc}</p></div>${btnHtml}</div>`;
         }).join("");
         themesGrid.querySelectorAll("[data-theme-id]").forEach((btn) => {
           btn.addEventListener("click", () => handleThemeAction(btn.dataset.themeId));
@@ -2132,8 +2197,8 @@
             ? `<button type="button" class="buy-btn equipped" disabled>Equipped</button>`
             : owned
             ? `<button type="button" class="buy-btn equip" data-cosmetic-id="${c.id}">Equip</button>`
-            : `<button type="button" class="buy-btn" data-cosmetic-id="${c.id}">${c.price === 0 ? "Get Free" : `Buy · ${c.price} pts`}</button>`;
-          return `<div class="store-card"><div><div class="store-card-top"><span class="store-icon">${c.icon}</span><span class="store-badge">${equipped ? "ACTIVE" : owned ? "OWNED" : "FREE"}</span></div><h3>${c.name}</h3><p>${c.desc}</p></div>${btnHtml}</div>`;
+            : `<button type="button" class="buy-btn" data-cosmetic-id="${c.id}" ${appState.totalPoints < c.price ? "disabled" : ""}>${c.price === 0 ? "Get Free" : `Buy · ${c.price} pts`}</button>`;
+          return `<div class="store-card"><div><div class="store-card-top"><span class="store-icon">${c.icon}</span><span class="store-badge">${equipped ? "ACTIVE" : owned ? "OWNED" : `${c.price} PTS`}</span></div><h3>${c.name}</h3><p>${c.desc}</p></div>${btnHtml}</div>`;
         }).join("");
         cosmeticsGrid.querySelectorAll("[data-cosmetic-id]").forEach((btn) => {
           btn.addEventListener("click", () => handleCosmeticAction(btn.dataset.cosmeticId));
@@ -2146,7 +2211,7 @@
       const ptsEl = document.getElementById("total-points");
       const slotsEl = document.getElementById("habit-slots");
       const streakEl = document.getElementById("daily-streak");
-      if (ptsEl) ptsEl.textContent = appState.totalPoints;
+      if (ptsEl) ptsEl.textContent = fmtPts(appState.totalPoints);
       if (slotsEl) slotsEl.textContent = `${appState.habits.length} / ${appState.maxHabitSlots}`;
       if (streakEl) {
         const bestActive = appState.habits.reduce((m, h) => Math.max(m, computeHabitStats(h).currentStreak), 0);
@@ -2192,7 +2257,7 @@
           <div class="habit-card-meta">${metaText} (${formatShortDate(selectedDate)})</div>
           <div class="progress-track"><div class="progress-fill ${isNeg ? "neg" : ""}" style="width: ${Math.min(100, truePct)}%;"></div></div>
           <button type="button" class="log-progress-btn ${isNeg ? "neg-btn" : ""}" data-log-id="${habit.id}">Log Progress</button>
-          <div class="habit-card-footer"><span>Weight: ${habit.weight}</span><span class="habit-points-badge">+${habit.points} pts</span></div>
+          <div class="habit-card-footer"><span>Weight: ${habit.weight}</span><span class="habit-points-badge">+${fmtPts(habit.points)} (+5.00 bonus)</span></div>
         `;
         card.addEventListener("mousemove", (e) => {
           if (e.target.closest("button, input, select, .habit-card-actions")) { hideHabitPopover(); return; }
@@ -2419,7 +2484,7 @@
       document.getElementById("val-difficulty").textContent = d;
       document.getElementById("val-time").textContent = t;
       document.getElementById("val-importance").textContent = i;
-      document.getElementById("weight-total").textContent = `${d + t + i} pts`;
+      document.getElementById("weight-total").textContent = `${fmtPts(d + t + i)} pts`;
     }
 
     function openEditHabitModal(habitId) {
