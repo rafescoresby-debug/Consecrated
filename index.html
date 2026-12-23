@@ -31,8 +31,8 @@
       --bg-deep: #fffff0;
       --bg-mid: #f7f3e8;
       --bg-teal: #efe8d8;
-      --glass-bg: rgba(255, 253, 245, 0.92);
-      --glass-bg-inner: rgba(247, 242, 230, 0.88);
+      --glass-bg: rgba(255, 253, 245, 0.96);
+      --glass-bg-inner: rgba(247, 242, 230, 0.9);
       --glass-border: #d8ccb4;
       --text-main: #2d261e;
       --text-muted: #6e6354;
@@ -67,8 +67,8 @@
       --bg-deep: #e8f4fc;
       --bg-mid: #cfe6f7;
       --bg-teal: #dfe8ef;
-      --glass-bg: rgba(255, 255, 255, 0.82);
-      --glass-bg-inner: rgba(235, 244, 251, 0.84);
+      --glass-bg: rgba(255, 255, 255, 0.92);
+      --glass-bg-inner: rgba(235, 244, 251, 0.88);
       --glass-border: rgba(100, 149, 186, 0.35);
       --pillar-spiritual: #2b7bba;
       --text-main: #1e2d3b;
@@ -95,8 +95,8 @@
       --bg-deep: #24120b;
       --bg-mid: #472112;
       --bg-teal: #7c3818;
-      --glass-bg: rgba(46, 22, 12, 0.76);
-      --glass-bg-inner: rgba(30, 14, 8, 0.68);
+      --glass-bg: rgba(46, 22, 12, 0.88);
+      --glass-bg-inner: rgba(30, 14, 8, 0.72);
       --glass-border: rgba(245, 158, 11, 0.34);
       --pillar-spiritual: #fbbf24;
       --text-main: #fff7ed;
@@ -108,8 +108,8 @@
       --bg-deep: #0d6e8a;
       --bg-mid: #169ab8;
       --bg-teal: #29c2d1;
-      --glass-bg: rgba(10, 74, 94, 0.7);
-      --glass-bg-inner: rgba(8, 56, 72, 0.64);
+      --glass-bg: rgba(10, 74, 94, 0.86);
+      --glass-bg-inner: rgba(8, 56, 72, 0.72);
       --glass-border: rgba(253, 224, 71, 0.42);
       --pillar-spiritual: #fde047;
       --text-main: #f4fffe;
@@ -121,8 +121,8 @@
       --bg-deep: #e3f7e8;
       --bg-mid: #f3f2ee;
       --bg-teal: #fde8f0;
-      --glass-bg: rgba(255, 255, 255, 0.86);
-      --glass-bg-inner: rgba(246, 252, 248, 0.86);
+      --glass-bg: rgba(255, 255, 255, 0.94);
+      --glass-bg-inner: rgba(246, 252, 248, 0.9);
       --glass-border: rgba(236, 146, 182, 0.42);
       --pillar-spiritual: #d65a8a;
       --text-main: #233829;
@@ -149,8 +149,8 @@
       --bg-deep: #ffe082;
       --bg-mid: #ff8a65;
       --bg-teal: #e53935;
-      --glass-bg: rgba(255, 248, 236, 0.86);
-      --glass-bg-inner: rgba(255, 238, 220, 0.84);
+      --glass-bg: rgba(255, 248, 236, 0.94);
+      --glass-bg-inner: rgba(255, 238, 220, 0.88);
       --glass-border: rgba(229, 57, 53, 0.34);
       --pillar-spiritual: #c62828;
       --text-main: #3e1f14;
@@ -173,8 +173,8 @@
       --bg-deep: #120d26;
       --bg-mid: #2c1e52;
       --bg-teal: #6e356d;
-      --glass-bg: rgba(26, 18, 52, 0.76);
-      --glass-bg-inner: rgba(16, 10, 34, 0.7);
+      --glass-bg: rgba(26, 18, 52, 0.9);
+      --glass-bg-inner: rgba(16, 10, 34, 0.74);
       --glass-border: rgba(216, 180, 254, 0.34);
       --pillar-spiritual: #d8b4fe;
       --text-main: #faf5ff;
@@ -305,19 +305,12 @@
 
     /* OPEN COSMETIC COMPANION STAGE (NO CARD, NO BORDER, DIRECTLY ON BACKGROUND) */
     .cosmetic-stage {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 170px;
-      background: transparent;
-      border: none;
-      pointer-events: none;
-      user-select: none;
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      min-height: 170px; background: transparent; border: none;
+      pointer-events: none; user-select: none;
     }
     .cosmetic-companion {
-      font-size: 7rem;
-      line-height: 1;
+      font-size: 7rem; line-height: 1;
       filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.28));
       animation: companion-bob 3.6s ease-in-out infinite;
     }
@@ -349,52 +342,53 @@
     .chart-wrapper canvas { width: 100%; height: 100%; display: block; }
     .chart-meta-pill { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); margin-left: 6px; }
 
+    /* THEME-AWARE TOOLTIPS & POPOVERS */
     .chart-tooltip {
       position: absolute; pointer-events: none; display: none; z-index: 10;
-      background: rgba(6, 20, 36, 0.94); border: 1px solid rgba(103, 182, 214, 0.45);
-      border-radius: 8px; padding: 8px 11px; backdrop-filter: blur(8px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-      font-family: var(--font-mono); font-size: 0.76rem; color: #f0f6fc; white-space: nowrap;
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      border-radius: 8px; padding: 8px 11px; backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-main); white-space: nowrap;
     }
-    .tooltip-row { display: flex; align-items: center; gap: 7px; font-weight: 700; margin-bottom: 2px; }
+    .tooltip-row { display: flex; align-items: center; gap: 7px; font-weight: 700; margin-bottom: 2px; color: var(--text-main); }
     .tooltip-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
-    .tooltip-sub { color: #93b0c9; font-size: 0.7rem; }
+    .tooltip-sub { color: var(--text-muted); font-size: 0.7rem; }
 
     .habit-popover {
       position: fixed; pointer-events: none; display: none; z-index: 250; width: 278px;
-      background: rgba(7, 22, 38, 0.96); border: 1px solid rgba(103, 182, 214, 0.48);
-      border-radius: 12px; padding: 14px; backdrop-filter: blur(14px);
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55); color: #f0f6fc;
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      border-radius: 12px; padding: 14px; backdrop-filter: blur(16px);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.26); color: var(--text-main);
     }
     .habit-popover-header {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      padding-bottom: 9px; margin-bottom: 10px; border-bottom: 1px solid rgba(103, 182, 214, 0.24);
+      padding-bottom: 9px; margin-bottom: 10px; border-bottom: 1px solid var(--glass-border);
     }
-    .habit-popover-title { display: flex; align-items: center; gap: 7px; font-size: 0.92rem; font-weight: 700; }
+    .habit-popover-title { display: flex; align-items: center; gap: 7px; font-size: 0.92rem; font-weight: 700; color: var(--text-main); }
     .habit-popover-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     .popover-stat {
-      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(103, 182, 214, 0.16);
+      background: var(--glass-bg-inner); border: 1px solid var(--glass-border);
       border-radius: 8px; padding: 7px 9px;
     }
-    .popover-stat-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.06em; color: #93b0c9; margin-bottom: 2px; }
-    .popover-stat-val { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: #f0f6fc; }
+    .popover-stat-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 2px; }
+    .popover-stat-val { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: var(--text-main); }
     .popover-stat-val.pos { color: var(--pos-green); }
     .popover-stat-val.neg { color: #ff6b61; }
     .popover-week {
       display: flex; justify-content: space-between; align-items: center; padding: 8px 9px;
-      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(103, 182, 214, 0.16);
+      background: var(--glass-bg-inner); border: 1px solid var(--glass-border);
       border-radius: 8px; margin-bottom: 9px;
     }
-    .popover-week-label { font-size: 0.66rem; color: #93b0c9; text-transform: uppercase; letter-spacing: 0.05em; }
+    .popover-week-label { font-size: 0.66rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
     .popover-dots { display: flex; gap: 5px; }
     .popover-dot {
       width: 11px; height: 11px; border-radius: 50%;
-      background: rgba(147, 176, 201, 0.22); border: 1px solid rgba(147, 176, 201, 0.35);
+      background: rgba(147, 176, 201, 0.28); border: 1px solid rgba(147, 176, 201, 0.45);
     }
     .popover-dot.hit { background: var(--pos-green); border-color: rgba(0, 200, 83, 0.8); box-shadow: 0 0 6px rgba(0, 200, 83, 0.45); }
     .popover-dot.miss { background: var(--neg-red); border-color: rgba(255, 59, 48, 0.8); }
     .popover-dot.frozen { background: #7dd3fc; border-color: #bae6fd; box-shadow: 0 0 6px rgba(125, 211, 252, 0.6); }
-    .popover-footer { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.68rem; color: #93b0c9; }
+    .popover-footer { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); }
 
     /* 3D FUTURISTIC MEDALS & GEMS */
     .streak-badge-chip {
@@ -522,14 +516,14 @@
 
     .award-tooltip {
       position: fixed; pointer-events: none; display: none; z-index: 300; width: 255px;
-      background: rgba(6, 20, 36, 0.97); border: 1px solid rgba(103, 182, 214, 0.55);
-      border-radius: 10px; padding: 12px 14px; backdrop-filter: blur(12px);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55); color: #f0f6fc;
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      border-radius: 10px; padding: 12px 14px; backdrop-filter: blur(14px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28); color: var(--text-main);
     }
-    .award-tooltip-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 3px; color: #f0f6fc; }
-    .award-tooltip-tier { font-family: var(--font-mono); font-size: 0.72rem; color: #5cc8ff; margin-bottom: 7px; }
-    .award-tooltip-next { font-size: 0.76rem; line-height: 1.45; color: #93b0c9; padding-top: 7px; border-top: 1px solid rgba(103, 182, 214, 0.18); }
-    .award-tooltip-next strong { color: #f0f6fc; }
+    .award-tooltip-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 3px; color: var(--text-main); }
+    .award-tooltip-tier { font-family: var(--font-mono); font-size: 0.72rem; color: var(--pillar-spiritual); margin-bottom: 7px; }
+    .award-tooltip-next { font-size: 0.76rem; line-height: 1.45; color: var(--text-muted); padding-top: 7px; border-top: 1px solid var(--glass-border); }
+    .award-tooltip-next strong { color: var(--text-main); }
 
     .sub-card { flex: 1; display: flex; flex-direction: column; }
     .alert-card { background: var(--neg-bg); border-color: var(--neg-border); padding: 14px 16px; flex-shrink: 0; }
@@ -540,9 +534,9 @@
     .habit-card {
       position: relative; padding: 12px 14px; border-radius: 8px;
       border: 1px solid var(--glass-border); background: var(--glass-bg-inner);
-      display: flex; flex-direction: column; gap: 6px; transition: border-color 0.15s ease;
+      display: flex; flex-direction: column; gap: 6px; transition: border-color 0.15s ease, transform 0.12s ease;
     }
-    .habit-card:hover { border-color: rgba(92, 200, 255, 0.55); }
+    .habit-card:hover { border-color: var(--pillar-spiritual); }
     .habit-card.pillar-physical { background: rgba(255, 183, 128, 0.12); border-color: rgba(255, 183, 128, 0.35); }
     .habit-card.pillar-spiritual { background: rgba(203, 166, 247, 0.12); border-color: rgba(203, 166, 247, 0.35); }
     .habit-card.pillar-social { background: rgba(135, 206, 250, 0.12); border-color: rgba(135, 206, 250, 0.35); }
@@ -758,7 +752,6 @@
       <div class="nav-row">
         <nav class="tab-nav" aria-label="Main navigation">
           <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
-          <button class="nav-btn" data-tab="stacking">Habit Stacking Tree</button>
           <button class="nav-btn" data-tab="social">Social</button>
           <button class="nav-btn" data-tab="achievements">Achievements</button>
           <button class="nav-btn" data-tab="store">Store</button>
@@ -788,7 +781,7 @@
 
           <div class="panel-card col-center">
             <div class="panel-header">
-              <h2>DAILY GOAL PERCENTAGE (%)</h2>
+              <h2 id="chart-heading">DAILY GOAL PERCENTAGE (%)</h2>
               <div class="chart-controls">
                 <button type="button" class="range-btn active" data-range="7">7D</button>
                 <button type="button" class="range-btn" data-range="14">14D</button>
@@ -818,12 +811,6 @@
         </div>
       </section>
 
-      <section id="stacking" class="tab-panel">
-        <div class="panel-card full-panel">
-          <h2>Habit Stacking Tree</h2>
-          <p class="placeholder-text">Habit chains and linked trigger-to-action tree will go here.</p>
-        </div>
-      </section>
       <section id="social" class="tab-panel">
         <div class="panel-card full-panel">
           <h2>Social</h2>
@@ -1060,13 +1047,8 @@
     const MULTIPLIER_PRICE = 75;
     const MULTIPLIER_MAX = 10;
 
-    function roundPts(n) {
-      return Math.round((Number(n) || 0) * 100) / 100;
-    }
-
-    function fmtPts(n) {
-      return roundPts(n).toFixed(2);
-    }
+    function roundPts(n) { return Math.round((Number(n) || 0) * 100) / 100; }
+    function fmtPts(n) { return roundPts(n).toFixed(2); }
 
     function createDefaultState() {
       return {
@@ -1250,6 +1232,7 @@
     let chartRangeDays = 7;
     let chartHitLines = [];
     let hoveredLineId = null;
+    let focusedHabitId = null;
     let editingHabitId = null;
     let loggingHabitId = null;
     let logDraftVal = 0;
@@ -1296,7 +1279,6 @@
       return dateKey >= startKey;
     }
 
-    // Proportional money-style points (2 decimals, capped at 100% base) + 5.00 completion bonus at goal
     function getHabitPointsForDay(habit, value) {
       if (!habit || habit.goal <= 0 || value <= 0) return 0;
       const ratio = Math.min(1, value / habit.goal);
@@ -1738,9 +1720,9 @@
         <div class="habit-popover-grid">
           <div class="popover-stat"><div class="popover-stat-label">Current Streak</div><div class="popover-stat-val pos">${stats.currentStreak} day${stats.currentStreak === 1 ? "" : "s"}</div></div>
           <div class="popover-stat"><div class="popover-stat-label">Best Streak</div><div class="popover-stat-val">${stats.bestStreak} day${stats.bestStreak === 1 ? "" : "s"}</div></div>
-          <div class="popover-stat"><div class="popover-stat-label">Completion Rate</div><div class="popover-stat-val">${stats.completionPct}% <small style="color:#93b0c9;font-weight:400;">(${stats.daysMet}/${stats.totalDays})</small></div></div>
+          <div class="popover-stat"><div class="popover-stat-label">Completion Rate</div><div class="popover-stat-val">${stats.completionPct}% <small style="color:var(--text-muted);font-weight:400;">(${stats.daysMet}/${stats.totalDays})</small></div></div>
           <div class="popover-stat"><div class="popover-stat-label">Total Points</div><div class="popover-stat-val ${ptsClass}">${ptsSign}${fmtPts(stats.totalPoints)} pts</div></div>
-          <div class="popover-stat" style="grid-column: span 2;"><div class="popover-stat-label">Daily Average Logged</div><div class="popover-stat-val">${stats.dailyAvg} ${habit.unit} / day <small style="color:#93b0c9;font-weight:400;">(goal: ${habit.goal})</small></div></div>
+          <div class="popover-stat" style="grid-column: span 2;"><div class="popover-stat-label">Daily Average Logged</div><div class="popover-stat-val">${stats.dailyAvg} ${habit.unit} / day <small style="color:var(--text-muted);font-weight:400;">(goal: ${habit.goal})</small></div></div>
         </div>
         <div class="popover-week"><span class="popover-week-label">Last 7 Days</span><div class="popover-dots">${dotsHtml}</div></div>
         <div class="popover-footer"><span>Since ${formatShortDate(stats.startKey)} (${stats.totalDays}d)</span><span>Last: ${stats.lastLoggedKey ? formatShortDate(stats.lastLoggedKey) : "—"}</span></div>
@@ -2259,11 +2241,21 @@
           <button type="button" class="log-progress-btn ${isNeg ? "neg-btn" : ""}" data-log-id="${habit.id}">Log Progress</button>
           <div class="habit-card-footer"><span>Weight: ${habit.weight}</span><span class="habit-points-badge">+${fmtPts(habit.points)} (+5.00 bonus)</span></div>
         `;
+        card.addEventListener("mouseenter", () => {
+          focusedHabitId = String(habit.id);
+          renderChart();
+        });
         card.addEventListener("mousemove", (e) => {
           if (e.target.closest("button, input, select, .habit-card-actions")) { hideHabitPopover(); return; }
           showHabitPopover(card, habit);
         });
-        card.addEventListener("mouseleave", hideHabitPopover);
+        card.addEventListener("mouseleave", () => {
+          hideHabitPopover();
+          if (focusedHabitId !== null) {
+            focusedHabitId = null;
+            renderChart();
+          }
+        });
         card.querySelector(`[data-edit-id="${habit.id}"]`)?.addEventListener("click", () => { hideHabitPopover(); openEditHabitModal(habit.id); });
         card.querySelector(`[data-log-id="${habit.id}"]`)?.addEventListener("click", () => { hideHabitPopover(); openLogProgressModal(habit.id); });
         listEl.appendChild(card);
@@ -2306,6 +2298,7 @@
     function renderChart() {
       const canvas = document.getElementById("polarity-chart");
       const metaEl = document.getElementById("chart-last-delta");
+      const headingEl = document.getElementById("chart-heading");
       if (!canvas || !canvas.parentElement) return;
       const rect = canvas.parentElement.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) return;
@@ -2327,7 +2320,9 @@
           percent: (chartAnimationState && chartAnimationState.dateKey === key) ? Math.round(chartAnimationState.dayPct) : getDayPercent(key)
         });
       }
-      if (metaEl) metaEl.textContent = `${formatShortDate(selectedDate)}: ${getDayPercent(selectedDate)}%`;
+
+      const textMainColor = getComputedStyle(document.body).getPropertyValue("--text-main").trim() || "#f0f6fc";
+      const textMutedColor = getComputedStyle(document.body).getPropertyValue("--text-muted").trim() || "#93b0c9";
 
       const padX = 46, padY = 44, w = canvas.width - padX * 2, h = canvas.height - padY * 2;
       const allVals = series.map((s) => s.percent);
@@ -2339,7 +2334,9 @@
         allVals.push(...pts);
         return { habit, points: pts };
       });
-      const maxVal = Math.max(100, ...allVals);
+
+      const focusedEntry = focusedHabitId ? habitSeries.find((hs) => String(hs.habit.id) === focusedHabitId) : null;
+      const maxVal = focusedEntry ? Math.max(100, ...focusedEntry.points) : Math.max(100, ...allVals);
       const range = maxVal || 1;
       const getX = (idx) => padX + (series.length === 1 ? w / 2 : (idx / (series.length - 1)) * w);
       const getY = (val) => padY + h - (val / range) * h;
@@ -2349,6 +2346,55 @@
       ctx.beginPath(); ctx.moveTo(padX, goalY); ctx.lineTo(padX + w, goalY); ctx.stroke();
       ctx.fillStyle = "rgba(92, 200, 255, 0.85)"; ctx.font = "11px ui-monospace, monospace";
       ctx.fillText("100% Goal", padX + 6, goalY - 6); ctx.restore();
+
+      const labelStep = series.length > 14 ? 4 : series.length > 7 ? 2 : 1;
+
+      if (focusedEntry) {
+        const { habit, points } = focusedEntry;
+        const hex = getHabitHexColor(habit);
+        if (headingEl) headingEl.textContent = `${habit.name.toUpperCase()} (%)`;
+        if (metaEl) {
+          const selVal = getHabitValue(selectedDate, habit.id);
+          const selPct = habit.goal > 0 ? Math.round((selVal / habit.goal) * 100) : 0;
+          metaEl.textContent = `${formatShortDate(selectedDate)}: ${selPct}%`;
+        }
+
+        const coords = points.map((pct, idx) => ({ x: getX(idx), y: getY(pct), pct, dateLabel: series[idx].label }));
+        ctx.save();
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = hex;
+        ctx.beginPath();
+        coords.forEach((c, idx) => (idx === 0 ? ctx.moveTo(c.x, c.y) : ctx.lineTo(c.x, c.y)));
+        ctx.stroke();
+        ctx.restore();
+
+        chartHitLines = [{ id: String(habit.id), name: habit.name, color: hex, coords }];
+
+        ctx.font = "11px ui-monospace, monospace";
+        series.forEach((s, idx) => {
+          const c = coords[idx];
+          const isSelected = s.key === selectedDate;
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, isSelected ? 6.5 : 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = hex;
+          ctx.fill();
+          if (isSelected || c.pct > 0 || idx % labelStep === 0 || idx === series.length - 1) {
+            ctx.fillStyle = textMainColor;
+            ctx.textAlign = "center";
+            ctx.fillText(`${c.pct}%`, c.x, c.y - 11);
+          }
+          if (idx % labelStep === 0 || idx === series.length - 1 || isSelected) {
+            ctx.fillStyle = isSelected ? hex : textMutedColor;
+            ctx.textAlign = "center";
+            ctx.fillText(s.label, c.x, padY + h + 20);
+          }
+        });
+        ctx.textAlign = "start";
+        return;
+      }
+
+      if (headingEl) headingEl.textContent = "DAILY GOAL PERCENTAGE (%)";
+      if (metaEl) metaEl.textContent = `${formatShortDate(selectedDate)}: ${getDayPercent(selectedDate)}%`;
 
       const barW = Math.max(6, Math.min(26, w / (series.length * 1.6)));
       series.forEach((s, idx) => {
@@ -2380,17 +2426,16 @@
       chartHitLines.push({ id: "overall", name: "Overall Progress", color: "#00c853", coords: overallCoords });
 
       ctx.font = "11px ui-monospace, monospace";
-      const labelStep = series.length > 14 ? 4 : series.length > 7 ? 2 : 1;
       series.forEach((s, idx) => {
         const x = getX(idx), y = getY(s.percent), isSelected = s.key === selectedDate;
         ctx.beginPath(); ctx.arc(x, y, isSelected ? 6 : 4, 0, Math.PI * 2);
         ctx.fillStyle = isSelected ? "#5cc8ff" : s.percent >= 100 ? "#00c853" : "#93b0c9"; ctx.fill();
         if (isSelected || s.percent > 0) {
-          ctx.fillStyle = getComputedStyle(document.body).getPropertyValue("--text-main").trim() || "#f0f6fc";
+          ctx.fillStyle = textMainColor;
           ctx.textAlign = "center"; ctx.fillText(`${s.percent}%`, x, y - 10);
         }
         if (idx % labelStep === 0 || idx === series.length - 1 || isSelected) {
-          ctx.fillStyle = isSelected ? "#5cc8ff" : "rgba(147, 176, 201, 0.85)";
+          ctx.fillStyle = isSelected ? "#5cc8ff" : textMutedColor;
           ctx.textAlign = "center"; ctx.fillText(s.label, x, padY + h + 20);
         }
       });
@@ -2603,6 +2648,7 @@
         localStorage.removeItem("consecrated_state");
         appState = createDefaultState();
         previewThemeId = null;
+        focusedHabitId = null;
         document.getElementById("preview-banner")?.classList.remove("active");
         selectedDate = getTodayKey();
         document.getElementById("active-date").value = selectedDate;
