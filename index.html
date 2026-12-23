@@ -525,9 +525,7 @@
     .award-tooltip-next { font-size: 0.76rem; line-height: 1.45; color: var(--text-muted); padding-top: 7px; border-top: 1px solid var(--glass-border); }
     .award-tooltip-next strong { color: var(--text-main); }
 
-    .sub-card { flex: 1; display: flex; flex-direction: column; }
-    .alert-card { background: var(--neg-bg); border-color: var(--neg-border); padding: 14px 16px; flex-shrink: 0; }
-    .alert-title { font-size: 0.84rem; font-weight: 700; color: #ff6b61; margin-bottom: 6px; }
+    .sub-card { flex: 0 0 auto; display: flex; flex-direction: column; }
     .placeholder-text { color: var(--text-muted); font-size: 0.86rem; line-height: 1.5; }
 
     .habits-list { flex: 1; display: flex; flex-direction: column; gap: 10px; }
@@ -553,9 +551,8 @@
     .habit-color-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.35); }
     .habit-card-meta { font-size: 0.78rem; color: var(--text-muted); }
 
-    .progress-track { width: 100%; height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-top: 2px; }
-    .progress-fill { height: 100%; background: var(--pos-green); transition: width 0.25s ease; }
-    .progress-fill.neg { background: var(--neg-red); }
+    .progress-track { width: 100%; height: 8px; border-radius: 99px; background: rgba(128, 128, 128, 0.22); overflow: hidden; margin-top: 2px; }
+    .progress-fill { height: 100%; border-radius: 99px; transition: width 0.25s ease, background 0.25s ease; }
 
     .log-progress-btn {
       width: 100%; margin-top: 4px; padding: 8px 12px; border-radius: 8px;
@@ -570,11 +567,20 @@
     .habit-card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 2px; font-family: var(--font-mono); font-size: 0.76rem; }
     .habit-points-badge { font-weight: 700; color: var(--pos-green); }
 
-    .overview-list { display: flex; flex-direction: column; gap: 8px; font-size: 0.82rem; }
-    .score-row {
+    /* GOAL OVERVIEW PILLAR PROGRESS ROWS */
+    .overview-list { display: flex; flex-direction: column; gap: 10px; font-size: 0.82rem; }
+    .overview-pillar-row {
+      display: flex; flex-direction: column; gap: 6px;
+      padding: 9px 10px; border-radius: 8px;
+      background: var(--glass-bg-inner); border: 1px solid var(--glass-border);
+    }
+    .overview-pillar-top {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 6px 8px; border-radius: 6px; background: var(--glass-bg-inner);
-      font-family: var(--font-mono); font-size: 0.78rem;
+      font-family: var(--font-mono); font-size: 0.76rem;
+    }
+    .overview-pillar-sub {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);
     }
 
     .store-header-bar {
@@ -661,17 +667,16 @@
     .confirm-yes-btn { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid var(--neg-border); background: var(--neg-red); color: #fff; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
     .confirm-yes-btn:hover { filter: brightness(1.1); }
 
-    /* LOG PROGRESS MODAL & HOLD-TO-FILL BAR */
+    /* LOG PROGRESS MODAL & HOLD-TO-FILL / HOLD-TO-DRAIN BAR */
     .log-modal-readout { display: flex; justify-content: space-between; align-items: baseline; margin: 8px 0 10px; }
     .log-modal-bigval { font-family: var(--font-mono); font-size: 1.9rem; font-weight: 800; color: var(--text-main); }
-    .log-modal-pct { font-family: var(--font-mono); font-size: 1.1rem; font-weight: 700; color: var(--pos-green); }
+    .log-modal-pct { font-family: var(--font-mono); font-size: 1.1rem; font-weight: 700; }
     .hold-bar-outer {
-      width: 100%; height: 28px; border-radius: 99px; background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--glass-border); overflow: hidden; position: relative; box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+      width: 100%; height: 28px; border-radius: 99px; background: rgba(128, 128, 128, 0.22);
+      border: 1px solid var(--glass-border); overflow: hidden; position: relative; box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.25);
     }
     .hold-bar-fill {
-      height: 100%; width: 0%; background: linear-gradient(90deg, #00a846, #00e676);
-      box-shadow: 0 0 18px rgba(0, 230, 118, 0.65); border-radius: 99px; transition: width 0.04s linear;
+      height: 100%; width: 0%; border-radius: 99px; transition: width 0.04s linear, background 0.08s linear;
     }
     .hold-bar-ends { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); margin-top: 6px; }
     .hold-fill-btn {
@@ -684,6 +689,15 @@
     .hold-fill-btn:active, .hold-fill-btn.holding {
       transform: scale(0.97); box-shadow: 0 0 24px rgba(0, 230, 118, 0.6);
       background: linear-gradient(135deg, #00c853, #00e676); color: #06182c;
+    }
+    .hold-fill-btn.neg-hold {
+      border-color: var(--neg-border);
+      background: linear-gradient(135deg, rgba(255, 59, 48, 0.26), rgba(255, 149, 0, 0.16));
+    }
+    .hold-fill-btn.neg-hold:active, .hold-fill-btn.neg-hold.holding {
+      box-shadow: 0 0 24px rgba(255, 100, 50, 0.55);
+      background: linear-gradient(135deg, #ff3b30, #ff9500);
+      color: #fff;
     }
     .log-manual-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--glass-border); }
     .log-manual-row input[type="range"] { flex: 1; accent-color: var(--pos-green); cursor: pointer; }
@@ -800,12 +814,6 @@
               <div class="panel-header"><h2>GOAL OVERVIEW</h2></div>
               <div id="goal-overview" class="overview-list"></div>
             </div>
-            <div class="panel-card alert-card">
-              <div class="alert-title">▲ Daily Bonus / Alert</div>
-              <p class="placeholder-text" id="daily-alert-text">
-                Select a date to log or edit your habits (up to 30 days back).
-              </p>
-            </div>
             <div class="cosmetic-stage" id="cosmetic-stage" aria-label="Dashboard companion"></div>
           </aside>
         </div>
@@ -908,7 +916,7 @@
         <span class="log-modal-pct" id="log-modal-pct">0%</span>
       </div>
       <div class="hold-bar-outer"><div class="hold-bar-fill" id="hold-bar-fill"></div></div>
-      <div class="hold-bar-ends"><span>0</span><span id="log-modal-goal-label">Goal</span></div>
+      <div class="hold-bar-ends"><span id="log-modal-start-label">0</span><span id="log-modal-goal-label">Goal</span></div>
       <button type="button" class="hold-fill-btn" id="hold-fill-btn">HOLD TO FILL</button>
       <div class="log-manual-row">
         <input type="range" id="log-manual-range" min="0" max="100" step="any" value="0" />
@@ -1049,6 +1057,13 @@
 
     function roundPts(n) { return Math.round((Number(n) || 0) * 100) / 100; }
     function fmtPts(n) { return roundPts(n).toFixed(2); }
+
+    // Smooth color gradient from Red (0%) -> Orange -> Yellow -> Green (100%)
+    function getProgressColor(pct) {
+      const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
+      const hue = (clamped / 100) * 125; // 0=red, 30=orange, 55=yellow, 125=green
+      return `hsl(${hue}, 86%, 48%)`;
+    }
 
     function createDefaultState() {
       return {
@@ -1873,13 +1888,11 @@
       }
 
       let multBonus = 0;
-      let bonusMsg = "";
       if (!prevMet && newMet && appState.inventory.pointMultipliers > 0) {
         appState.inventory.pointMultipliers -= 1;
         appState.multipliersUsed = (appState.multipliersUsed || 0) + 1;
         multBonus = roundPts(newPts);
         appState.bonusPointsEarned = roundPts(appState.bonusPointsEarned + multBonus);
-        bonusMsg = ` (2× Multiplier used: +${fmtPts(multBonus)} bonus pts!)`;
       }
 
       recalculateTotalPoints();
@@ -1896,20 +1909,8 @@
       });
 
       const newDayPct = getDayPercent(dateKey);
-      const pct = habit.goal > 0 ? Math.round((cleanVal / habit.goal) * 100) : 0;
       const pointsGained = roundPts(Math.max(0, newPts - prevPts) + multBonus);
       const justCompletedGoal = !prevMet && newMet;
-
-      const alertEl = document.getElementById("daily-alert-text");
-      if (alertEl) {
-        if (justCompletedGoal) {
-          alertEl.textContent = `Goal completed for ${formatShortDate(dateKey)}! "${habit.name}" earned +${fmtPts(pointsGained)} pts (includes +${fmtPts(GOAL_BONUS_PTS)} bonus).${bonusMsg}`;
-        } else if (pointsGained > 0) {
-          alertEl.textContent = `Saved! +${fmtPts(pointsGained)} pts earned on "${habit.name}" (${pct}% complete).`;
-        } else {
-          alertEl.textContent = `Saved ${formatShortDate(dateKey)}: "${habit.name}" set to ${cleanVal} ${habit.unit} (${pct}%).`;
-        }
-      }
 
       renderAll();
       if (pointsGained > 0 && startRect) launchCoinBurst(startRect, pointsGained, justCompletedGoal);
@@ -1924,12 +1925,31 @@
     }
 
     function updateLogModalVisuals(habit) {
-      const pct = habit.goal > 0 ? (logDraftVal / habit.goal) * 100 : 0;
+      const isNeg = habit.polarity === "negative";
+      const cleanPct = habit.goal > 0 ? Math.min(100, (logDraftVal / habit.goal) * 100) : 0;
+      const color = getProgressColor(cleanPct);
       const roundedVal = Number(logDraftVal.toFixed(1));
-      document.getElementById("log-modal-bigval").textContent = `${roundedVal} ${habit.unit}`;
-      document.getElementById("log-modal-pct").textContent = `${Math.round(pct)}%`;
-      document.getElementById("hold-bar-fill").style.width = `${Math.min(100, pct)}%`;
-      document.getElementById("log-manual-range").value = Math.min(habit.goal, logDraftVal);
+
+      const bigValEl = document.getElementById("log-modal-bigval");
+      const pctEl = document.getElementById("log-modal-pct");
+      const fillEl = document.getElementById("hold-bar-fill");
+
+      if (isNeg) {
+        const remainingPct = Math.max(0, Math.round(100 - cleanPct));
+        bigValEl.textContent = remainingPct === 0 ? "Clean ✓" : `${remainingPct}% left`;
+        pctEl.textContent = remainingPct === 0 ? "0% (Clean)" : `${remainingPct}%`;
+        pctEl.style.color = color;
+        fillEl.style.width = `${remainingPct}%`;
+        fillEl.style.background = color;
+        document.getElementById("log-manual-range").value = Math.max(0, habit.goal - logDraftVal);
+      } else {
+        bigValEl.textContent = `${roundedVal} ${habit.unit}`;
+        pctEl.textContent = `${Math.round(cleanPct)}%`;
+        pctEl.style.color = color;
+        fillEl.style.width = `${cleanPct}%`;
+        fillEl.style.background = color;
+        document.getElementById("log-manual-range").value = Math.min(habit.goal, logDraftVal);
+      }
       document.getElementById("log-manual-number").value = roundedVal;
     }
 
@@ -1938,16 +1958,21 @@
       if (!habit) return;
       loggingHabitId = habitId;
       logDraftVal = getHabitValue(selectedDate, habitId);
+      const isNeg = habit.polarity === "negative";
 
       document.getElementById("log-modal-title").textContent = habit.name;
-      document.getElementById("log-modal-subtitle").textContent =
-        habit.polarity === "negative"
-          ? `Hold to confirm you stayed clean on ${formatShortDate(selectedDate)}`
-          : `Logging for ${formatShortDate(selectedDate)}`;
-      document.getElementById("log-modal-goal-label").textContent = `Goal: ${habit.goal} ${habit.unit} (+5.00 bonus)`;
+      document.getElementById("log-modal-subtitle").textContent = isNeg
+        ? `Hold to drain to 0% (Clean) for ${formatShortDate(selectedDate)}`
+        : `Logging for ${formatShortDate(selectedDate)}`;
+      document.getElementById("log-modal-start-label").textContent = isNeg ? "0% (Clean)" : "0";
+      document.getElementById("log-modal-goal-label").textContent = isNeg
+        ? "100% (Unconfirmed)"
+        : `Goal: ${habit.goal} ${habit.unit} (+5.00 bonus)`;
       document.getElementById("log-manual-range").max = habit.goal;
-      document.getElementById("hold-fill-btn").textContent =
-        habit.polarity === "negative" ? "HOLD TO MARK CLEAN" : "HOLD TO FILL";
+
+      const holdBtn = document.getElementById("hold-fill-btn");
+      holdBtn.textContent = isNeg ? "HOLD TO DRAIN (MARK CLEAN)" : "HOLD TO FILL";
+      holdBtn.classList.toggle("neg-hold", isNeg);
 
       updateLogModalVisuals(habit);
       const modal = document.getElementById("log-progress-modal");
@@ -2000,7 +2025,8 @@
       rangeInput.addEventListener("input", () => {
         const habit = appState.habits.find((h) => h.id === loggingHabitId);
         if (!habit) return;
-        logDraftVal = Number(rangeInput.value) || 0;
+        const rVal = Number(rangeInput.value) || 0;
+        logDraftVal = habit.polarity === "negative" ? Math.max(0, habit.goal - rVal) : rVal;
         updateLogModalVisuals(habit);
       });
       numInput.addEventListener("input", () => {
@@ -2222,8 +2248,14 @@
         const badgeHtml = stats.badgeTier ? renderBadgeChipHtml(stats.badgeTier, stats.isGlistening, "") : "";
         const val = getHabitValue(selectedDate, habit.id);
         const truePct = habit.goal > 0 ? Math.round((val / habit.goal) * 100) : 0;
+
+        const barWidthPct = isNeg
+          ? Math.max(0, Math.min(100, 100 - truePct))
+          : Math.min(100, truePct);
+        const barColor = getProgressColor(truePct);
+
         const metaText = isNeg
-          ? (val >= habit.goal ? `Clean ✓ · <strong>100%</strong>` : `Unconfirmed · <strong>${truePct}%</strong>`)
+          ? (val >= habit.goal ? `Clean ✓ · <strong>0%</strong>` : `Unconfirmed · <strong>${Math.max(0, 100 - truePct)}%</strong> left`)
           : `${val} / ${habit.goal} ${habit.unit} · <strong>${truePct}%</strong>`;
 
         card.innerHTML = `
@@ -2237,7 +2269,7 @@
             ${badgeHtml}
           </div>
           <div class="habit-card-meta">${metaText} (${formatShortDate(selectedDate)})</div>
-          <div class="progress-track"><div class="progress-fill ${isNeg ? "neg" : ""}" style="width: ${Math.min(100, truePct)}%;"></div></div>
+          <div class="progress-track"><div class="progress-fill" style="width: ${barWidthPct}%; background: ${barColor};"></div></div>
           <button type="button" class="log-progress-btn ${isNeg ? "neg-btn" : ""}" data-log-id="${habit.id}">Log Progress</button>
           <div class="habit-card-footer"><span>Weight: ${habit.weight}</span><span class="habit-points-badge">+${fmtPts(habit.points)} (+5.00 bonus)</span></div>
         `;
@@ -2268,13 +2300,31 @@
 
       if (overviewEl) {
         if (appState.habits.length === 0) {
-          overviewEl.innerHTML = `<div class="empty-slot-box compact"><p class="placeholder-text">Add a habit to track pillar tags.</p></div>`;
+          overviewEl.innerHTML = `<div class="empty-slot-box compact"><p class="placeholder-text">Add a habit to track pillar progress.</p></div>`;
         } else {
-          const counts = { physical: 0, spiritual: 0, social: 0, intellectual: 0 };
-          appState.habits.forEach((h) => { counts[h.pillar] = (counts[h.pillar] || 0) + 1; });
-          overviewEl.innerHTML = Object.entries(counts)
-            .map(([pillar, count]) => `<div class="score-row"><span>${PILLAR_ICONS[pillar]} ${pillar.charAt(0).toUpperCase() + pillar.slice(1)}</span><strong>${count} habit${count === 1 ? "" : "s"}</strong></div>`)
-            .join("");
+          const pillars = ["physical", "spiritual", "social", "intellectual"];
+          overviewEl.innerHTML = pillars.map((pillar) => {
+            const pHabits = appState.habits.filter((h) => h.pillar === pillar);
+            const total = pHabits.length;
+            const completed = pHabits.filter((h) => getHabitValue(selectedDate, h.id) >= h.goal).length;
+            const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+            const barColor = total > 0 ? getProgressColor(pct) : "transparent";
+            const label = pillar.charAt(0).toUpperCase() + pillar.slice(1);
+            return `
+              <div class="overview-pillar-row">
+                <div class="overview-pillar-top">
+                  <span>${PILLAR_ICONS[pillar]} ${label}</span>
+                  <strong style="color:${total > 0 ? barColor : 'var(--text-muted)'};">${total > 0 ? `${pct}%` : "—"}</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:${pct}%;background:${barColor};"></div>
+                </div>
+                <div class="overview-pillar-sub">
+                  <span>${total > 0 ? `${completed}/${total} goals completed` : "0 habits"}</span>
+                </div>
+              </div>
+            `;
+          }).join("");
         }
       }
 
@@ -2596,7 +2646,6 @@
           if (Object.keys(appState.dailyLogs[dateKey]).length === 0) delete appState.dailyLogs[dateKey];
         });
         recalculateTotalPoints(); saveState(appState);
-        document.getElementById("daily-alert-text").textContent = `Deleted habit "${habit.name}".`;
         renderAll(); closeModal();
       });
 
@@ -2620,7 +2669,6 @@
           const idx = appState.habits.findIndex((h) => h.id === editingHabitId);
           if (idx !== -1) {
             appState.habits[idx] = { ...appState.habits[idx], ...habitData };
-            document.getElementById("daily-alert-text").textContent = `Updated habit "${habitData.name}".`;
           }
         } else {
           appState.habits.push({ id: Date.now(), createdAt: getTodayKey(), ...habitData });
@@ -2653,7 +2701,6 @@
         selectedDate = getTodayKey();
         document.getElementById("active-date").value = selectedDate;
         hoveredLineId = null;
-        document.getElementById("daily-alert-text").textContent = "Progress restarted. Select a date to log or edit your habits (up to 30 days back).";
         renderAll(); closeRestartModal();
       });
     }
