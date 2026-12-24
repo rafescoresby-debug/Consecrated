@@ -89,6 +89,11 @@
     body.theme-winter .form-group select { background: rgba(255, 255, 255, 0.94); color: var(--text-main); }
     body.theme-winter .modal-card { background: #f2f7fb; }
     body.theme-winter .award-spot .spot-label { color: #1e2d3b; text-shadow: 0 1px 4px rgba(255, 255, 255, 0.95); }
+    body.theme-winter #achievements .trophy-case-shell {
+      border: 1px solid rgba(100, 149, 186, 0.45);
+      background: linear-gradient(rgba(232, 244, 252, 0.08), rgba(207, 230, 247, 0.14)), url("winterdisplay.png") center / 100% 100% no-repeat;
+    }
+    body.theme-winter #achievements .award-spot .spot-label { color: #1e2d3b; text-shadow: 0 1px 4px rgba(255, 255, 255, 0.95); }
 
     /* FALL */
     body.theme-fall {
@@ -101,6 +106,10 @@
       --pillar-spiritual: #fbbf24;
       --text-main: #fff7ed;
       --text-muted: #e2b89b;
+    }
+    body.theme-fall #achievements .trophy-case-shell {
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      background: linear-gradient(rgba(36, 18, 11, 0.12), rgba(24, 10, 6, 0.18)), url("falldisplay.png") center / 100% 100% no-repeat;
     }
 
     /* SUMMER */
@@ -115,6 +124,11 @@
       --text-main: #f4fffe;
       --text-muted: #c2f0ee;
     }
+    body.theme-summer #achievements .trophy-case-shell {
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      background: linear-gradient(rgba(13, 110, 138, 0.08), rgba(8, 56, 72, 0.14)), url("summerdisplay.png") center / 100% 100% no-repeat;
+    }
+    body.theme-summer #achievements .award-spot .spot-label { color: #1e2d3b; text-shadow: 0 1px 4px rgba(255, 255, 255, 0.95); }
 
     /* SPRING */
     body.theme-spring {
@@ -143,6 +157,11 @@
     body.theme-spring .form-group select { background: rgba(255, 255, 255, 0.96); color: var(--text-main); }
     body.theme-spring .modal-card { background: #fbfef9; }
     body.theme-spring .award-spot .spot-label { color: #233829; text-shadow: 0 1px 4px rgba(255, 255, 255, 0.95); }
+    body.theme-spring #achievements .trophy-case-shell {
+      border: 1px solid rgba(236, 146, 182, 0.48);
+      background: linear-gradient(rgba(255, 255, 255, 0.06), rgba(253, 232, 240, 0.12)), url("springdisplay.png") center / 100% 100% no-repeat;
+    }
+    body.theme-spring #achievements .award-spot .spot-label { color: #233829; text-shadow: 0 1px 4px rgba(255, 255, 255, 0.95); }
 
     /* SUNRISE */
     body.theme-sunrise {
@@ -167,6 +186,11 @@
     body.theme-sunrise .form-group select { background: rgba(255, 250, 242, 0.95); color: var(--text-main); }
     body.theme-sunrise .modal-card { background: #fff5ea; }
     body.theme-sunrise .award-spot .spot-label { color: #3e1f14; text-shadow: 0 1px 4px rgba(255, 248, 236, 0.95); }
+    body.theme-sunrise #achievements .trophy-case-shell {
+      border: 1px solid rgba(229, 57, 53, 0.38);
+      background: linear-gradient(rgba(255, 248, 236, 0.08), rgba(255, 138, 101, 0.14)), url("sunrisedisplay.png") center / 100% 100% no-repeat;
+    }
+    body.theme-sunrise #achievements .award-spot .spot-label { color: #3e1f14; text-shadow: 0 1px 4px rgba(255, 248, 236, 0.95); }
 
     /* DUSK */
     body.theme-dusk {
@@ -179,6 +203,10 @@
       --pillar-spiritual: #d8b4fe;
       --text-main: #faf5ff;
       --text-muted: #c2b2db;
+    }
+    body.theme-dusk #achievements .trophy-case-shell {
+      border: 1px solid rgba(216, 180, 254, 0.38);
+      background: linear-gradient(rgba(18, 13, 38, 0.14), rgba(16, 10, 34, 0.2)), url("duskdisplay.png") center / 100% 100% no-repeat;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -590,9 +618,7 @@
     .animal-pick-card.active { border-color: var(--pos-green); background: var(--pos-bg); }
     .animal-pick-card:disabled { opacity: 0.48; cursor: not-allowed; }
     .animal-pick-name { font-size: 0.76rem; font-weight: 700; text-align: center; }
-    .animal-pick-tag {
-      font-family: var(--font-mono); font-size: 0.62rem; color: var(--text-muted);
-    }
+    .animal-pick-tag { font-family: var(--font-mono); font-size: 0.62rem; color: var(--text-muted); }
     .store-avatar-preview {
       width: 58px; height: 58px; border-radius: 50%; overflow: hidden;
       background: linear-gradient(135deg, var(--bg-deep) 0%, var(--bg-mid) 55%, var(--bg-teal) 100%);
