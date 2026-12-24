@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Consecrated</title>
+  <!-- Google Fonts: Playfair Display & Lora (Gardenia-style) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-deep: #06182c;
@@ -22,7 +26,8 @@
       --pillar-intellectual: #f5b942;
       --text-main: #f0f6fc;
       --text-muted: #93b0c9;
-      --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-display: "Playfair Display", Georgia, serif;
+      --font-ui: "Lora", Georgia, serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
@@ -62,7 +67,7 @@
     }
     body.theme-daylight #achievements .award-spot::before { background: radial-gradient(ellipse at center, rgba(138, 109, 59, 0.38) 0%, transparent 72%); }
 
-    /* WINTER — Frosty Sky Blue, White & Gray */
+    /* WINTER */
     body.theme-winter {
       --bg-deep: #e8f4fc;
       --bg-mid: #cfe6f7;
@@ -93,7 +98,6 @@
       border: 1px solid rgba(100, 149, 186, 0.45);
       background: linear-gradient(rgba(232, 244, 252, 0.08), rgba(207, 230, 247, 0.14)), url("winterdisplay.png") center / 100% 100% no-repeat;
     }
-    body.theme-winter #achievements .award-spot .spot-label { color: #1e2d3b; text-shadow: 0 1px 4px rgba(255, 255, 255, 0.95); }
 
     /* FALL */
     body.theme-fall {
@@ -161,7 +165,6 @@
       border: 1px solid rgba(236, 146, 182, 0.48);
       background: linear-gradient(rgba(255, 255, 255, 0.06), rgba(253, 232, 240, 0.12)), url("springdisplay.png") center / 100% 100% no-repeat;
     }
-    body.theme-spring #achievements .award-spot .spot-label { color: #233829; text-shadow: 0 1px 4px rgba(255, 255, 255, 0.95); }
 
     /* SUNRISE */
     body.theme-sunrise {
@@ -190,7 +193,6 @@
       border: 1px solid rgba(229, 57, 53, 0.38);
       background: linear-gradient(rgba(255, 248, 236, 0.08), rgba(255, 138, 101, 0.14)), url("sunrisedisplay.png") center / 100% 100% no-repeat;
     }
-    body.theme-sunrise #achievements .award-spot .spot-label { color: #3e1f14; text-shadow: 0 1px 4px rgba(255, 248, 236, 0.95); }
 
     /* DUSK */
     body.theme-dusk {
@@ -219,6 +221,10 @@
       overflow-x: hidden;
       position: relative;
       transition: background 0.3s ease;
+    }
+
+    h1, h2, h3, h4, .brand-name, .profile-name, .feed-post-title {
+      font-family: var(--font-display);
     }
 
     .bg-refractions {
@@ -264,12 +270,10 @@
     .hud-profile-btn:hover { border-color: var(--pillar-spiritual); transform: translateY(-1px); }
     .hud-avatar-frame {
       width: 48px; height: 48px; border-radius: 50%; overflow: hidden;
-      background: linear-gradient(135deg, var(--bg-deep) 0%, var(--bg-mid) 55%, var(--bg-teal) 100%);
       border: 2px solid var(--pillar-spiritual);
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25); flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25); flex-shrink: 0; position: relative;
     }
-    .hud-avatar-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .hud-level-info { display: flex; flex-direction: column; gap: 4px; min-width: 132px; }
     .hud-level-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.74rem; }
     .hud-level-pill { font-weight: 800; color: #38bdf8; letter-spacing: 0.04em; }
@@ -288,7 +292,7 @@
 
     .brand { display: flex; align-items: center; gap: 8px; }
     .brand-icon { color: var(--pillar-intellectual); font-size: 1.1rem; }
-    .brand-name { font-weight: 700; letter-spacing: 0.12em; font-size: 0.92rem; }
+    .brand-name { font-weight: 700; letter-spacing: 0.14em; font-size: 1.05rem; }
     .status-tickers { display: flex; gap: 10px; flex-wrap: wrap; }
     .ticker-pill, .streak-pill {
       display: flex; align-items: center; gap: 8px; padding: 6px 12px;
@@ -300,37 +304,25 @@
     .ticker-label { color: var(--text-muted); font-size: 0.72rem; letter-spacing: 0.06em; }
     .ticker-value { color: var(--text-main); font-weight: 700; }
 
-    .nav-row {
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 12px; padding: 7px 14px;
-    }
+    .nav-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 7px 14px; }
     .tab-nav { display: flex; gap: 6px; flex-wrap: wrap; }
     .nav-btn {
       background: transparent; color: var(--text-muted); border: 1px solid transparent;
       padding: 7px 14px; border-radius: 6px; font-family: var(--font-ui);
-      font-size: 0.85rem; font-weight: 600; cursor: pointer;
+      font-size: 0.88rem; font-weight: 600; cursor: pointer;
     }
     .nav-btn:hover { color: var(--text-main); background: rgba(255, 255, 255, 0.06); }
-    .nav-btn.active {
-      color: var(--text-main); background: rgba(92, 200, 255, 0.16);
-      border-color: rgba(92, 200, 255, 0.4);
-    }
+    .nav-btn.active { color: var(--text-main); background: rgba(92, 200, 255, 0.16); border-color: rgba(92, 200, 255, 0.4); }
 
     .view-container { flex: 1; display: flex; flex-direction: column; }
     .tab-panel { display: none; flex: 1; }
     .tab-panel.active { display: flex; flex-direction: column; }
 
-    .dashboard-grid {
-      flex: 1; display: grid; grid-template-columns: 310px 1fr 300px;
-      gap: 12px; align-items: stretch;
-    }
-    .panel-card {
-      background: var(--glass-bg); border: 1px solid var(--glass-border);
-      border-radius: 10px; padding: 16px; backdrop-filter: blur(12px);
-    }
+    .dashboard-grid { flex: 1; display: grid; grid-template-columns: 310px 1fr 300px; gap: 12px; align-items: stretch; }
+    .panel-card { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 10px; padding: 16px; backdrop-filter: blur(12px); }
     .full-panel { flex: 1; padding: 24px; }
     .panel-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
-    .panel-card h2 { font-size: 0.9rem; font-weight: 700; letter-spacing: 0.04em; color: var(--text-main); }
+    .panel-card h2 { font-size: 1rem; font-weight: 700; letter-spacing: 0.04em; color: var(--text-main); }
 
     .icon-btn {
       width: 28px; height: 28px; border-radius: 6px;
@@ -392,6 +384,150 @@
     .tooltip-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
     .tooltip-sub { color: var(--text-muted); font-size: 0.7rem; }
 
+    /* =====================================================================
+       AVATAR BACKGROUNDS (7 FREE RAINBOW + 5 ANIMATED STORE SCENES)
+       ===================================================================== */
+    .avatar-bg-box {
+      position: relative; overflow: hidden; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--bg-deep) 0%, var(--bg-mid) 55%, var(--bg-teal) 100%);
+      flex-shrink: 0;
+    }
+    .avatar-bg-box > .avatar-fg-img {
+      position: relative; z-index: 3; width: 100%; height: 100%; object-fit: cover; display: block;
+      user-select: none; -webkit-user-drag: none;
+    }
+    .avatar-scene-layer {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden;
+    }
+
+    /* Rainbow free solid-gradient backgrounds */
+    .bg-rainbow-red    { background: radial-gradient(circle at 30% 25%, #fca5a5, #dc2626 65%, #7f1d1d 100%) !important; }
+    .bg-rainbow-orange { background: radial-gradient(circle at 30% 25%, #fed7aa, #ea580c 65%, #7c2d12 100%) !important; }
+    .bg-rainbow-yellow { background: radial-gradient(circle at 30% 25%, #fef08a, #eab308 65%, #854d0e 100%) !important; }
+    .bg-rainbow-green  { background: radial-gradient(circle at 30% 25%, #86efac, #16a34a 65%, #14532d 100%) !important; }
+    .bg-rainbow-blue   { background: radial-gradient(circle at 30% 25%, #93c5fd, #2563eb 65%, #1e3a8a 100%) !important; }
+    .bg-rainbow-indigo { background: radial-gradient(circle at 30% 25%, #a5b4fc, #4f46e5 65%, #312e81 100%) !important; }
+    .bg-rainbow-violet { background: radial-gradient(circle at 30% 25%, #d8b4fe, #9333ea 65%, #581c87 100%) !important; }
+
+    /* 1. NIGHT SKY: Twinkling stars, moon, shooting star */
+    .bg-scene-night { background: radial-gradient(circle at 75% 22%, #1e295a 0%, #0b1026 55%, #040611 100%) !important; }
+    .scene-moon {
+      position: absolute; top: 14%; right: 16%; width: 22%; height: 22%; border-radius: 50%;
+      background: #fef9c3; box-shadow: 0 0 12px rgba(254, 249, 195, 0.75);
+    }
+    .scene-star {
+      position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff;
+      animation: av-twinkle 2.4s ease-in-out infinite;
+    }
+    .scene-shooting-star {
+      position: absolute; top: 18%; left: -30%; width: 42%; height: 2px;
+      background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.95));
+      transform: rotate(24deg); opacity: 0;
+      animation: av-shoot 5.5s ease-in-out infinite;
+    }
+    @keyframes av-twinkle { 0%, 100% { opacity: 0.25; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.25); } }
+    @keyframes av-shoot {
+      0%, 72% { transform: translate(-20%, 0) rotate(24deg); opacity: 0; }
+      76% { opacity: 1; }
+      88%, 100% { transform: translate(260%, 180%) rotate(24deg); opacity: 0; }
+    }
+
+    /* 2. WINTER SNOW: Falling snowflakes */
+    .bg-scene-winter { background: linear-gradient(180deg, #1d4e89 0%, #4b8bbe 58%, #b9dcf2 100%) !important; }
+    .scene-flake {
+      position: absolute; top: -12%; border-radius: 50%; background: #ffffff;
+      box-shadow: 0 0 4px rgba(255,255,255,0.85);
+      animation: av-snow linear infinite;
+    }
+    @keyframes av-snow {
+      0% { transform: translate(0, 0); opacity: 0; }
+      15% { opacity: 0.95; }
+      85% { opacity: 0.9; }
+      100% { transform: translate(8px, 120px); opacity: 0; }
+    }
+
+    /* 3. ISLAND PARADISE: Swaying palm tree + wave action */
+    .bg-scene-island { background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 52%, #0284c7 68%, #0369a1 100%) !important; }
+    .scene-sun {
+      position: absolute; top: 10%; left: 14%; width: 24%; height: 24%; border-radius: 50%;
+      background: radial-gradient(circle, #fef08a 0%, #facc15 65%, rgba(250,204,21,0) 100%);
+    }
+    .scene-palm {
+      position: absolute; bottom: 20%; right: 4%; width: 48%; height: 58%;
+      transform-origin: bottom center; animation: av-palm-sway 4.2s ease-in-out infinite;
+    }
+    .scene-wave {
+      position: absolute; bottom: -8%; left: -20%; width: 140%; height: 32%;
+      border-radius: 42% 45% 0 0; background: rgba(14, 165, 233, 0.78);
+      animation: av-wave 3.4s ease-in-out infinite alternate;
+    }
+    .scene-wave.w2 {
+      bottom: -14%; background: rgba(56, 189, 248, 0.72);
+      animation-duration: 4.1s; animation-direction: alternate-reverse;
+    }
+    @keyframes av-palm-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
+    @keyframes av-wave { 0% { transform: translateX(-6%); } 100% { transform: translateX(6%); } }
+
+    /* 4. STORMY RAIN: Rainfall + occasional lightning strike */
+    .bg-scene-storm { background: linear-gradient(180deg, #111827 0%, #1f2937 60%, #334155 100%) !important; }
+    .scene-lightning-flash {
+      position: absolute; inset: 0; background: rgba(224, 242, 254, 0.85); opacity: 0;
+      animation: av-lightning 7.5s linear infinite;
+    }
+    .scene-raindrop {
+      position: absolute; top: -20%; width: 1.5px; height: 22%;
+      background: linear-gradient(180deg, rgba(186,230,253,0), rgba(186,230,253,0.85));
+      transform: rotate(12deg); animation: av-rain linear infinite;
+    }
+    @keyframes av-rain {
+      0% { transform: translate(0, 0) rotate(12deg); opacity: 0; }
+      15% { opacity: 0.9; }
+      100% { transform: translate(-22px, 145px) rotate(12deg); opacity: 0; }
+    }
+    @keyframes av-lightning {
+      0%, 84%, 87%, 90%, 100% { opacity: 0; }
+      85% { opacity: 0.78; }
+      88% { opacity: 0.52; }
+    }
+
+    /* 5. AUTUMN BREEZE: Warm autumn tree + falling leaves */
+    .bg-scene-autumn { background: linear-gradient(180deg, #7c2d12 0%, #c2410c 46%, #f59e0b 100%) !important; }
+    .scene-autumn-tree {
+      position: absolute; bottom: -2%; left: -4%; width: 58%; height: 70%; opacity: 0.9;
+    }
+    .scene-leaf {
+      position: absolute; top: -12%; width: 7px; height: 5px; border-radius: 60% 0 60% 0;
+      animation: av-leaf linear infinite;
+    }
+    @keyframes av-leaf {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+      15% { opacity: 1; }
+      50% { transform: translate(12px, 55px) rotate(140deg); }
+      100% { transform: translate(-6px, 125px) rotate(310deg); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .avatar-scene-layer *, .award-spot, .award-spot::before, .streak-badge-chip.is-glistening::after {
+        animation: none !important;
+      }
+    }
+
+    /* RAINBOW SWATCH ROW IN AVATAR MODAL */
+    .bg-picker-section { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--glass-border); }
+    .bg-picker-label { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 8px; }
+    .bg-swatch-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .bg-swatch-btn {
+      width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
+      border: 2px solid rgba(255, 255, 255, 0.35); position: relative; overflow: hidden;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .bg-swatch-btn:hover { transform: scale(1.1); }
+    .bg-swatch-btn.active { border-color: #ffffff; box-shadow: 0 0 0 2px var(--pos-green); transform: scale(1.08); }
+    .bg-swatch-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+    .bg-swatch-default { background: linear-gradient(135deg, var(--bg-deep), var(--bg-mid), var(--bg-teal)); }
+
+    /* ===================================================================== */
     .habit-popover {
       position: fixed; pointer-events: none; display: none; z-index: 250; width: 278px;
       background: var(--glass-bg); border: 1px solid var(--glass-border);
@@ -487,7 +623,7 @@
     @keyframes astral-spin { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }
     @keyframes astral-spin-reverse { from { transform: scale(1); } 50% { transform: scale(1.18); } to { transform: scale(1); } }
 
-    /* SOCIAL TAB — MULTI-TAB PLATFORM LAYOUT */
+    /* SOCIAL TAB */
     .social-shell { max-width: 820px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
     .social-subnav {
       display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;
@@ -501,15 +637,10 @@
       cursor: pointer; transition: all 0.16s ease;
     }
     .social-tab-btn:hover { color: var(--text-main); background: rgba(255, 255, 255, 0.05); }
-    .social-tab-btn.active {
-      color: var(--text-main); background: var(--glass-bg);
-      border-color: var(--pillar-spiritual);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
-    }
+    .social-tab-btn.active { color: var(--text-main); background: var(--glass-bg); border-color: var(--pillar-spiritual); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18); }
     .social-view { display: none; flex-direction: column; gap: 14px; }
     .social-view.active { display: flex; }
 
-    /* LIVE FEED: SEARCH, COMPOSER, FILTER, PRESENCE, COMMENTS */
     .live-toolbar { display: flex; flex-direction: column; gap: 10px; }
     .user-search-wrap { position: relative; width: 100%; }
     .user-search-input {
@@ -547,7 +678,6 @@
     .feed-composer input:focus,
     .feed-composer textarea:focus { border-color: var(--pillar-spiritual); }
     .feed-composer-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-
     .feed-filter-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
 
     .feed-card {
@@ -557,57 +687,38 @@
       transition: border-color 0.15s ease;
     }
     .feed-card:hover { border-color: var(--pillar-spiritual); }
-    .feed-card.is-medal-post {
-      border: 1.5px solid rgba(245, 185, 66, 0.65);
-      box-shadow: 0 0 18px rgba(245, 185, 66, 0.14);
-    }
+    .feed-card.is-medal-post { border: 1.5px solid rgba(245, 185, 66, 0.65); box-shadow: 0 0 18px rgba(245, 185, 66, 0.14); }
     .feed-card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .feed-author {
-      display: flex; align-items: center; gap: 10px; cursor: pointer;
-      background: transparent; border: none; padding: 0; text-align: left; color: inherit;
-    }
+    .feed-author { display: flex; align-items: center; gap: 10px; cursor: pointer; background: transparent; border: none; padding: 0; text-align: left; color: inherit; }
     .feed-author:hover .feed-author-name { color: var(--pillar-spiritual); text-decoration: underline; }
     .feed-author-name { font-weight: 700; font-size: 0.94rem; color: var(--text-main); display: flex; align-items: center; gap: 6px; }
     .feed-author-meta { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
-    .presence-badge {
-      display: inline-flex; align-items: center; gap: 4px;
-      font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted);
-    }
+    .presence-badge { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); }
     .presence-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
     .presence-dot.online { background: #00e676; box-shadow: 0 0 6px rgba(0, 230, 118, 0.75); }
     .presence-dot.offline { background: #64748b; }
 
     .feed-post-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .feed-post-title { font-size: 1.02rem; font-weight: 800; color: var(--text-main); }
+    .feed-post-title { font-size: 1.06rem; font-weight: 700; color: var(--text-main); }
     .medal-post-pill {
       font-family: var(--font-mono); font-size: 0.64rem; font-weight: 700;
       padding: 2px 7px; border-radius: 99px;
       background: rgba(245, 185, 66, 0.16); border: 1px solid rgba(245, 185, 66, 0.5); color: #f5b942;
     }
     .feed-body { font-size: 0.92rem; line-height: 1.55; color: var(--text-main); white-space: pre-wrap; }
-    .feed-actions {
-      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-      padding-top: 8px; border-top: 1px solid var(--glass-border);
-    }
+    .feed-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-top: 8px; border-top: 1px solid var(--glass-border); }
     .mini-action-btn.liked { border-color: #ff6b61; color: #ff6b61; background: rgba(255, 59, 48, 0.14); }
-    .feed-delete-btn {
-      background: transparent; border: 1px solid transparent; color: var(--text-muted);
-      border-radius: 6px; padding: 3px 7px; font-size: 0.85rem; cursor: pointer;
-    }
+    .feed-delete-btn { background: transparent; border: 1px solid transparent; color: var(--text-muted); border-radius: 6px; padding: 3px 7px; font-size: 0.85rem; cursor: pointer; }
     .feed-delete-btn:hover { color: #ff6b61; border-color: var(--neg-border); background: var(--neg-bg); }
 
-    /* COMMENTS DRAWER */
     .comments-drawer {
       display: none; flex-direction: column; gap: 8px;
       margin-top: 4px; padding: 10px 12px; border-radius: 10px;
       background: var(--glass-bg); border: 1px solid var(--glass-border);
     }
     .comments-drawer.open { display: flex; }
-    .comment-item {
-      display: flex; gap: 8px; align-items: flex-start;
-      padding-bottom: 8px; border-bottom: 1px solid var(--glass-border);
-    }
+    .comment-item { display: flex; gap: 8px; align-items: flex-start; padding-bottom: 8px; border-bottom: 1px solid var(--glass-border); }
     .comment-item:last-of-type { border-bottom: none; padding-bottom: 2px; }
     .comment-content { flex: 1; font-size: 0.84rem; line-height: 1.4; }
     .comment-author { font-weight: 700; color: var(--text-main); margin-right: 6px; }
@@ -620,20 +731,9 @@
     }
     .comment-form input:focus { border-color: var(--pillar-spiritual); }
 
-    /* ANIMAL AVATAR PORTRAITS */
-    .avatar-circle {
-      border-radius: 50%; overflow: hidden; flex-shrink: 0;
-      background: linear-gradient(135deg, var(--bg-deep) 0%, var(--bg-mid) 55%, var(--bg-teal) 100%);
-      border: 2px solid var(--pillar-spiritual);
-      display: flex; align-items: center; justify-content: center;
-      position: relative;
-    }
-    .avatar-circle img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; }
+    .avatar-circle { border-radius: 50%; overflow: hidden; flex-shrink: 0; border: 2px solid var(--pillar-spiritual); position: relative; }
     .avatar-wrap-status { position: relative; display: inline-flex; flex-shrink: 0; }
-    .avatar-status-dot {
-      position: absolute; bottom: 0; right: 0; width: 11px; height: 11px;
-      border-radius: 50%; border: 2px solid var(--bg-deep);
-    }
+    .avatar-status-dot { position: absolute; bottom: 0; right: 0; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--bg-deep); z-index: 5; }
     .avatar-status-dot.online { background: #00e676; }
     .avatar-status-dot.offline { background: #64748b; }
 
@@ -649,12 +749,10 @@
     .profile-avatar-stage {
       margin-top: -58px; position: relative; z-index: 2;
       width: 124px; height: 124px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--bg-deep) 0%, var(--bg-mid) 55%, var(--bg-teal) 100%);
       border: 3px solid var(--pillar-spiritual);
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28); overflow: hidden;
     }
-    .profile-avatar-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .profile-name { font-size: 1.3rem; font-weight: 800; margin-top: 12px; color: var(--text-main); }
+    .profile-name { font-size: 1.4rem; font-weight: 700; margin-top: 12px; color: var(--text-main); }
     .profile-code-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); }
     .profile-stats-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
     .profile-section { width: 100%; text-align: left; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--glass-border); }
@@ -675,10 +773,8 @@
     .animal-pick-tag { font-family: var(--font-mono); font-size: 0.62rem; color: var(--text-muted); }
     .store-avatar-preview {
       width: 58px; height: 58px; border-radius: 50%; overflow: hidden;
-      background: linear-gradient(135deg, var(--bg-deep) 0%, var(--bg-mid) 55%, var(--bg-teal) 100%);
       border: 2px solid var(--pillar-spiritual); flex-shrink: 0;
     }
-    .store-avatar-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     /* LEADERBOARD VIEW */
     .social-topbar {
@@ -878,7 +974,7 @@
       gap: 12px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--glass-border);
     }
     .store-wallet { display: flex; gap: 10px; flex-wrap: wrap; }
-    .store-section-title { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; color: var(--text-muted); text-transform: uppercase; margin: 18px 0 10px; }
+    .store-section-title { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; color: var(--text-muted); text-transform: uppercase; margin: 18px 0 10px; font-family: var(--font-mono); }
     .store-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
     .store-card {
       background: var(--glass-bg-inner); border: 1px solid var(--glass-border);
@@ -889,7 +985,7 @@
     .store-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .store-icon { font-size: 1.5rem; line-height: 1; }
     .store-badge { font-family: var(--font-mono); font-size: 0.7rem; padding: 3px 8px; border-radius: 99px; background: rgba(92, 200, 255, 0.14); border: 1px solid rgba(92, 200, 255, 0.35); color: var(--pillar-spiritual); }
-    .store-card h3 { font-size: 0.96rem; color: var(--text-main); margin-bottom: 4px; }
+    .store-card h3 { font-size: 1rem; color: var(--text-main); margin-bottom: 4px; }
     .store-card p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.45; }
     .store-btn-row { display: flex; gap: 8px; }
     .buy-btn {
@@ -929,6 +1025,7 @@
     .modal-card {
       width: 100%; max-width: 440px; background: #0b2239;
       border: 1px solid var(--glass-border); border-radius: 12px; padding: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      max-height: 92vh; overflow-y: auto;
     }
     .modal-form { display: flex; flex-direction: column; gap: 12px; }
     .form-group { display: flex; flex-direction: column; gap: 5px; flex: 1; }
@@ -1009,9 +1106,7 @@
     @keyframes counter-pop { 0% { transform: scale(1); } 50% { transform: scale(1.16); filter: brightness(1.3); } 100% { transform: scale(1); } }
     .ticker-pop { animation: counter-pop 0.18s ease-out; }
 
-    @media (max-width: 1180px) {
-      .dashboard-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 1180px) { .dashboard-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -1022,7 +1117,7 @@
     <div class="preview-banner" id="preview-banner">
       <span class="preview-banner-text" id="preview-banner-text">Previewing Theme</span>
       <div class="preview-banner-actions">
-        <button type="button" class="buy-btn" id="preview-buy-btn" style="width:auto;padding:7px 14px;">Buy · 100 pts</button>
+        <button type="button" class="buy-btn" id="preview-buy-btn" style="width:auto;padding:7px 14px;">Get Free</button>
         <button type="button" class="preview-btn" id="preview-exit-btn" style="padding:7px 14px;">Exit Preview</button>
       </div>
     </div>
@@ -1117,7 +1212,7 @@
         </div>
       </section>
 
-      <!-- SOCIAL TAB (MULTI-TAB SOCIAL PLATFORM) -->
+      <!-- SOCIAL TAB -->
       <section id="social" class="tab-panel">
         <div class="panel-card full-panel">
           <div class="social-shell">
@@ -1129,7 +1224,7 @@
 
             <div class="store-toast" id="social-toast" style="margin:0;text-align:center;"></div>
 
-            <!-- SUB-TAB 1: LIVE (Search, Post Composer, Filter, Likes, Comments, Medal Auto-Posts) -->
+            <!-- SUB-TAB 1: LIVE -->
             <div class="social-view active" id="social-view-live">
               <div class="live-toolbar">
                 <div class="user-search-wrap">
@@ -1226,7 +1321,7 @@
           <div class="store-header-bar">
             <div>
               <h2>STORE &amp; UPGRADES</h2>
-              <p class="placeholder-text">Spend your earned points on extra habit slots, boosts, animal avatars, and themes. Click <strong>Preview</strong> to test any theme before buying.</p>
+              <p class="placeholder-text">Everything in the Store is currently <strong>FREE (0 pts)</strong> so you can test all habit slots, boosts, animal avatars, animated backgrounds, and themes.</p>
             </div>
             <div class="store-wallet">
               <div class="ticker-pill ticker-highlight">
@@ -1245,6 +1340,8 @@
           </div>
           <div class="store-section-title">Progression &amp; Boosts</div>
           <div class="store-grid" id="store-upgrades-grid"></div>
+          <div class="store-section-title">Animated Avatar Backgrounds</div>
+          <div class="store-grid" id="store-avatar-bgs-grid"></div>
           <div class="store-section-title">Animal Avatars</div>
           <div class="store-grid" id="store-avatars-grid"></div>
           <div class="store-section-title">Cosmetic Themes</div>
@@ -1268,7 +1365,7 @@
             <div>
               <h3>Restart Progress</h3>
               <p class="placeholder-text">
-                Erases all past entries, habits, points, unlocked slots, inventory, unlocked avatars, posts, and themes so you can start completely over from 0.
+                Erases all past entries, habits, points, unlocked slots, inventory, unlocked avatars, backgrounds, posts, and themes so you can start completely over from 0.
               </p>
             </div>
             <button type="button" class="restart-btn" id="open-restart-modal-btn">Restart Progress</button>
@@ -1281,16 +1378,28 @@
   <div class="habit-popover" id="habit-popover" aria-hidden="true"></div>
   <div class="award-tooltip" id="award-tooltip" aria-hidden="true"></div>
 
-  <!-- ANIMAL AVATAR PICKER MODAL -->
+  <!-- ANIMAL AVATAR & BACKGROUND PICKER MODAL -->
   <div class="modal-overlay" id="avatar-modal" aria-hidden="true">
-    <div class="modal-card" style="max-width:560px;">
+    <div class="modal-card" style="max-width:580px;">
       <div class="panel-header">
         <div>
-          <h2>Choose Your Avatar</h2>
-          <p class="placeholder-text" style="font-size:0.78rem;margin-top:2px;">Pick any unlocked animal — unlock the rest in the Store!</p>
+          <h2>Choose Your Avatar &amp; Background</h2>
+          <p class="placeholder-text" style="font-size:0.78rem;margin-top:2px;">All rainbow colors are free — animated scenes are in the Store (currently free to test!).</p>
         </div>
         <button type="button" class="icon-btn" id="close-avatar-modal-btn" title="Close">&times;</button>
       </div>
+
+      <div class="bg-picker-section">
+        <div class="bg-picker-label">Rainbow Backgrounds (Free)</div>
+        <div class="bg-swatch-row" id="rainbow-bg-swatches"></div>
+      </div>
+
+      <div class="bg-picker-section">
+        <div class="bg-picker-label">Animated Scene Backgrounds</div>
+        <div class="bg-swatch-row" id="scene-bg-swatches"></div>
+      </div>
+
+      <div class="bg-picker-label">Animal Avatar</div>
       <div class="animal-picker-grid" id="animal-picker-grid"></div>
       <div class="modal-actions" style="margin-top:16px;">
         <button type="button" class="confirm-no-btn" id="cancel-avatar-btn">Close</button>
@@ -1459,9 +1568,9 @@
   <script>
     const GOAL_BONUS_PTS = 5;
     const ALL_PILLARS_BONUS_PTS = 10;
-    const FREEZE_PRICE = 40;
+    const FREEZE_PRICE = 0;       // Free for testing
     const FREEZE_MAX = 3;
-    const MULTIPLIER_PRICE = 75;
+    const MULTIPLIER_PRICE = 0;   // Free for testing
     const MULTIPLIER_MAX = 10;
 
     function roundPts(n) { return Math.round((Number(n) || 0) * 100) / 100; }
@@ -1500,7 +1609,7 @@
       return `CONSEC-${Math.floor(1000 + Math.random() * 9000)}`;
     }
 
-    // GENTLE RAMP LEVEL SYSTEM (50 + (level - 1) * 25 additional lifetime pts per level)
+    // GENTLE RAMP LEVEL SYSTEM
     function computeLevelFromLifetimePoints(totalEarned) {
       const pts = Math.max(0, Number(totalEarned) || 0);
       let level = 1;
@@ -1516,23 +1625,119 @@
       return { level, currentInLevel, neededForNext: stepSize, pct };
     }
 
-    // 10 HAND-PAINTED ANIMAL AVATARS (5 Free Starters + 5 Store Unlocks)
-    const ANIMAL_AVATARS = [
-      { id: "tiger",   name: "Tiger",        file: "tiger.png",   price: 0,  desc: "Bold, focused, and ready to strike every goal." },
-      { id: "wolf",    name: "Wolf",         file: "wolf.png",    price: 0,  desc: "Steady, loyal, and built for long streaks." },
-      { id: "fox",     name: "Fox",          file: "fox.png",     price: 0,  desc: "Quick-thinking and adaptable every single day." },
-      { id: "owl",     name: "Owl",          file: "owl.png",     price: 0,  desc: "Calm, wise, and sharp for late-night study sprints." },
-      { id: "otter",   name: "Otter",        file: "otter.png",   price: 0,  desc: "Playful energy that keeps momentum flowing." },
-      { id: "lion",    name: "Lion",         file: "lion.png",    price: 10, desc: "Commanding presence for habit leaders." },
-      { id: "panda",   name: "Panda",        file: "panda.png",   price: 10, desc: "Balanced, chill, and remarkably consistent." },
-      { id: "eagle",   name: "Eagle",        file: "eagle.png",   price: 10, desc: "Eyes on the big picture and long-term wins." },
-      { id: "bear",    name: "Grizzly Bear", file: "bear.png",    price: 10, desc: "Unstoppable strength and rock-solid discipline." },
-      { id: "leopard", name: "Snow Leopard", file: "leopard.png", price: 10, desc: "Rare, resilient, and thriving at high altitude." }
+    // FREE RAINBOW AVATAR BACKGROUNDS
+    const RAINBOW_AVATAR_BGS = [
+      { id: "default",        name: "Theme Default", cls: "bg-swatch-default" },
+      { id: "rainbow-red",    name: "Red",           cls: "bg-rainbow-red" },
+      { id: "rainbow-orange", name: "Orange",        cls: "bg-rainbow-orange" },
+      { id: "rainbow-yellow", name: "Yellow",        cls: "bg-rainbow-yellow" },
+      { id: "rainbow-green",  name: "Green",         cls: "bg-rainbow-green" },
+      { id: "rainbow-blue",   name: "Blue",          cls: "bg-rainbow-blue" },
+      { id: "rainbow-indigo", name: "Indigo",        cls: "bg-rainbow-indigo" },
+      { id: "rainbow-violet", name: "Violet",        cls: "bg-rainbow-violet" }
     ];
 
-    const STARTER_ANIMAL_IDS = ANIMAL_AVATARS.filter((a) => a.price === 0).map((a) => a.id);
+    // 5 ANIMATED STORE AVATAR BACKGROUNDS (All 0 pts for testing)
+    const ANIMATED_AVATAR_BGS = [
+      { id: "scene-night",  name: "Night Sky",       price: 0, desc: "Twinkling stars, glowing moon, and a shooting star streaking across." },
+      { id: "scene-winter", name: "Winter Snowfall", price: 0, desc: "Gentle falling snowflakes drifting across a frosty sky." },
+      { id: "scene-island", name: "Island Paradise", price: 0, desc: "Swaying palm tree with rolling turquoise waves and warm sun." },
+      { id: "scene-storm",  name: "Stormy Rain",     price: 0, desc: "Steady rainfall with an occasional soft lightning flash." },
+      { id: "scene-autumn", name: "Autumn Breeze",   price: 0, desc: "Warm autumn tree with colorful leaves drifting downward." }
+    ];
 
-    // THEME-SPECIFIC TROPHY CASE COORDINATES (percentage of 16:9 image)
+    function getAvatarBgClass(bgId) {
+      if (!bgId || bgId === "default") return "";
+      if (bgId.startsWith("rainbow-")) return `bg-${bgId}`;
+      if (bgId.startsWith("scene-")) return `bg-${bgId}`;
+      return "";
+    }
+
+    function getSceneInnerHtml(bgId) {
+      if (bgId === "scene-night") {
+        return `
+          <div class="avatar-scene-layer">
+            <span class="scene-moon"></span>
+            <span class="scene-star" style="top:18%;left:18%;animation-delay:0s;"></span>
+            <span class="scene-star" style="top:34%;left:32%;animation-delay:0.8s;"></span>
+            <span class="scene-star" style="top:22%;left:52%;animation-delay:1.4s;"></span>
+            <span class="scene-star" style="top:54%;left:16%;animation-delay:0.5s;"></span>
+            <span class="scene-star" style="top:46%;right:14%;animation-delay:1.9s;"></span>
+            <span class="scene-star" style="top:68%;right:26%;animation-delay:1.1s;"></span>
+            <span class="scene-shooting-star"></span>
+          </div>`;
+      }
+      if (bgId === "scene-winter") {
+        return `
+          <div class="avatar-scene-layer">
+            <span class="scene-flake" style="left:12%;width:4px;height:4px;animation-duration:4.2s;animation-delay:0s;"></span>
+            <span class="scene-flake" style="left:28%;width:3px;height:3px;animation-duration:3.6s;animation-delay:1.2s;"></span>
+            <span class="scene-flake" style="left:48%;width:5px;height:5px;animation-duration:4.8s;animation-delay:0.4s;"></span>
+            <span class="scene-flake" style="left:66%;width:3px;height:3px;animation-duration:3.9s;animation-delay:2.1s;"></span>
+            <span class="scene-flake" style="left:82%;width:4px;height:4px;animation-duration:4.5s;animation-delay:0.9s;"></span>
+          </div>`;
+      }
+      if (bgId === "scene-island") {
+        return `
+          <div class="avatar-scene-layer">
+            <span class="scene-sun"></span>
+            <svg class="scene-palm" viewBox="0 0 64 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M36 72 C34 52, 28 36, 22 20" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+              <path d="M22 20 C10 14, 4 22, 2 30" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
+              <path d="M22 20 C18 8, 8 6, 4 10" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+              <path d="M22 20 C32 8, 46 8, 52 16" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
+              <path d="M22 20 C36 22, 46 28, 48 36" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <span class="scene-wave"></span>
+            <span class="scene-wave w2"></span>
+          </div>`;
+      }
+      if (bgId === "scene-storm") {
+        return `
+          <div class="avatar-scene-layer">
+            <span class="scene-raindrop" style="left:18%;animation-duration:0.85s;animation-delay:0s;"></span>
+            <span class="scene-raindrop" style="left:36%;animation-duration:0.75s;animation-delay:0.3s;"></span>
+            <span class="scene-raindrop" style="left:54%;animation-duration:0.9s;animation-delay:0.15s;"></span>
+            <span class="scene-raindrop" style="left:72%;animation-duration:0.8s;animation-delay:0.5s;"></span>
+            <span class="scene-raindrop" style="left:88%;animation-duration:0.78s;animation-delay:0.25s;"></span>
+            <span class="scene-lightning-flash"></span>
+          </div>`;
+      }
+      if (bgId === "scene-autumn") {
+        return `
+          <div class="avatar-scene-layer">
+            <svg class="scene-autumn-tree" viewBox="0 0 64 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 72 C22 54, 24 42, 22 28" stroke="#451a03" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="22" cy="24" r="18" fill="#ea580c" opacity="0.88"/>
+              <circle cx="10" cy="30" r="11" fill="#dc2626" opacity="0.82"/>
+              <circle cx="34" cy="28" r="12" fill="#f59e0b" opacity="0.85"/>
+            </svg>
+            <span class="scene-leaf" style="left:28%;background:#ef4444;animation-duration:4.6s;animation-delay:0s;"></span>
+            <span class="scene-leaf" style="left:52%;background:#f59e0b;animation-duration:5.2s;animation-delay:1.4s;"></span>
+            <span class="scene-leaf" style="left:74%;background:#ea580c;animation-duration:4.1s;animation-delay:0.7s;"></span>
+            <span class="scene-leaf" style="left:42%;background:#fbbf24;animation-duration:4.9s;animation-delay:2.2s;"></span>
+          </div>`;
+      }
+      return "";
+    }
+
+    // 10 HAND-PAINTED ANIMAL AVATARS (All 0 pts for testing)
+    const ANIMAL_AVATARS = [
+      { id: "tiger",   name: "Tiger",        file: "tiger.png",   price: 0, desc: "Bold, focused, and ready to strike every goal." },
+      { id: "wolf",    name: "Wolf",         file: "wolf.png",    price: 0, desc: "Steady, loyal, and built for long streaks." },
+      { id: "fox",     name: "Fox",          file: "fox.png",     price: 0, desc: "Quick-thinking and adaptable every single day." },
+      { id: "owl",     name: "Owl",          file: "owl.png",     price: 0, desc: "Calm, wise, and sharp for late-night study sprints." },
+      { id: "otter",   name: "Otter",        file: "otter.png",   price: 0, desc: "Playful energy that keeps momentum flowing." },
+      { id: "lion",    name: "Lion",         file: "lion.png",    price: 0, desc: "Commanding presence for habit leaders." },
+      { id: "panda",   name: "Panda",        file: "panda.png",   price: 0, desc: "Balanced, chill, and remarkably consistent." },
+      { id: "eagle",   name: "Eagle",        file: "eagle.png",   price: 0, desc: "Eyes on the big picture and long-term wins." },
+      { id: "bear",    name: "Grizzly Bear", file: "bear.png",    price: 0, desc: "Unstoppable strength and rock-solid discipline." },
+      { id: "leopard", name: "Snow Leopard", file: "leopard.png", price: 0, desc: "Rare, resilient, and thriving at high altitude." }
+    ];
+
+    const STARTER_ANIMAL_IDS = ["tiger", "wolf", "fox", "owl", "otter"];
+
+    // THEME-SPECIFIC TROPHY CASE COORDINATES
     const TROPHY_LAYOUTS = {
       midnight: {
         rowY: [24.2, 49.6, 74.0],
@@ -1596,9 +1801,15 @@
       return ANIMAL_AVATARS.find((a) => a.id === id) || ANIMAL_AVATARS[0];
     }
 
-    function renderAvatarImg(animalId, sizePx = 48) {
+    function renderAvatarBox(animalId, bgId = "default", sizePx = 48, extraCls = "") {
       const animal = getAnimalById(animalId);
-      return `<img src="${animal.file}" alt="${animal.name}" style="width:${sizePx}px;height:${sizePx}px;object-fit:cover;display:block;" />`;
+      const bgCls = getAvatarBgClass(bgId);
+      const sceneHtml = getSceneInnerHtml(bgId);
+      return `
+        <div class="avatar-bg-box ${bgCls} ${extraCls}" style="width:${sizePx}px;height:${sizePx}px;">
+          ${sceneHtml}
+          <img class="avatar-fg-img" src="${animal.file}" alt="${animal.name}" />
+        </div>`;
     }
 
     const DEFAULT_PRIVACY = {
@@ -1621,6 +1832,7 @@
       isOnline: false,
       lastSeen: Date.now() - 2 * 60 * 60 * 1000,
       avatarId: "tiger",
+      avatarBg: "scene-night",
       streak: 14,
       points: 184.50,
       pillars: { physical: 100, spiritual: 75, social: 60, intellectual: 100 },
@@ -1672,6 +1884,8 @@
         activeTheme: "midnight",
         unlockedAnimals: [...STARTER_ANIMAL_IDS],
         activeAvatar: "tiger",
+        unlockedAvatarBgs: ["default", ...RAINBOW_AVATAR_BGS.map((r) => r.id)],
+        activeAvatarBg: "default",
         friendCode: generateFriendCode(),
         privacy: { ...DEFAULT_PRIVACY },
         lastSeen: Date.now(),
@@ -1696,15 +1910,16 @@
       { days: 365, name: "Prismatic Astral Star", cls: "astral-star",   icon: "" }
     ];
 
+    // All themes set to 0 pts for testing
     const STORE_THEMES = [
-      { id: "midnight", name: "Midnight",         icon: "🌙", price: 0,   desc: "Default deep midnight navy terminal." },
-      { id: "daylight", name: "Daylight",         icon: "☀️", price: 0,   desc: "Free warm ivory light base with beige card outlines." },
-      { id: "winter",   name: "Winter",           icon: "❄️", price: 100, desc: "Crisp sky winter blue with frosty white and gray glass." },
-      { id: "fall",     name: "Fall",             icon: "🍂", price: 100, desc: "Warm espresso, rust, and glowing autumn amber." },
-      { id: "summer",   name: "Summer",           icon: "🏖️", price: 100, desc: "Light coastal blue and bright ocean teal with sunshine gold." },
-      { id: "spring",   name: "Spring",           icon: "🌸", price: 100, desc: "Very soft pastel green melting into very soft pastel pink." },
-      { id: "sunrise",  name: "Sunrise Gradient", icon: "🌅", price: 100, desc: "Warm glowing yellow melting into coral orange and soft red." },
-      { id: "dusk",     name: "Dusk",             icon: "🌆", price: 100, desc: "Twilight indigo, deep violet, and magenta horizon." }
+      { id: "midnight", name: "Midnight",         icon: "🌙", price: 0, desc: "Default deep midnight navy terminal." },
+      { id: "daylight", name: "Daylight",         icon: "☀️", price: 0, desc: "Free warm ivory light base with beige card outlines." },
+      { id: "winter",   name: "Winter",           icon: "❄️", price: 0, desc: "Crisp sky winter blue with frosty white and gray glass." },
+      { id: "fall",     name: "Fall",             icon: "🍂", price: 0, desc: "Warm espresso, rust, and glowing autumn amber." },
+      { id: "summer",   name: "Summer",           icon: "🏖️", price: 0, desc: "Light coastal blue and bright ocean teal with sunshine gold." },
+      { id: "spring",   name: "Spring",           icon: "🌸", price: 0, desc: "Very soft pastel green melting into very soft pastel pink." },
+      { id: "sunrise",  name: "Sunrise Gradient", icon: "🌅", price: 0, desc: "Warm glowing yellow melting into coral orange and soft red." },
+      { id: "dusk",     name: "Dusk",             icon: "🌆", price: 0, desc: "Twilight indigo, deep violet, and magenta horizon." }
     ];
 
     function getTierIndexByValue(val, thresholds) {
@@ -1736,12 +1951,8 @@
       return (habit && habit.color) || PILLAR_DEFAULT_HEX[habit && habit.pillar] || "#5cc8ff";
     }
 
-    function getNextSlotCost(currentMaxSlots) {
-      const nextSlotNumber = currentMaxSlots + 1;
-      if (nextSlotNumber === 2) return 25;
-      if (nextSlotNumber === 3) return 100;
-      if (nextSlotNumber === 4) return 250;
-      return 1000;
+    function getNextSlotCost() {
+      return 0; // Free for testing
     }
 
     function toDateKey(dateObj) {
@@ -1780,9 +1991,7 @@
 
         const validThemeIds = STORE_THEMES.map((t) => t.id);
         let unlocked = Array.isArray(parsed.unlockedThemes) ? parsed.unlockedThemes : [];
-        unlocked = unlocked
-          .map((id) => (id === "navy" ? "midnight" : id))
-          .filter((id) => validThemeIds.includes(id));
+        unlocked = unlocked.map((id) => (id === "navy" ? "midnight" : id)).filter((id) => validThemeIds.includes(id));
         if (!unlocked.includes("midnight")) unlocked.unshift("midnight");
         if (!unlocked.includes("daylight")) unlocked.push("daylight");
 
@@ -1792,14 +2001,20 @@
         const validAnimalIds = ANIMAL_AVATARS.map((a) => a.id);
         let unlockedAnimals = Array.isArray(parsed.unlockedAnimals) ? parsed.unlockedAnimals : [];
         unlockedAnimals = unlockedAnimals.filter((id) => validAnimalIds.includes(id));
-        STARTER_ANIMAL_IDS.forEach((id) => {
-          if (!unlockedAnimals.includes(id)) unlockedAnimals.push(id);
-        });
+        STARTER_ANIMAL_IDS.forEach((id) => { if (!unlockedAnimals.includes(id)) unlockedAnimals.push(id); });
 
         let activeAvatar = validAnimalIds.includes(parsed.activeAvatar) ? parsed.activeAvatar : "tiger";
         if (!unlockedAnimals.includes(activeAvatar)) activeAvatar = "tiger";
 
-        // Normalize feed items to the new schema (title, body, likes, comments, type)
+        const freeBgIds = RAINBOW_AVATAR_BGS.map((b) => b.id);
+        const allValidBgIds = [...freeBgIds, ...ANIMATED_AVATAR_BGS.map((b) => b.id)];
+        let unlockedAvatarBgs = Array.isArray(parsed.unlockedAvatarBgs) ? parsed.unlockedAvatarBgs : [];
+        unlockedAvatarBgs = unlockedAvatarBgs.filter((id) => allValidBgIds.includes(id));
+        freeBgIds.forEach((id) => { if (!unlockedAvatarBgs.includes(id)) unlockedAvatarBgs.push(id); });
+
+        let activeAvatarBg = allValidBgIds.includes(parsed.activeAvatarBg) ? parsed.activeAvatarBg : "default";
+        if (!unlockedAvatarBgs.includes(activeAvatarBg)) activeAvatarBg = "default";
+
         let feedArr = Array.isArray(parsed.social?.feed) ? parsed.social.feed : base.social.feed;
         feedArr = feedArr
           .map((f, idx) => {
@@ -1837,7 +2052,9 @@
           backloggedDays: Array.isArray(parsed.backloggedDays) ? parsed.backloggedDays : [],
           unlockedThemes: [...new Set(unlocked)],
           unlockedAnimals: [...new Set(unlockedAnimals)],
+          unlockedAvatarBgs: [...new Set(unlockedAvatarBgs)],
           activeAvatar,
+          activeAvatarBg,
           friendCode: parsed.friendCode || base.friendCode,
           privacy: { ...DEFAULT_PRIVACY, ...(parsed.privacy || {}) },
           lastSeen: Date.now(),
@@ -1905,8 +2122,8 @@
       const buyBtn = document.getElementById("preview-buy-btn");
       if (banner && text && buyBtn) {
         text.textContent = `${theme.icon} Previewing ${theme.name}`;
-        buyBtn.textContent = theme.price === 0 ? "Get Free" : `Buy · ${theme.price} pts`;
-        buyBtn.disabled = appState.totalPoints < theme.price;
+        buyBtn.textContent = "Get Free";
+        buyBtn.disabled = false;
         banner.classList.add("active");
       }
     }
@@ -2108,6 +2325,7 @@
         isOnline: true,
         lastSeen: appState.lastSeen || Date.now(),
         avatarId: appState.activeAvatar,
+        avatarBg: appState.activeAvatarBg,
         streak: myStreak,
         points: appState.totalPoints,
         pillars: myPillars,
@@ -2115,9 +2333,7 @@
       };
     }
 
-    function getAllKnownUsers() {
-      return [buildMeObject(), PETER_BOT];
-    }
+    function getAllKnownUsers() { return [buildMeObject(), PETER_BOT]; }
 
     function getPersonById(personId) {
       if (personId === "me") return buildMeObject();
@@ -2188,8 +2404,45 @@
       return false;
     }
 
-    // ANIMAL AVATAR PICKER MODAL
+    // AVATAR & BACKGROUND PICKER MODAL
     function renderAnimalPickerGrid() {
+      const rRow = document.getElementById("rainbow-bg-swatches");
+      if (rRow) {
+        rRow.innerHTML = RAINBOW_AVATAR_BGS.map((b) => {
+          const active = appState.activeAvatarBg === b.id;
+          return `<button type="button" class="bg-swatch-btn ${b.cls} ${active ? "active" : ""}" data-pick-bg="${b.id}" title="${b.name} (Free)"></button>`;
+        }).join("");
+        rRow.querySelectorAll("[data-pick-bg]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            appState.activeAvatarBg = btn.dataset.pickBg;
+            saveState(appState);
+            renderAll();
+            renderAnimalPickerGrid();
+          });
+        });
+      }
+
+      const sRow = document.getElementById("scene-bg-swatches");
+      if (sRow) {
+        sRow.innerHTML = ANIMATED_AVATAR_BGS.map((b) => {
+          const unlocked = appState.unlockedAvatarBgs.includes(b.id);
+          const active = appState.activeAvatarBg === b.id;
+          return `
+            <button type="button" class="bg-swatch-btn bg-${b.id} ${active ? "active" : ""}" data-pick-scene="${b.id}" title="${b.name}${unlocked ? "" : " (Unlock free in Store)"}" ${unlocked ? "" : "disabled"}>
+              ${getSceneInnerHtml(b.id)}
+            </button>`;
+        }).join("");
+        sRow.querySelectorAll("[data-pick-scene]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (!appState.unlockedAvatarBgs.includes(btn.dataset.pickScene)) return;
+            appState.activeAvatarBg = btn.dataset.pickScene;
+            saveState(appState);
+            renderAll();
+            renderAnimalPickerGrid();
+          });
+        });
+      }
+
       const grid = document.getElementById("animal-picker-grid");
       if (!grid) return;
       grid.innerHTML = ANIMAL_AVATARS.map((a) => {
@@ -2198,10 +2451,10 @@
         return `
           <button type="button" class="animal-pick-card ${active ? "active" : ""}" data-pick-animal="${a.id}" ${unlocked ? "" : "disabled"}>
             <div class="avatar-circle" style="width:58px;height:58px;">
-              ${renderAvatarImg(a.id, 58)}
+              ${renderAvatarBox(a.id, appState.activeAvatarBg, 58)}
             </div>
             <span class="animal-pick-name">${a.name}</span>
-            <span class="animal-pick-tag">${active ? "EQUIPPED" : unlocked ? (a.price === 0 ? "STARTER" : "OWNED") : `🔒 ${a.price} pts`}</span>
+            <span class="animal-pick-tag">${active ? "EQUIPPED" : unlocked ? "OWNED" : "IN STORE (FREE)"}</span>
           </button>`;
       }).join("");
 
@@ -2265,7 +2518,7 @@
 
       bodyEl.innerHTML = `
         <div class="profile-avatar-stage" style="margin:0 auto 10px;width:108px;height:108px;">
-          ${renderAvatarImg(person.avatarId, 108)}
+          ${renderAvatarBox(person.avatarId, person.avatarBg || "default", 108)}
         </div>
         <div style="display:flex;justify-content:center;margin-bottom:6px;">
           ${getPresenceHtml(person)}
@@ -2283,7 +2536,7 @@
           <div style="display:flex;gap:8px;">
             <button type="button" class="mini-action-btn" style="flex:1;" id="fp-cheer-btn" ${cheered ? "disabled" : ""}>${cheered ? "Cheered ✓" : "👏 Cheer"}</button>
           </div>
-        ` : `<p class="placeholder-text">Click <strong>Change Avatar</strong> on the Profile tab to switch animals.</p>`}
+        ` : `<p class="placeholder-text">Click <strong>Change Avatar</strong> on the Profile tab to switch animals or backgrounds.</p>`}
       `;
       modal.classList.add("open");
       modal.setAttribute("aria-hidden", "false");
@@ -2298,7 +2551,6 @@
       const today = getTodayKey();
       const meObj = buildMeObject();
 
-      // LIVE TAB: Posts + Medal Auto-Posts with Filter, Likes, Comments, Presence & Clickable Profiles
       const feedEl = document.getElementById("activity-feed-list");
       const countEl = document.getElementById("feed-count-label");
       const visibleFeed = appState.social.feed.filter((f) => feedFilter === "all" || f.type === feedFilter);
@@ -2319,25 +2571,28 @@
               : "";
             const isMine = f.authorId === "me";
             const drawerOpen = openCommentDrawers.has(f.id);
-            const commentsHtml = (f.comments || []).map((c) => `
-              <div class="comment-item">
-                <div class="avatar-circle" style="width:26px;height:26px;border-width:1.5px;">${renderAvatarImg(c.avatarId || "tiger", 26)}</div>
-                <div class="comment-content">
-                  <div>
-                    <span class="comment-author">${escapeHtml(c.author)}</span>
-                    <span class="comment-time">${formatRelativeTime(c.createdAt)}</span>
+            const commentsHtml = (f.comments || []).map((c) => {
+              const cPerson = getPersonById(c.authorId);
+              return `
+                <div class="comment-item">
+                  <div class="avatar-circle" style="width:26px;height:26px;border-width:1.5px;">${renderAvatarBox(c.avatarId || cPerson.avatarId, cPerson.avatarBg || "default", 26)}</div>
+                  <div class="comment-content">
+                    <div>
+                      <span class="comment-author">${escapeHtml(c.author)}</span>
+                      <span class="comment-time">${formatRelativeTime(c.createdAt)}</span>
+                    </div>
+                    <div>${escapeHtml(c.text)}</div>
                   </div>
-                  <div>${escapeHtml(c.text)}</div>
                 </div>
-              </div>
-            `).join("");
+              `;
+            }).join("");
 
             return `
               <article class="feed-card ${isMedal ? "is-medal-post" : ""}" data-post-id="${escapeHtml(f.id)}">
                 <div class="feed-card-head">
                   <button type="button" class="feed-author" data-open-profile="${escapeHtml(f.authorId)}" title="View ${escapeHtml(f.author)}'s profile">
                     <span class="avatar-wrap-status">
-                      <span class="avatar-circle" style="width:42px;height:42px;">${renderAvatarImg(f.avatarId || authorPerson.avatarId, 42)}</span>
+                      <span class="avatar-circle" style="width:42px;height:42px;">${renderAvatarBox(f.avatarId || authorPerson.avatarId, authorPerson.avatarBg || "default", 42)}</span>
                       <span class="avatar-status-dot ${isOnline ? "online" : "offline"}"></span>
                     </span>
                     <div>
@@ -2476,7 +2731,7 @@
           </div>
           <div class="profile-body">
             <div class="profile-avatar-stage" title="${activeAnimal.name}">
-              ${renderAvatarImg(meObj.avatarId, 124)}
+              ${renderAvatarBox(meObj.avatarId, meObj.avatarBg, 124)}
             </div>
             <div class="profile-name">You <span style="color:var(--text-muted);font-weight:400;font-size:0.95rem;">@you</span></div>
             <div style="margin-top:4px;">${getPresenceHtml(meObj)}</div>
@@ -2508,7 +2763,7 @@
         });
       }
 
-      // LEADERBOARD TAB (Nudge removed; Cheer kept)
+      // LEADERBOARD TAB
       let entries = [PETER_BOT];
       if (lbScope === "friends" || appState.privacy.showGlobal === "on") entries.push(meObj);
       entries.sort((a, b) => lbMetric === "streak" ? (b.streak - a.streak) : (b.points - a.points));
@@ -2523,7 +2778,7 @@
               <div class="lb-left">
                 <span class="lb-rank">#${idx + 1}</span>
                 <span class="avatar-wrap-status">
-                  <span class="avatar-circle" style="width:42px;height:42px;">${renderAvatarImg(p.avatarId, 42)}</span>
+                  <span class="avatar-circle" style="width:42px;height:42px;">${renderAvatarBox(p.avatarId, p.avatarBg || "default", 42)}</span>
                   <span class="avatar-status-dot ${isOnline ? "online" : "offline"}"></span>
                 </span>
                 <div class="lb-name-wrap">
@@ -2533,9 +2788,7 @@
               </div>
               <div class="lb-right">
                 <span class="lb-score">${lbMetric === "streak" ? `${p.streak}d` : `${fmtPts(p.points)} pts`}</span>
-                ${p.isBot ? `
-                  <button type="button" class="mini-action-btn" data-cheer="${p.id}" ${cheered ? "disabled" : ""} title="Cheer">👏</button>
-                ` : ""}
+                ${p.isBot ? `<button type="button" class="mini-action-btn" data-cheer="${p.id}" ${cheered ? "disabled" : ""} title="Cheer">👏</button>` : ""}
               </div>
             </div>
           `;
@@ -3097,7 +3350,6 @@
 
       recalculateTotalPoints();
 
-      // Medal-only auto-posts to Live Feed
       const afterSnap = snapshotAwardTiers();
       pendingMedalQueue = [];
       Object.keys(afterSnap).forEach((key) => {
@@ -3278,35 +3530,41 @@
     }
 
     function purchaseHabitSlot() {
-      const cost = getNextSlotCost(appState.maxHabitSlots);
-      if (appState.totalPoints < cost) return;
-      appState.totalSpent = roundPts(appState.totalSpent + cost);
       appState.storePurchases = (appState.storePurchases || 0) + 1;
       appState.maxHabitSlots += 1;
-      recalculateTotalPoints(); saveState(appState);
-      showStoreToast(`Unlocked Habit Slot #${appState.maxHabitSlots} for ${cost} pts!`);
+      saveState(appState);
+      showStoreToast(`Unlocked Habit Slot #${appState.maxHabitSlots} (Free for testing)!`);
       renderAll();
     }
 
     function purchaseStreakFreeze() {
       if (appState.inventory.streakFreezes >= FREEZE_MAX) return;
-      if (appState.totalPoints < FREEZE_PRICE) return;
-      appState.totalSpent = roundPts(appState.totalSpent + FREEZE_PRICE);
       appState.storePurchases = (appState.storePurchases || 0) + 1;
       appState.inventory.streakFreezes += 1;
-      recalculateTotalPoints(); saveState(appState);
-      showStoreToast(`Bought 1 Streak Freeze (${appState.inventory.streakFreezes}/${FREEZE_MAX}) for ${FREEZE_PRICE} pts!`);
+      saveState(appState);
+      showStoreToast(`Added 1 Streak Freeze (${appState.inventory.streakFreezes}/${FREEZE_MAX})!`);
       renderAll();
     }
 
     function purchaseMultiplier() {
       if (appState.inventory.pointMultipliers >= MULTIPLIER_MAX) return;
-      if (appState.totalPoints < MULTIPLIER_PRICE) return;
-      appState.totalSpent = roundPts(appState.totalSpent + MULTIPLIER_PRICE);
       appState.storePurchases = (appState.storePurchases || 0) + 1;
       appState.inventory.pointMultipliers += 1;
-      recalculateTotalPoints(); saveState(appState);
-      showStoreToast(`Bought 1 Point Multiplier (${appState.inventory.pointMultipliers}/${MULTIPLIER_MAX}) for ${MULTIPLIER_PRICE} pts!`);
+      saveState(appState);
+      showStoreToast(`Added 1 Point Multiplier (${appState.inventory.pointMultipliers}/${MULTIPLIER_MAX})!`);
+      renderAll();
+    }
+
+    function handleAvatarBgAction(bgId) {
+      const bg = ANIMATED_AVATAR_BGS.find((b) => b.id === bgId);
+      if (!bg) return;
+      if (!appState.unlockedAvatarBgs.includes(bgId)) {
+        appState.storePurchases = (appState.storePurchases || 0) + 1;
+        appState.unlockedAvatarBgs.push(bgId);
+      }
+      appState.activeAvatarBg = bgId;
+      saveState(appState);
+      showStoreToast(`Equipped ${bg.name} background!`);
       renderAll();
     }
 
@@ -3314,16 +3572,8 @@
       const animal = ANIMAL_AVATARS.find((a) => a.id === animalId);
       if (!animal) return;
       if (!appState.unlockedAnimals.includes(animalId)) {
-        if (appState.totalPoints < animal.price) return;
-        appState.totalSpent = roundPts(appState.totalSpent + animal.price);
         appState.storePurchases = (appState.storePurchases || 0) + 1;
         appState.unlockedAnimals.push(animalId);
-        appState.activeAvatar = animalId;
-        recalculateTotalPoints();
-        saveState(appState);
-        showStoreToast(`Unlocked & equipped ${animal.name} for ${animal.price} pts!`);
-        renderAll();
-        return;
       }
       appState.activeAvatar = animalId;
       saveState(appState);
@@ -3334,20 +3584,16 @@
     function handleThemeAction(themeId) {
       const theme = STORE_THEMES.find((t) => t.id === themeId);
       if (!theme) return;
-      if (appState.unlockedThemes.includes(themeId)) {
-        previewThemeId = null;
-        document.getElementById("preview-banner")?.classList.remove("active");
-        appState.activeTheme = themeId; applyTheme(themeId); saveState(appState);
-        showStoreToast(`Equipped ${theme.name}!`); renderAll(); return;
-      }
-      if (appState.totalPoints < theme.price) return;
       previewThemeId = null;
       document.getElementById("preview-banner")?.classList.remove("active");
-      appState.totalSpent = roundPts(appState.totalSpent + theme.price);
-      appState.storePurchases = (appState.storePurchases || 0) + 1;
-      appState.unlockedThemes.push(themeId); appState.activeTheme = themeId;
-      applyTheme(themeId); recalculateTotalPoints(); saveState(appState);
-      showStoreToast(`Unlocked & equipped ${theme.name} for ${theme.price} pts!`);
+      if (!appState.unlockedThemes.includes(themeId)) {
+        appState.storePurchases = (appState.storePurchases || 0) + 1;
+        appState.unlockedThemes.push(themeId);
+      }
+      appState.activeTheme = themeId;
+      applyTheme(themeId);
+      saveState(appState);
+      showStoreToast(`Equipped ${theme.name}!`);
       renderAll();
     }
 
@@ -3360,7 +3606,6 @@
       if (frzEl) frzEl.textContent = `${appState.inventory.streakFreezes} / ${FREEZE_MAX}`;
       if (mltEl) mltEl.textContent = `${appState.inventory.pointMultipliers} / ${MULTIPLIER_MAX}`;
 
-      const slotCost = getNextSlotCost(appState.maxHabitSlots);
       const nextSlotNum = appState.maxHabitSlots + 1;
       const frzMaxed = appState.inventory.streakFreezes >= FREEZE_MAX;
       const mltMaxed = appState.inventory.pointMultipliers >= MULTIPLIER_MAX;
@@ -3368,13 +3613,41 @@
       const upgradesGrid = document.getElementById("store-upgrades-grid");
       if (upgradesGrid) {
         upgradesGrid.innerHTML = `
-          <div class="store-card"><div><div class="store-card-top"><span class="store-icon">➕</span><span class="store-badge">OWNED: ${appState.maxHabitSlots}</span></div><h3>Habit Slot #${nextSlotNum}</h3><p>Unlock an additional habit slot. No maximum cap (2nd: 25, 3rd: 100, 4th: 250, 5th+: 1000).</p></div><button type="button" class="buy-btn" id="buy-slot-btn" ${appState.totalPoints < slotCost ? "disabled" : ""}>Buy · ${slotCost} pts</button></div>
-          <div class="store-card"><div><div class="store-card-top"><span class="store-icon">❄️</span><span class="store-badge">IN BAG: ${appState.inventory.streakFreezes} / ${FREEZE_MAX}</span></div><h3>Streak Freeze</h3><p>Protects your daily streak if you miss a day of logging (max ${FREEZE_MAX} held).</p></div><button type="button" class="buy-btn" id="buy-freeze-btn" ${(frzMaxed || appState.totalPoints < FREEZE_PRICE) ? "disabled" : ""}>${frzMaxed ? `MAX (${FREEZE_MAX}/${FREEZE_MAX})` : `Buy · ${FREEZE_PRICE} pts`}</button></div>
-          <div class="store-card"><div><div class="store-card-top"><span class="store-icon">⚡</span><span class="store-badge">IN BAG: ${appState.inventory.pointMultipliers} / ${MULTIPLIER_MAX}</span></div><h3>2× Point Multiplier</h3><p>Automatically doubles the points earned on your next completed habit (max ${MULTIPLIER_MAX} held).</p></div><button type="button" class="buy-btn" id="buy-mult-btn" ${(mltMaxed || appState.totalPoints < MULTIPLIER_PRICE) ? "disabled" : ""}>${mltMaxed ? `MAX (${MULTIPLIER_MAX}/${MULTIPLIER_MAX})` : `Buy · ${MULTIPLIER_PRICE} pts`}</button></div>
+          <div class="store-card"><div><div class="store-card-top"><span class="store-icon">➕</span><span class="store-badge">OWNED: ${appState.maxHabitSlots}</span></div><h3>Habit Slot #${nextSlotNum}</h3><p>Unlock an additional habit slot. Currently free for testing!</p></div><button type="button" class="buy-btn" id="buy-slot-btn">Get Free · 0 pts</button></div>
+          <div class="store-card"><div><div class="store-card-top"><span class="store-icon">❄️</span><span class="store-badge">IN BAG: ${appState.inventory.streakFreezes} / ${FREEZE_MAX}</span></div><h3>Streak Freeze</h3><p>Protects your daily streak if you miss a day of logging (max ${FREEZE_MAX} held).</p></div><button type="button" class="buy-btn" id="buy-freeze-btn" ${frzMaxed ? "disabled" : ""}>${frzMaxed ? `MAX (${FREEZE_MAX}/${FREEZE_MAX})` : "Get Free · 0 pts"}</button></div>
+          <div class="store-card"><div><div class="store-card-top"><span class="store-icon">⚡</span><span class="store-badge">IN BAG: ${appState.inventory.pointMultipliers} / ${MULTIPLIER_MAX}</span></div><h3>2× Point Multiplier</h3><p>Automatically doubles the points earned on your next completed habit (max ${MULTIPLIER_MAX} held).</p></div><button type="button" class="buy-btn" id="buy-mult-btn" ${mltMaxed ? "disabled" : ""}>${mltMaxed ? `MAX (${MULTIPLIER_MAX}/${MULTIPLIER_MAX})` : "Get Free · 0 pts"}</button></div>
         `;
         document.getElementById("buy-slot-btn")?.addEventListener("click", purchaseHabitSlot);
         document.getElementById("buy-freeze-btn")?.addEventListener("click", purchaseStreakFreeze);
         document.getElementById("buy-mult-btn")?.addEventListener("click", purchaseMultiplier);
+      }
+
+      const bgsGrid = document.getElementById("store-avatar-bgs-grid");
+      if (bgsGrid) {
+        bgsGrid.innerHTML = ANIMATED_AVATAR_BGS.map((b) => {
+          const owned = appState.unlockedAvatarBgs.includes(b.id);
+          const equipped = appState.activeAvatarBg === b.id;
+          const btnHtml = equipped
+            ? `<button type="button" class="buy-btn equipped" disabled>Equipped</button>`
+            : owned
+            ? `<button type="button" class="buy-btn equip" data-bg-id="${b.id}">Equip</button>`
+            : `<button type="button" class="buy-btn" data-bg-id="${b.id}">Get Free · 0 pts</button>`;
+          return `
+            <div class="store-card">
+              <div>
+                <div class="store-card-top">
+                  <div class="store-avatar-preview">${renderAvatarBox(appState.activeAvatar, b.id, 58)}</div>
+                  <span class="store-badge">${equipped ? "ACTIVE" : owned ? "OWNED" : "FREE"}</span>
+                </div>
+                <h3 style="margin-top:8px;">${b.name}</h3>
+                <p>${b.desc}</p>
+              </div>
+              ${btnHtml}
+            </div>`;
+        }).join("");
+        bgsGrid.querySelectorAll("[data-bg-id]").forEach((btn) => {
+          btn.addEventListener("click", () => handleAvatarBgAction(btn.dataset.bgId));
+        });
       }
 
       const avatarsGrid = document.getElementById("store-avatars-grid");
@@ -3386,13 +3659,13 @@
             ? `<button type="button" class="buy-btn equipped" disabled>Equipped</button>`
             : owned
             ? `<button type="button" class="buy-btn equip" data-animal-id="${a.id}">Equip</button>`
-            : `<button type="button" class="buy-btn" data-animal-id="${a.id}" ${appState.totalPoints < a.price ? "disabled" : ""}>Buy · ${a.price} pts</button>`;
+            : `<button type="button" class="buy-btn" data-animal-id="${a.id}">Get Free · 0 pts</button>`;
           return `
             <div class="store-card">
               <div>
                 <div class="store-card-top">
-                  <div class="store-avatar-preview">${renderAvatarImg(a.id, 58)}</div>
-                  <span class="store-badge">${equipped ? "ACTIVE" : owned ? (a.price === 0 ? "STARTER" : "OWNED") : `${a.price} PTS`}</span>
+                  <div class="store-avatar-preview">${renderAvatarBox(a.id, appState.activeAvatarBg, 58)}</div>
+                  <span class="store-badge">${equipped ? "ACTIVE" : owned ? "OWNED" : "FREE"}</span>
                 </div>
                 <h3 style="margin-top:8px;">${a.name}</h3>
                 <p>${a.desc}</p>
@@ -3416,9 +3689,9 @@
             ? `<button type="button" class="buy-btn equip" data-theme-id="${t.id}">Equip Theme</button>`
             : `<div class="store-btn-row">
                  <button type="button" class="preview-btn" data-preview-id="${t.id}">Preview</button>
-                 <button type="button" class="buy-btn" data-theme-id="${t.id}" ${appState.totalPoints < t.price ? "disabled" : ""}>Buy · ${t.price} pts</button>
+                 <button type="button" class="buy-btn" data-theme-id="${t.id}">Get Free · 0 pts</button>
                </div>`;
-          return `<div class="store-card"><div><div class="store-card-top"><span class="store-icon">${t.icon}</span><span class="store-badge">${equipped ? "ACTIVE" : owned ? "OWNED" : `${t.price} PTS`}</span></div><h3>${t.name}</h3><p>${t.desc}</p></div>${btnHtml}</div>`;
+          return `<div class="store-card"><div><div class="store-card-top"><span class="store-icon">${t.icon}</span><span class="store-badge">${equipped ? "ACTIVE" : owned ? "OWNED" : "FREE"}</span></div><h3>${t.name}</h3><p>${t.desc}</p></div>${btnHtml}</div>`;
         }).join("");
         themesGrid.querySelectorAll("[data-theme-id]").forEach((btn) => {
           btn.addEventListener("click", () => handleThemeAction(btn.dataset.themeId));
@@ -3442,7 +3715,7 @@
       }
 
       const hudAvatar = document.getElementById("hud-avatar-container");
-      if (hudAvatar) hudAvatar.innerHTML = renderAvatarImg(appState.activeAvatar, 48);
+      if (hudAvatar) hudAvatar.innerHTML = renderAvatarBox(appState.activeAvatar, appState.activeAvatarBg, 48);
 
       const lifetimePts = getLifetimeEarnedPoints();
       const lvl = computeLevelFromLifetimePoints(lifetimePts);
@@ -3805,13 +4078,11 @@
         });
       });
 
-      // Top-left HUD portrait jumps straight to Social -> Profile
       document.getElementById("hud-profile-btn")?.addEventListener("click", () => {
         document.querySelector('.nav-btn[data-tab="social"]')?.click();
         document.querySelector('.social-tab-btn[data-social-tab="profile"]')?.click();
       });
 
-      // Post Composer (Title + Paragraph)
       document.getElementById("post-composer-form")?.addEventListener("submit", (e) => {
         e.preventDefault();
         const titleEl = document.getElementById("post-title-input");
@@ -3843,7 +4114,6 @@
         showSocialToast("Post published!");
       });
 
-      // Feed Filter Pills (All / Posts / Medals)
       document.querySelectorAll("#feed-filter-toggle button").forEach((btn) => {
         btn.addEventListener("click", () => {
           document.querySelectorAll("#feed-filter-toggle button").forEach((b) => b.classList.remove("active"));
@@ -3853,7 +4123,6 @@
         });
       });
 
-      // User Search Bar (Name, @handle, or Friend Code)
       const searchInput = document.getElementById("user-search-input");
       const searchResults = document.getElementById("user-search-results");
       if (searchInput && searchResults) {
@@ -3871,7 +4140,7 @@
             searchResults.innerHTML = matches.map((u) => `
               <button type="button" class="search-result-item" data-search-user="${escapeHtml(u.id)}">
                 <div class="search-result-left">
-                  <div class="avatar-circle" style="width:34px;height:34px;">${renderAvatarImg(u.avatarId, 34)}</div>
+                  <div class="avatar-circle" style="width:34px;height:34px;">${renderAvatarBox(u.avatarId, u.avatarBg || "default", 34)}</div>
                   <div>
                     <div style="font-weight:700;font-size:0.86rem;">${escapeHtml(u.name)} ${u.isBot ? `<span class="bot-tag">BOT</span>` : ""}</div>
                     <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);">${escapeHtml(u.handle)} · ${escapeHtml(u.code)}</div>
@@ -4015,7 +4284,7 @@
 
       openBtn.addEventListener("click", () => {
         if (appState.habits.length >= appState.maxHabitSlots) {
-          alert(`All habit slots are full (${appState.habits.length}/${appState.maxHabitSlots}). Buy another slot in the Store!`);
+          alert(`All habit slots are full (${appState.habits.length}/${appState.maxHabitSlots}). Grab another free slot in the Store!`);
           return;
         }
         editingHabitId = null; form.reset();
