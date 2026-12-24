@@ -1454,6 +1454,66 @@
 
     const STARTER_ANIMAL_IDS = ANIMAL_AVATARS.filter((a) => a.price === 0).map((a) => a.id);
 
+    // THEME-SPECIFIC TROPHY CASE COORDINATES (percentage of 16:9 image)
+    const TROPHY_LAYOUTS = {
+      midnight: {
+        rowY: [24.2, 49.6, 74.0],
+        leftX: [9.2, 16.0, 22.8, 29.6],
+        rightX: [70.4, 77.2, 84.0, 90.8],
+        consecration: { x: 50, y: 22.2 },
+        pillars: [{ x: 44.3, y: 47.5 }, { x: 55.7, y: 47.5 }, { x: 44.3, y: 72.0 }, { x: 55.7, y: 72.0 }]
+      },
+      daylight: {
+        rowY: [24.2, 49.6, 74.0],
+        leftX: [9.2, 16.0, 22.8, 29.6],
+        rightX: [70.4, 77.2, 84.0, 90.8],
+        consecration: { x: 50, y: 22.2 },
+        pillars: [{ x: 44.3, y: 47.5 }, { x: 55.7, y: 47.5 }, { x: 44.3, y: 72.0 }, { x: 55.7, y: 72.0 }]
+      },
+      fall: {
+        rowY: [33.5, 56.5, 79.0],
+        leftX: [8.0, 15.6, 23.2, 30.8],
+        rightX: [69.2, 76.8, 84.4, 92.0],
+        consecration: { x: 50, y: 28.0 },
+        pillars: [{ x: 44.2, y: 55.5 }, { x: 55.8, y: 55.5 }, { x: 44.2, y: 79.0 }, { x: 55.8, y: 79.0 }]
+      },
+      winter: {
+        rowY: [33.0, 56.0, 78.5],
+        leftX: [9.8, 17.5, 25.2, 32.8],
+        rightX: [67.2, 74.8, 82.5, 90.2],
+        consecration: { x: 50, y: 28.5 },
+        pillars: [{ x: 44.8, y: 53.5 }, { x: 55.2, y: 53.5 }, { x: 44.8, y: 75.5 }, { x: 55.2, y: 75.5 }]
+      },
+      summer: {
+        rowY: [33.5, 56.0, 78.0],
+        leftX: [10.0, 17.4, 24.8, 32.2],
+        rightX: [67.8, 75.2, 82.6, 90.0],
+        consecration: { x: 50, y: 28.5 },
+        pillars: [{ x: 44.8, y: 53.5 }, { x: 55.2, y: 53.5 }, { x: 44.8, y: 76.5 }, { x: 55.2, y: 76.5 }]
+      },
+      spring: {
+        rowY: [35.0, 57.0, 78.0],
+        leftX: [10.5, 17.7, 24.9, 32.1],
+        rightX: [67.9, 75.1, 82.3, 89.5],
+        consecration: { x: 50, y: 31.0 },
+        pillars: [{ x: 44.8, y: 56.0 }, { x: 55.2, y: 56.0 }, { x: 44.8, y: 78.0 }, { x: 55.2, y: 78.0 }]
+      },
+      sunrise: {
+        rowY: [32.5, 56.5, 80.5],
+        leftX: [8.0, 15.8, 23.6, 31.4],
+        rightX: [68.6, 76.4, 84.2, 92.0],
+        consecration: { x: 50, y: 29.5 },
+        pillars: [{ x: 44.0, y: 56.5 }, { x: 56.0, y: 56.5 }, { x: 44.0, y: 80.5 }, { x: 56.0, y: 80.5 }]
+      },
+      dusk: {
+        rowY: [33.5, 56.5, 79.5],
+        leftX: [8.2, 16.0, 23.8, 31.6],
+        rightX: [68.4, 76.2, 84.0, 91.8],
+        consecration: { x: 50, y: 29.5 },
+        pillars: [{ x: 44.2, y: 56.5 }, { x: 55.8, y: 56.5 }, { x: 44.2, y: 79.5 }, { x: 55.8, y: 79.5 }]
+      }
+    };
+
     function getAnimalById(id) {
       return ANIMAL_AVATARS.find((a) => a.id === id) || ANIMAL_AVATARS[0];
     }
@@ -2445,9 +2505,11 @@
       const spotsHtml = [];
       function registerTooltip(id, title, tierLabel, nextHtml) { tooltipData.push({ id, title, tierLabel, nextHtml }); }
 
-      const rowY = [24.2, 49.6, 74.0];
-      const leftX = [9.2, 16.0, 22.8, 29.6];
-      const rightX = [70.4, 77.2, 84.0, 90.8];
+      const activeThemeKey = previewThemeId || appState.activeTheme || "midnight";
+      const layout = TROPHY_LAYOUTS[activeThemeKey] || TROPHY_LAYOUTS.midnight;
+      const rowY = layout.rowY;
+      const leftX = layout.leftX;
+      const rightX = layout.rightX;
 
       for (let s = 0; s < 3; s++) {
         for (let c = 0; c < 4; c++) {
@@ -2490,9 +2552,9 @@
           ? `<strong>Next (${nextConsecrationTier.name}):</strong> Bring all 4 Pillar Awards up to at least <strong>${nextConsecrationTier.name} (${nextConsecrationTier.days}-day streak)</strong>.`
           : `<strong>Supreme Mastery!</strong> All 4 Pillars have reached the Prismatic Astral Star.`
       );
-      spotsHtml.push(`<div class="award-spot consecration-spot ${consecrationTier ? "unlocked" : ""}" style="left:50%;top:22.2%;animation-delay:-0.5s;" data-spot-id="spot-consecration">${consecrationTier ? renderBadgeChipHtml(consecrationTier, true, "xlarge") : `<span class="spot-placeholder-icon" style="font-size:clamp(1.2rem,2.4vw,2rem);color:#f5b942;">✦</span>`}<span class="spot-label">Consecration</span></div>`);
+      spotsHtml.push(`<div class="award-spot consecration-spot ${consecrationTier ? "unlocked" : ""}" style="left:${layout.consecration.x}%;top:${layout.consecration.y}%;animation-delay:-0.5s;" data-spot-id="spot-consecration">${consecrationTier ? renderBadgeChipHtml(consecrationTier, true, "xlarge") : `<span class="spot-placeholder-icon" style="font-size:clamp(1.2rem,2.4vw,2rem);color:#f5b942;">✦</span>`}<span class="spot-label">Consecration</span></div>`);
 
-      const pillarCoords = [{ x: 44.3, y: 47.5 }, { x: 55.7, y: 47.5 }, { x: 44.3, y: 72.0 }, { x: 55.7, y: 72.0 }];
+      const pillarCoords = layout.pillars;
       pillarResults.forEach((p, idx) => {
         const spotId = `spot-pillar-${p.pillar}`;
         const label = p.pillar.charAt(0).toUpperCase() + p.pillar.slice(1);
