@@ -240,12 +240,32 @@
       display: flex; flex-direction: column; padding: 12px; gap: 12px;
     }
 
+    /* LOCK DESKTOP VIEWPORT SO THE WHOLE PAGE NEVER SCROLLS */
+    @media (min-width: 1181px) {
+      html, body { height: 100vh; overflow: hidden; }
+      .app-shell { height: 100vh; min-height: 0; overflow: hidden; }
+      .view-container { flex: 1; min-height: 0; overflow: hidden; }
+      .tab-panel { min-height: 0; overflow: hidden; }
+      .tab-panel.active { height: 100%; }
+      .full-panel { height: 100%; overflow-y: auto; }
+      .dashboard-grid { height: 100%; min-height: 0; flex: 1; }
+      .col-side, .col-center { height: 100%; min-height: 0; overflow: hidden; }
+      .habits-list { flex: 1; min-height: 0; overflow-y: auto; }
+    }
+
+    /* Highlight selected habit card or category row */
+    .habit-card.is-selected,
+    .overview-pillar-row.is-selected {
+      border: 2px solid var(--pillar-spiritual) !important;
+      box-shadow: 0 0 14px rgba(92, 200, 255, 0.35);
+    }
+
     /* THEME PREVIEW BANNER */
     .preview-banner {
       display: none; align-items: center; justify-content: space-between; flex-wrap: wrap;
       gap: 10px; padding: 10px 18px; border-radius: 10px;
       background: var(--glass-bg); border: 1.5px solid var(--pillar-spiritual);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); backdrop-filter: blur(12px); flex-shrink: 0;
     }
     .preview-banner.active { display: flex; }
     .preview-banner-text { font-size: 0.88rem; font-weight: 700; color: var(--text-main); }
@@ -318,15 +338,13 @@
     .tab-panel { display: none; flex: 1; min-height: 0; }
     .tab-panel.active { display: flex; flex-direction: column; }
 
-    /* FIXED-HEIGHT DESKTOP DASHBOARD GRID + SCROLLABLE HABITS */
     .dashboard-grid {
       flex: 1;
       display: grid;
       grid-template-columns: 310px 1fr 310px;
       gap: 12px;
       align-items: stretch;
-      height: calc(100vh - 150px);
-      min-height: 520px;
+      min-height: 0;
     }
     .panel-card { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 10px; padding: 16px; backdrop-filter: blur(12px); }
     .full-panel { flex: 1; padding: 24px; }
@@ -352,7 +370,7 @@
       padding: 4px 8px; font-family: var(--font-mono); font-size: 0.78rem; color-scheme: dark;
     }
 
-    .col-side { display: flex; flex-direction: column; min-height: 0; height: 100%; }
+    .col-side { display: flex; flex-direction: column; min-height: 0; }
     .col-right-stack { gap: 12px; overflow-y: auto; }
     .empty-slot-box {
       flex: 1; display: flex; align-items: center; justify-content: center;
@@ -360,18 +378,21 @@
       border: 1px dashed var(--glass-border); border-radius: 8px;
     }
     .empty-slot-box.compact { min-height: 120px; }
-    .col-center { display: flex; flex-direction: column; min-height: 0; height: 100%; }
+    .col-center { display: flex; flex-direction: column; min-height: 0; }
 
     .habits-list {
       flex: 1; min-height: 0; overflow-y: auto; padding-right: 4px;
       display: flex; flex-direction: column; gap: 10px;
     }
     .habits-list::-webkit-scrollbar,
-    .col-right-stack::-webkit-scrollbar { width: 6px; }
+    .col-right-stack::-webkit-scrollbar,
+    .full-panel::-webkit-scrollbar { width: 6px; }
     .habits-list::-webkit-scrollbar-track,
-    .col-right-stack::-webkit-scrollbar-track { background: transparent; }
+    .col-right-stack::-webkit-scrollbar-track,
+    .full-panel::-webkit-scrollbar-track { background: transparent; }
     .habits-list::-webkit-scrollbar-thumb,
-    .col-right-stack::-webkit-scrollbar-thumb { background: rgba(147, 176, 201, 0.35); border-radius: 99px; }
+    .col-right-stack::-webkit-scrollbar-thumb,
+    .full-panel::-webkit-scrollbar-thumb { background: rgba(147, 176, 201, 0.35); border-radius: 99px; }
 
     .chart-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .range-btn {
@@ -404,9 +425,7 @@
     .tooltip-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
     .tooltip-sub { color: var(--text-muted); font-size: 0.7rem; }
 
-    /* =====================================================================
-       AVATAR BACKGROUNDS (7 FREE RAINBOW + 5 ANIMATED STORE SCENES)
-       ===================================================================== */
+    /* AVATAR BACKGROUNDS (7 FREE RAINBOW + 5 ANIMATED STORE SCENES) */
     .avatar-bg-box {
       position: relative; overflow: hidden; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
@@ -419,7 +438,6 @@
     }
     .avatar-scene-layer { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
 
-    /* Rainbow free solid-gradient backgrounds */
     .bg-rainbow-red    { background: radial-gradient(circle at 30% 25%, #fca5a5, #dc2626 65%, #7f1d1d 100%) !important; }
     .bg-rainbow-orange { background: radial-gradient(circle at 30% 25%, #fed7aa, #ea580c 65%, #7c2d12 100%) !important; }
     .bg-rainbow-yellow { background: radial-gradient(circle at 30% 25%, #fef08a, #eab308 65%, #854d0e 100%) !important; }
@@ -428,28 +446,17 @@
     .bg-rainbow-indigo { background: radial-gradient(circle at 30% 25%, #a5b4fc, #4f46e5 65%, #312e81 100%) !important; }
     .bg-rainbow-violet { background: radial-gradient(circle at 30% 25%, #d8b4fe, #9333ea 65%, #581c87 100%) !important; }
 
-    /* 1. NIGHT SKY */
     .bg-scene-night { background: radial-gradient(circle at 75% 22%, #1e295a 0%, #0b1026 55%, #040611 100%) !important; }
     .scene-moon { position: absolute; top: 14%; right: 16%; width: 22%; height: 22%; border-radius: 50%; background: #fef9c3; box-shadow: 0 0 12px rgba(254, 249, 195, 0.75); }
     .scene-star { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; animation: av-twinkle 2.4s ease-in-out infinite; }
-    .scene-shooting-star {
-      position: absolute; top: 18%; left: -30%; width: 42%; height: 2px;
-      background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.95));
-      transform: rotate(24deg); opacity: 0; animation: av-shoot 5.5s ease-in-out infinite;
-    }
+    .scene-shooting-star { position: absolute; top: 18%; left: -30%; width: 42%; height: 2px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.95)); transform: rotate(24deg); opacity: 0; animation: av-shoot 5.5s ease-in-out infinite; }
     @keyframes av-twinkle { 0%, 100% { opacity: 0.25; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.25); } }
-    @keyframes av-shoot {
-      0%, 72% { transform: translate(-20%, 0) rotate(24deg); opacity: 0; }
-      76% { opacity: 1; }
-      88%, 100% { transform: translate(260%, 180%) rotate(24deg); opacity: 0; }
-    }
+    @keyframes av-shoot { 0%, 72% { transform: translate(-20%, 0) rotate(24deg); opacity: 0; } 76% { opacity: 1; } 88%, 100% { transform: translate(260%, 180%) rotate(24deg); opacity: 0; } }
 
-    /* 2. WINTER SNOW */
     .bg-scene-winter { background: linear-gradient(180deg, #1d4e89 0%, #4b8bbe 58%, #b9dcf2 100%) !important; }
     .scene-flake { position: absolute; top: -12%; border-radius: 50%; background: #ffffff; box-shadow: 0 0 4px rgba(255,255,255,0.85); animation: av-snow linear infinite; }
     @keyframes av-snow { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 0.95; } 85% { opacity: 0.9; } 100% { transform: translate(8px, 120px); opacity: 0; } }
 
-    /* 3. ISLAND PARADISE: Swaying palm + layered rolling SVG waves with white foam crests */
     .bg-scene-island { background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 48%, #0284c7 62%, #0369a1 100%) !important; }
     .scene-sun { position: absolute; top: 8%; left: 12%; width: 24%; height: 24%; border-radius: 50%; background: radial-gradient(circle, #fef08a 0%, #facc15 65%, rgba(250,204,21,0) 100%); }
     .scene-palm { position: absolute; bottom: 26%; right: 2%; width: 48%; height: 58%; transform-origin: bottom center; animation: av-palm-sway 4.2s ease-in-out infinite; }
@@ -460,14 +467,12 @@
     @keyframes av-wave-slide { 0% { transform: translateX(0); } 100% { transform: translateX(25%); } }
     @keyframes av-wave-slide-rev { 0% { transform: translateX(25%); } 100% { transform: translateX(0); } }
 
-    /* 4. STORMY RAIN */
     .bg-scene-storm { background: linear-gradient(180deg, #111827 0%, #1f2937 60%, #334155 100%) !important; }
     .scene-lightning-flash { position: absolute; inset: 0; background: rgba(224, 242, 254, 0.85); opacity: 0; animation: av-lightning 7.5s linear infinite; }
     .scene-raindrop { position: absolute; top: -20%; width: 1.5px; height: 22%; background: linear-gradient(180deg, rgba(186,230,253,0), rgba(186,230,253,0.85)); transform: rotate(12deg); animation: av-rain linear infinite; }
     @keyframes av-rain { 0% { transform: translate(0, 0) rotate(12deg); opacity: 0; } 15% { opacity: 0.9; } 100% { transform: translate(-22px, 145px) rotate(12deg); opacity: 0; } }
     @keyframes av-lightning { 0%, 84%, 87%, 90%, 100% { opacity: 0; } 85% { opacity: 0.78; } 88% { opacity: 0.52; } }
 
-    /* 5. AUTUMN BREEZE */
     .bg-scene-autumn { background: linear-gradient(180deg, #7c2d12 0%, #c2410c 46%, #f59e0b 100%) !important; }
     .scene-autumn-tree { position: absolute; bottom: -2%; left: -4%; width: 58%; height: 70%; opacity: 0.9; }
     .scene-leaf { position: absolute; top: -12%; width: 7px; height: 5px; border-radius: 60% 0 60% 0; animation: av-leaf linear infinite; }
@@ -480,26 +485,14 @@
     .bg-picker-section { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--glass-border); }
     .bg-picker-label { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 8px; }
     .bg-swatch-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .bg-swatch-btn {
-      width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
-      border: 2px solid rgba(255, 255, 255, 0.35); position: relative; overflow: hidden;
-      transition: transform 0.12s ease, border-color 0.15s ease;
-    }
+    .bg-swatch-btn { width: 34px; height: 34px; border-radius: 50%; cursor: pointer; border: 2px solid rgba(255, 255, 255, 0.35); position: relative; overflow: hidden; transition: transform 0.12s ease, border-color 0.15s ease; }
     .bg-swatch-btn:hover { transform: scale(1.1); }
     .bg-swatch-btn.active { border-color: #ffffff; box-shadow: 0 0 0 2px var(--pos-green); transform: scale(1.08); }
     .bg-swatch-btn:disabled { opacity: 0.38; cursor: not-allowed; }
     .bg-swatch-default { background: linear-gradient(135deg, var(--bg-deep), var(--bg-mid), var(--bg-teal)); }
 
-    .habit-popover {
-      position: fixed; pointer-events: none; display: none; z-index: 250; width: 278px;
-      background: var(--glass-bg); border: 1px solid var(--glass-border);
-      border-radius: 12px; padding: 14px; backdrop-filter: blur(16px);
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.26); color: var(--text-main);
-    }
-    .habit-popover-header {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      padding-bottom: 9px; margin-bottom: 10px; border-bottom: 1px solid var(--glass-border);
-    }
+    .habit-popover { position: fixed; pointer-events: none; display: none; z-index: 250; width: 278px; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 12px; padding: 14px; backdrop-filter: blur(16px); box-shadow: 0 16px 38px rgba(0, 0, 0, 0.26); color: var(--text-main); }
+    .habit-popover-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 9px; margin-bottom: 10px; border-bottom: 1px solid var(--glass-border); }
     .habit-popover-title { display: flex; align-items: center; gap: 7px; font-size: 0.92rem; font-weight: 700; color: var(--text-main); }
     .habit-popover-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     .popover-stat { background: var(--glass-bg-inner); border: 1px solid var(--glass-border); border-radius: 8px; padding: 7px 9px; }
@@ -507,10 +500,7 @@
     .popover-stat-val { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: var(--text-main); }
     .popover-stat-val.pos { color: var(--pos-green); }
     .popover-stat-val.neg { color: #ff6b61; }
-    .popover-week {
-      display: flex; justify-content: space-between; align-items: center; padding: 8px 9px;
-      background: var(--glass-bg-inner); border: 1px solid var(--glass-border); border-radius: 8px; margin-bottom: 9px;
-    }
+    .popover-week { display: flex; justify-content: space-between; align-items: center; padding: 8px 9px; background: var(--glass-bg-inner); border: 1px solid var(--glass-border); border-radius: 8px; margin-bottom: 9px; }
     .popover-week-label { font-size: 0.66rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
     .popover-dots { display: flex; gap: 5px; }
     .popover-dot { width: 11px; height: 11px; border-radius: 50%; background: rgba(147, 176, 201, 0.28); border: 1px solid rgba(147, 176, 201, 0.45); }
@@ -520,11 +510,7 @@
     .popover-footer { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); }
 
     /* 3D FUTURISTIC MEDALS & GEMS */
-    .streak-badge-chip {
-      position: relative; display: inline-flex; align-items: center; justify-content: center;
-      width: 22px; height: 22px; border-radius: 50%; overflow: hidden; flex-shrink: 0; font-size: 0.85rem; line-height: 1;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.6), inset 0 -2px 4px rgba(0, 0, 0, 0.4);
-    }
+    .streak-badge-chip { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; overflow: hidden; flex-shrink: 0; font-size: 0.85rem; line-height: 1; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.6), inset 0 -2px 4px rgba(0, 0, 0, 0.4); }
     .streak-badge-chip.large { width: 52px; height: 52px; font-size: 1.6rem; }
     .streak-badge-chip.xlarge { width: 72px; height: 72px; font-size: 2.2rem; }
     .streak-badge-chip.metal-bronze { background: radial-gradient(circle at 28% 24%, #ffdfb8 0%, #e09145 36%, #9c5319 72%, #4a2305 100%); border: 1.5px solid #ffd19e; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5), 0 0 12px rgba(224, 145, 69, 0.45), inset 0 2px 5px rgba(255, 240, 220, 0.75), inset 0 -3px 6px rgba(60, 25, 0, 0.6); }
@@ -676,7 +662,7 @@
       border-radius: 14px; border: 1px solid rgba(103, 182, 214, 0.35);
       background: linear-gradient(rgba(6, 20, 36, 0.14), rgba(4, 14, 26, 0.2)), url("trophy-case-bg.jpg") center / 100% 100% no-repeat;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 40px rgba(0, 0, 0, 0.45);
-      overflow: hidden; perspective: 900px;
+      overflow: hidden; perspective: 900px; flex-shrink: 0;
     }
     @keyframes award-float { 0%, 100% { transform: translate(-50%, -50%) translateY(0px); } 50% { transform: translate(-50%, -50%) translateY(-7px); } }
     @keyframes shadow-pulse { 0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.85; } 50% { transform: translateX(-50%) scale(0.76); opacity: 0.4; } }
@@ -703,7 +689,7 @@
     .sub-card { flex: 0 0 auto; display: flex; flex-direction: column; }
     .placeholder-text { color: var(--text-muted); font-size: 0.86rem; line-height: 1.5; }
 
-    .habit-card { position: relative; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--glass-border); background: var(--glass-bg-inner); display: flex; flex-direction: column; gap: 6px; transition: border-color 0.15s ease, transform 0.12s ease; flex-shrink: 0; }
+    .habit-card { position: relative; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--glass-border); background: var(--glass-bg-inner); display: flex; flex-direction: column; gap: 6px; transition: border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease; flex-shrink: 0; cursor: pointer; }
     .habit-card:hover { border-color: var(--pillar-spiritual); }
     .habit-card.pillar-physical { background: rgba(255, 183, 128, 0.12); border-color: rgba(255, 183, 128, 0.35); }
     .habit-card.pillar-spiritual { background: rgba(203, 166, 247, 0.12); border-color: rgba(203, 166, 247, 0.35); }
@@ -730,13 +716,14 @@
     .habit-card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 2px; font-family: var(--font-mono); font-size: 0.76rem; }
     .habit-points-badge { font-weight: 700; color: var(--pos-green); }
 
-    /* GOAL OVERVIEW PILLAR & OVERALL PROGRESS ROWS WITH TREND CHECKBOXES */
+    /* GOAL OVERVIEW PILLAR & OVERALL PROGRESS ROWS */
     .overview-list { display: flex; flex-direction: column; gap: 10px; font-size: 0.82rem; }
     .overview-pillar-row {
       display: flex; flex-direction: column; gap: 6px;
       padding: 9px 10px; border-radius: 8px;
       background: var(--glass-bg-inner); border: 1px solid var(--glass-border);
-      transition: border-color 0.15s ease, background 0.15s ease;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
     }
     .overview-pillar-row:hover { border-color: var(--pillar-spiritual); }
     .overview-pillar-row.overall-row { border-width: 1.5px; border-color: var(--pillar-spiritual); padding: 11px 11px; }
@@ -849,7 +836,6 @@
     <header class="terminal-header">
       <div class="top-row">
         <div class="header-left-hud">
-          <!-- ALWAYS-VISIBLE ANIMAL AVATAR & GENTLE RAMP LEVEL BAR -->
           <button type="button" class="hud-profile-btn" id="hud-profile-btn" title="Open your Profile">
             <div class="hud-avatar-frame" id="hud-avatar-container"></div>
             <div class="hud-level-info">
@@ -930,7 +916,7 @@
           <aside class="col-side col-right-stack">
             <div class="panel-card sub-card">
               <div class="panel-header"><h2>GOAL OVERVIEW</h2></div>
-              <p class="placeholder-text" style="font-size:0.72rem;margin:-6px 0 8px;">Check to pin trend lines. Hover any row to preview.</p>
+              <p class="placeholder-text" style="font-size:0.72rem;margin:-6px 0 8px;">Check to pin trend lines. Click a card or row to lock its graph.</p>
               <div id="goal-overview" class="overview-list"></div>
             </div>
           </aside>
@@ -949,7 +935,6 @@
 
             <div class="store-toast" id="social-toast" style="margin:0;text-align:center;"></div>
 
-            <!-- SUB-TAB 1: LIVE -->
             <div class="social-view active" id="social-view-live">
               <div class="live-toolbar">
                 <div class="user-search-wrap">
@@ -979,12 +964,10 @@
               <div id="activity-feed-list" style="display:flex;flex-direction:column;gap:12px;"></div>
             </div>
 
-            <!-- SUB-TAB 2: PROFILE -->
             <div class="social-view" id="social-view-profile">
               <div class="profile-hero-card" id="my-profile-preview"></div>
             </div>
 
-            <!-- SUB-TAB 3: LEADERBOARD -->
             <div class="social-view" id="social-view-leaderboard">
               <div class="social-topbar">
                 <div class="friend-code-box">
@@ -1293,9 +1276,9 @@
   <script>
     const GOAL_BONUS_PTS = 5;
     const ALL_PILLARS_BONUS_PTS = 10;
-    const FREEZE_PRICE = 0;       // Free for testing
+    const FREEZE_PRICE = 0;
     const FREEZE_MAX = 3;
-    const MULTIPLIER_PRICE = 0;   // Free for testing
+    const MULTIPLIER_PRICE = 0;
     const MULTIPLIER_MAX = 10;
 
     function roundPts(n) { return Math.round((Number(n) || 0) * 100) / 100; }
@@ -1330,23 +1313,16 @@
       return `hsl(${hue}, 86%, 48%)`;
     }
 
-    function generateFriendCode() {
-      return `CONSEC-${Math.floor(1000 + Math.random() * 9000)}`;
-    }
+    function generateFriendCode() { return `CONSEC-${Math.floor(1000 + Math.random() * 9000)}`; }
 
     function computeLevelFromLifetimePoints(totalEarned) {
       const pts = Math.max(0, Number(totalEarned) || 0);
-      let level = 1;
-      let startOfLevel = 0;
-      let stepSize = 50;
+      let level = 1, startOfLevel = 0, stepSize = 50;
       while (pts >= startOfLevel + stepSize && level < 500) {
-        startOfLevel += stepSize;
-        level += 1;
-        stepSize = 50 + (level - 1) * 25;
+        startOfLevel += stepSize; level += 1; stepSize = 50 + (level - 1) * 25;
       }
       const currentInLevel = roundPts(pts - startOfLevel);
-      const pct = Math.max(0, Math.min(100, (currentInLevel / stepSize) * 100));
-      return { level, currentInLevel, neededForNext: stepSize, pct };
+      return { level, currentInLevel, neededForNext: stepSize, pct: Math.max(0, Math.min(100, (currentInLevel / stepSize) * 100)) };
     }
 
     const RAINBOW_AVATAR_BGS = [
@@ -1370,81 +1346,25 @@
 
     function getAvatarBgClass(bgId) {
       if (!bgId || bgId === "default") return "";
-      if (bgId.startsWith("rainbow-")) return `bg-${bgId}`;
-      if (bgId.startsWith("scene-")) return `bg-${bgId}`;
+      if (bgId.startsWith("rainbow-") || bgId.startsWith("scene-")) return `bg-${bgId}`;
       return "";
     }
 
     function getSceneInnerHtml(bgId) {
       if (bgId === "scene-night") {
-        return `
-          <div class="avatar-scene-layer">
-            <span class="scene-moon"></span>
-            <span class="scene-star" style="top:18%;left:18%;animation-delay:0s;"></span>
-            <span class="scene-star" style="top:34%;left:32%;animation-delay:0.8s;"></span>
-            <span class="scene-star" style="top:22%;left:52%;animation-delay:1.4s;"></span>
-            <span class="scene-star" style="top:54%;left:16%;animation-delay:0.5s;"></span>
-            <span class="scene-star" style="top:46%;right:14%;animation-delay:1.9s;"></span>
-            <span class="scene-star" style="top:68%;right:26%;animation-delay:1.1s;"></span>
-            <span class="scene-shooting-star"></span>
-          </div>`;
+        return `<div class="avatar-scene-layer"><span class="scene-moon"></span><span class="scene-star" style="top:18%;left:18%;animation-delay:0s;"></span><span class="scene-star" style="top:34%;left:32%;animation-delay:0.8s;"></span><span class="scene-star" style="top:22%;left:52%;animation-delay:1.4s;"></span><span class="scene-star" style="top:54%;left:16%;animation-delay:0.5s;"></span><span class="scene-star" style="top:46%;right:14%;animation-delay:1.9s;"></span><span class="scene-star" style="top:68%;right:26%;animation-delay:1.1s;"></span><span class="scene-shooting-star"></span></div>`;
       }
       if (bgId === "scene-winter") {
-        return `
-          <div class="avatar-scene-layer">
-            <span class="scene-flake" style="left:12%;width:4px;height:4px;animation-duration:4.2s;animation-delay:0s;"></span>
-            <span class="scene-flake" style="left:28%;width:3px;height:3px;animation-duration:3.6s;animation-delay:1.2s;"></span>
-            <span class="scene-flake" style="left:48%;width:5px;height:5px;animation-duration:4.8s;animation-delay:0.4s;"></span>
-            <span class="scene-flake" style="left:66%;width:3px;height:3px;animation-duration:3.9s;animation-delay:2.1s;"></span>
-            <span class="scene-flake" style="left:82%;width:4px;height:4px;animation-duration:4.5s;animation-delay:0.9s;"></span>
-          </div>`;
+        return `<div class="avatar-scene-layer"><span class="scene-flake" style="left:12%;width:4px;height:4px;animation-duration:4.2s;animation-delay:0s;"></span><span class="scene-flake" style="left:28%;width:3px;height:3px;animation-duration:3.6s;animation-delay:1.2s;"></span><span class="scene-flake" style="left:48%;width:5px;height:5px;animation-duration:4.8s;animation-delay:0.4s;"></span><span class="scene-flake" style="left:66%;width:3px;height:3px;animation-duration:3.9s;animation-delay:2.1s;"></span><span class="scene-flake" style="left:82%;width:4px;height:4px;animation-duration:4.5s;animation-delay:0.9s;"></span></div>`;
       }
       if (bgId === "scene-island") {
-        return `
-          <div class="avatar-scene-layer">
-            <span class="scene-sun"></span>
-            <svg class="scene-palm" viewBox="0 0 64 72" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M36 72 C34 52, 28 36, 22 20" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
-              <path d="M22 20 C10 14, 4 22, 2 30" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
-              <path d="M22 20 C18 8, 8 6, 4 10" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
-              <path d="M22 20 C32 8, 46 8, 52 16" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
-              <path d="M22 20 C36 22, 46 28, 48 36" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
-            </svg>
-            <svg class="scene-wave-svg back" viewBox="0 0 240 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M0 24 Q 30 6, 60 24 T 120 24 T 180 24 T 240 24 L 240 60 L 0 60 Z" fill="#0284c7"/>
-              <path d="M0 24 Q 30 6, 60 24 T 120 24 T 180 24 T 240 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="3"/>
-            </svg>
-            <svg class="scene-wave-svg front" viewBox="0 0 240 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M0 30 Q 30 10, 60 30 T 120 30 T 180 30 T 240 30 L 240 60 L 0 60 Z" fill="#0ea5e9"/>
-              <path d="M0 30 Q 30 10, 60 30 T 120 30 T 180 30 T 240 30" fill="none" stroke="rgba(255,255,255,0.92)" stroke-width="3.5"/>
-            </svg>
-          </div>`;
+        return `<div class="avatar-scene-layer"><span class="scene-sun"></span><svg class="scene-palm" viewBox="0 0 64 72" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M36 72 C34 52, 28 36, 22 20" stroke="#78350f" stroke-width="5" stroke-linecap="round"/><path d="M22 20 C10 14, 4 22, 2 30" stroke="#15803d" stroke-width="4" stroke-linecap="round"/><path d="M22 20 C18 8, 8 6, 4 10" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/><path d="M22 20 C32 8, 46 8, 52 16" stroke="#15803d" stroke-width="4" stroke-linecap="round"/><path d="M22 20 C36 22, 46 28, 48 36" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/></svg><svg class="scene-wave-svg back" viewBox="0 0 240 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 24 Q 30 6, 60 24 T 120 24 T 180 24 T 240 24 L 240 60 L 0 60 Z" fill="#0284c7"/><path d="M0 24 Q 30 6, 60 24 T 120 24 T 180 24 T 240 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="3"/></svg><svg class="scene-wave-svg front" viewBox="0 0 240 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 30 Q 30 10, 60 30 T 120 30 T 180 30 T 240 30 L 240 60 L 0 60 Z" fill="#0ea5e9"/><path d="M0 30 Q 30 10, 60 30 T 120 30 T 180 30 T 240 30" fill="none" stroke="rgba(255,255,255,0.92)" stroke-width="3.5"/></svg></div>`;
       }
       if (bgId === "scene-storm") {
-        return `
-          <div class="avatar-scene-layer">
-            <span class="scene-raindrop" style="left:18%;animation-duration:0.85s;animation-delay:0s;"></span>
-            <span class="scene-raindrop" style="left:36%;animation-duration:0.75s;animation-delay:0.3s;"></span>
-            <span class="scene-raindrop" style="left:54%;animation-duration:0.9s;animation-delay:0.15s;"></span>
-            <span class="scene-raindrop" style="left:72%;animation-duration:0.8s;animation-delay:0.5s;"></span>
-            <span class="scene-raindrop" style="left:88%;animation-duration:0.78s;animation-delay:0.25s;"></span>
-            <span class="scene-lightning-flash"></span>
-          </div>`;
+        return `<div class="avatar-scene-layer"><span class="scene-raindrop" style="left:18%;animation-duration:0.85s;animation-delay:0s;"></span><span class="scene-raindrop" style="left:36%;animation-duration:0.75s;animation-delay:0.3s;"></span><span class="scene-raindrop" style="left:54%;animation-duration:0.9s;animation-delay:0.15s;"></span><span class="scene-raindrop" style="left:72%;animation-duration:0.8s;animation-delay:0.5s;"></span><span class="scene-raindrop" style="left:88%;animation-duration:0.78s;animation-delay:0.25s;"></span><span class="scene-lightning-flash"></span></div>`;
       }
       if (bgId === "scene-autumn") {
-        return `
-          <div class="avatar-scene-layer">
-            <svg class="scene-autumn-tree" viewBox="0 0 64 72" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M20 72 C22 54, 24 42, 22 28" stroke="#451a03" stroke-width="6" stroke-linecap="round"/>
-              <circle cx="22" cy="24" r="18" fill="#ea580c" opacity="0.88"/>
-              <circle cx="10" cy="30" r="11" fill="#dc2626" opacity="0.82"/>
-              <circle cx="34" cy="28" r="12" fill="#f59e0b" opacity="0.85"/>
-            </svg>
-            <span class="scene-leaf" style="left:28%;background:#ef4444;animation-duration:4.6s;animation-delay:0s;"></span>
-            <span class="scene-leaf" style="left:52%;background:#f59e0b;animation-duration:5.2s;animation-delay:1.4s;"></span>
-            <span class="scene-leaf" style="left:74%;background:#ea580c;animation-duration:4.1s;animation-delay:0.7s;"></span>
-            <span class="scene-leaf" style="left:42%;background:#fbbf24;animation-duration:4.9s;animation-delay:2.2s;"></span>
-          </div>`;
+        return `<div class="avatar-scene-layer"><svg class="scene-autumn-tree" viewBox="0 0 64 72" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 72 C22 54, 24 42, 22 28" stroke="#451a03" stroke-width="6" stroke-linecap="round"/><circle cx="22" cy="24" r="18" fill="#ea580c" opacity="0.88"/><circle cx="10" cy="30" r="11" fill="#dc2626" opacity="0.82"/><circle cx="34" cy="28" r="12" fill="#f59e0b" opacity="0.85"/></svg><span class="scene-leaf" style="left:28%;background:#ef4444;animation-duration:4.6s;animation-delay:0s;"></span><span class="scene-leaf" style="left:52%;background:#f59e0b;animation-duration:5.2s;animation-delay:1.4s;"></span><span class="scene-leaf" style="left:74%;background:#ea580c;animation-duration:4.1s;animation-delay:0.7s;"></span><span class="scene-leaf" style="left:42%;background:#fbbf24;animation-duration:4.9s;animation-delay:2.2s;"></span></div>`;
       }
       return "";
     }
@@ -1476,98 +1396,31 @@
     };
 
     function getAnimalById(id) { return ANIMAL_AVATARS.find((a) => a.id === id) || ANIMAL_AVATARS[0]; }
-
     function renderAvatarBox(animalId, bgId = "default", sizePx = 48, extraCls = "") {
       const animal = getAnimalById(animalId);
-      const bgCls = getAvatarBgClass(bgId);
-      const sceneHtml = getSceneInnerHtml(bgId);
-      return `
-        <div class="avatar-bg-box ${bgCls} ${extraCls}" style="width:${sizePx}px;height:${sizePx}px;">
-          ${sceneHtml}
-          <img class="avatar-fg-img" src="${animal.file}" alt="${animal.name}" />
-        </div>`;
+      return `<div class="avatar-bg-box ${getAvatarBgClass(bgId)} ${extraCls}" style="width:${sizePx}px;height:${sizePx}px;">${getSceneInnerHtml(bgId)}<img class="avatar-fg-img" src="${animal.file}" alt="${animal.name}" /></div>`;
     }
 
-    const DEFAULT_PRIVACY = {
-      showGlobal: "on",
-      activityFeed: "friends",
-      showOnlineStatus: "on",
-      habitNames: "friends",
-      pillarBars: "everyone",
-      trophyCase: "everyone",
-      totalPoints: "friends",
-      allowInteractions: "everyone"
-    };
-
-    const PETER_BOT = {
-      id: "peter_bot",
-      name: "Peter",
-      handle: "@peter_bot",
-      code: "CONSEC-0001",
-      isBot: true,
-      isOnline: false,
-      lastSeen: Date.now() - 2 * 60 * 60 * 1000,
-      avatarId: "tiger",
-      avatarBg: "scene-night",
-      streak: 14,
-      points: 184.50,
-      pillars: { physical: 100, spiritual: 75, social: 60, intellectual: 100 },
-      topMedals: ["silver", "bronze", "gold"]
-    };
+    const DEFAULT_PRIVACY = { showGlobal: "on", activityFeed: "friends", showOnlineStatus: "on", habitNames: "friends", pillarBars: "everyone", trophyCase: "everyone", totalPoints: "friends", allowInteractions: "everyone" };
+    const PETER_BOT = { id: "peter_bot", name: "Peter", handle: "@peter_bot", code: "CONSEC-0001", isBot: true, isOnline: false, lastSeen: Date.now() - 2 * 60 * 60 * 1000, avatarId: "tiger", avatarBg: "scene-night", streak: 14, points: 184.50, pillars: { physical: 100, spiritual: 75, social: 60, intellectual: 100 }, topMedals: ["silver", "bronze", "gold"] };
 
     function createDefaultFeed() {
-      return [
-        {
-          id: "seed-medal-1",
-          type: "medal",
-          authorId: "peter_bot",
-          author: "Peter",
-          handle: "@peter_bot",
-          avatarId: "tiger",
-          isBot: true,
-          title: "Earned the Silver Medal!",
-          body: "Reached a 30-day consistency streak and unlocked the Silver Medal in the trophy case.",
-          medalTierCls: "metal-silver",
-          medalTierIcon: "🥈",
-          medalTierName: "Silver Medal",
-          createdAt: Date.now() - 22 * 60 * 60 * 1000,
-          likes: 3,
-          likedByMe: false,
-          comments: [
-            { id: "c-seed-1", authorId: "peter_bot", author: "Peter", avatarId: "tiger", text: "Appreciate the support everyone—aiming for Gold next!", createdAt: Date.now() - 18 * 60 * 60 * 1000 }
-          ]
-        }
-      ];
+      return [{ id: "seed-medal-1", type: "medal", authorId: "peter_bot", author: "Peter", handle: "@peter_bot", avatarId: "tiger", isBot: true, title: "Earned the Silver Medal!", body: "Reached a 30-day consistency streak and unlocked the Silver Medal in the trophy case.", medalTierCls: "metal-silver", medalTierIcon: "🥈", medalTierName: "Silver Medal", createdAt: Date.now() - 22 * 60 * 60 * 1000, likes: 3, likedByMe: false, comments: [{ id: "c-seed-1", authorId: "peter_bot", author: "Peter", avatarId: "tiger", text: "Appreciate the support everyone—aiming for Gold next!", createdAt: Date.now() - 18 * 60 * 60 * 1000 }] }];
     }
 
     const DEFAULT_TREND_LINES = { overall: true, physical: false, spiritual: false, social: false, intellectual: false };
 
     function createDefaultState() {
       return {
-        totalPoints: 0,
-        totalSpent: 0,
-        bonusPointsEarned: 0,
-        storePurchases: 0,
-        multipliersUsed: 0,
-        backloggedDays: [],
-        maxHabitSlots: 1,
-        habits: [],
-        dailyLogs: {},
-        pillarBonusesClaimed: {},
-        allPillarsBonusesClaimed: [],
-        frozenDates: [],
-        achievements: [],
+        totalPoints: 0, totalSpent: 0, bonusPointsEarned: 0, storePurchases: 0, multipliersUsed: 0,
+        backloggedDays: [], maxHabitSlots: 1, habits: [], dailyLogs: {}, pillarBonusesClaimed: {},
+        allPillarsBonusesClaimed: [], frozenDates: [], achievements: [],
         inventory: { streakFreezes: 0, pointMultipliers: 0 },
-        unlockedThemes: ["midnight", "daylight"],
-        activeTheme: "midnight",
-        unlockedAnimals: [...STARTER_ANIMAL_IDS],
-        activeAvatar: "tiger",
-        unlockedAvatarBgs: ["default", ...RAINBOW_AVATAR_BGS.map((r) => r.id)],
-        activeAvatarBg: "default",
-        trendLines: { ...DEFAULT_TREND_LINES },
-        friendCode: generateFriendCode(),
-        privacy: { ...DEFAULT_PRIVACY },
-        lastSeen: Date.now(),
+        unlockedThemes: ["midnight", "daylight"], activeTheme: "midnight",
+        unlockedAnimals: [...STARTER_ANIMAL_IDS], activeAvatar: "tiger",
+        unlockedAvatarBgs: ["default", ...RAINBOW_AVATAR_BGS.map((r) => r.id)], activeAvatarBg: "default",
+        trendLines: { ...DEFAULT_TREND_LINES }, friendCode: generateFriendCode(),
+        privacy: { ...DEFAULT_PRIVACY }, lastSeen: Date.now(),
         social: { interactionsToday: {}, feed: createDefaultFeed() }
       };
     }
@@ -1599,10 +1452,9 @@
 
     function getTierIndexByValue(val, thresholds) { let idx = -1; thresholds.forEach((t, i) => { if (val >= t) idx = i; }); return idx; }
     function getHighestBadgeTier(bestStreak) { const idx = getTierIndexByValue(bestStreak, STREAK_BADGE_TIERS.map((t) => t.days)); return idx >= 0 ? STREAK_BADGE_TIERS[idx] : null; }
-    function renderBadgeChipHtml(tier, isGlistening = false, sizeClass = "") { if (!tier) return ""; const classes = ["streak-badge-chip", tier.cls, isGlistening ? "is-glistening" : "", sizeClass].filter(Boolean).join(" "); return `<span class="${classes}">${tier.icon}</span>`; }
-    function hexToRgba(hex, alpha) { if (!hex || typeof hex !== "string" || !hex.startsWith("#") || hex.length !== 7) return `rgba(255, 255, 255, ${alpha})`; const r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16); return `rgba(${r}, ${g}, ${b}, ${alpha})`; }
+    function renderBadgeChipHtml(tier, isGlistening = false, sizeClass = "") { if (!tier) return ""; return `<span class="${["streak-badge-chip", tier.cls, isGlistening ? "is-glistening" : "", sizeClass].filter(Boolean).join(" ")}">${tier.icon}</span>`; }
+    function hexToRgba(hex, alpha) { if (!hex || typeof hex !== "string" || !hex.startsWith("#") || hex.length !== 7) return `rgba(255, 255, 255, ${alpha})`; return `rgba(${parseInt(hex.slice(1, 3), 16)}, ${parseInt(hex.slice(3, 5), 16)}, ${parseInt(hex.slice(5, 7), 16)}, ${alpha})`; }
     function getHabitHexColor(habit) { return (habit && habit.color) || PILLAR_DEFAULT_HEX[habit && habit.pillar] || "#5cc8ff"; }
-    function getNextSlotCost() { return 0; }
     function toDateKey(dateObj) { return `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, "0")}-${String(dateObj.getDate()).padStart(2, "0")}`; }
     function parseDateKey(dateKey) { if (!dateKey || typeof dateKey !== "string" || !dateKey.includes("-")) return new Date(); const [y, m, d] = dateKey.split("-").map(Number); const dt = new Date(y, (m || 1) - 1, d || 1); return isNaN(dt.getTime()) ? new Date() : dt; }
     function formatShortDate(dateKey) { return parseDateKey(dateKey).toLocaleDateString([], { month: "short", day: "numeric" }); }
@@ -1616,97 +1468,46 @@
         if (!saved) return base;
         const parsed = JSON.parse(saved);
         if (!parsed || typeof parsed !== "object") return base;
-
         const validThemeIds = STORE_THEMES.map((t) => t.id);
-        let unlocked = Array.isArray(parsed.unlockedThemes) ? parsed.unlockedThemes : [];
-        unlocked = unlocked.map((id) => (id === "navy" ? "midnight" : id)).filter((id) => validThemeIds.includes(id));
+        let unlocked = (Array.isArray(parsed.unlockedThemes) ? parsed.unlockedThemes : []).map((id) => (id === "navy" ? "midnight" : id)).filter((id) => validThemeIds.includes(id));
         if (!unlocked.includes("midnight")) unlocked.unshift("midnight");
         if (!unlocked.includes("daylight")) unlocked.push("daylight");
-
         let active = parsed.activeTheme === "navy" ? "midnight" : (parsed.activeTheme || "midnight");
         if (!validThemeIds.includes(active)) active = "midnight";
-
         const validAnimalIds = ANIMAL_AVATARS.map((a) => a.id);
-        let unlockedAnimals = Array.isArray(parsed.unlockedAnimals) ? parsed.unlockedAnimals : [];
-        unlockedAnimals = unlockedAnimals.filter((id) => validAnimalIds.includes(id));
+        let unlockedAnimals = (Array.isArray(parsed.unlockedAnimals) ? parsed.unlockedAnimals : []).filter((id) => validAnimalIds.includes(id));
         STARTER_ANIMAL_IDS.forEach((id) => { if (!unlockedAnimals.includes(id)) unlockedAnimals.push(id); });
-
         let activeAvatar = validAnimalIds.includes(parsed.activeAvatar) ? parsed.activeAvatar : "tiger";
         if (!unlockedAnimals.includes(activeAvatar)) activeAvatar = "tiger";
-
         const freeBgIds = RAINBOW_AVATAR_BGS.map((b) => b.id);
         const allValidBgIds = [...freeBgIds, ...ANIMATED_AVATAR_BGS.map((b) => b.id)];
-        let unlockedAvatarBgs = Array.isArray(parsed.unlockedAvatarBgs) ? parsed.unlockedAvatarBgs : [];
-        unlockedAvatarBgs = unlockedAvatarBgs.filter((id) => allValidBgIds.includes(id));
+        let unlockedAvatarBgs = (Array.isArray(parsed.unlockedAvatarBgs) ? parsed.unlockedAvatarBgs : []).filter((id) => allValidBgIds.includes(id));
         freeBgIds.forEach((id) => { if (!unlockedAvatarBgs.includes(id)) unlockedAvatarBgs.push(id); });
-
         let activeAvatarBg = allValidBgIds.includes(parsed.activeAvatarBg) ? parsed.activeAvatarBg : "default";
         if (!unlockedAvatarBgs.includes(activeAvatarBg)) activeAvatarBg = "default";
-
-        let feedArr = Array.isArray(parsed.social?.feed) ? parsed.social.feed : base.social.feed;
-        feedArr = feedArr.map((f, idx) => {
-          if (!f || typeof f !== "object" || !f.author) return null;
-          return {
-            id: f.id || `legacy-${idx}-${Date.now()}`,
-            type: f.type === "medal" ? "medal" : "post",
-            authorId: f.authorId || (f.isBot ? "peter_bot" : "me"),
-            author: f.author,
-            handle: f.handle || (f.isBot ? "@peter_bot" : "@you"),
-            avatarId: validAnimalIds.includes(f.avatarId) ? f.avatarId : "tiger",
-            isBot: Boolean(f.isBot),
-            title: f.title || (f.type === "medal" ? "Medal Unlocked!" : "Status Update"),
-            body: f.body || f.text || "",
-            medalTierCls: f.medalTierCls || null,
-            medalTierIcon: f.medalTierIcon || "",
-            medalTierName: f.medalTierName || "",
-            createdAt: Number(f.createdAt) || Date.now() - (idx + 1) * 3600000,
-            likes: Number(f.likes) || 0,
-            likedByMe: Boolean(f.likedByMe),
-            comments: Array.isArray(f.comments) ? f.comments : []
-          };
-        }).filter(Boolean);
+        let feedArr = (Array.isArray(parsed.social?.feed) ? parsed.social.feed : base.social.feed).map((f, idx) => (!f || typeof f !== "object" || !f.author) ? null : ({ id: f.id || `legacy-${idx}-${Date.now()}`, type: f.type === "medal" ? "medal" : "post", authorId: f.authorId || (f.isBot ? "peter_bot" : "me"), author: f.author, handle: f.handle || (f.isBot ? "@peter_bot" : "@you"), avatarId: validAnimalIds.includes(f.avatarId) ? f.avatarId : "tiger", isBot: Boolean(f.isBot), title: f.title || (f.type === "medal" ? "Medal Unlocked!" : "Status Update"), body: f.body || f.text || "", medalTierCls: f.medalTierCls || null, medalTierIcon: f.medalTierIcon || "", medalTierName: f.medalTierName || "", createdAt: Number(f.createdAt) || Date.now() - (idx + 1) * 3600000, likes: Number(f.likes) || 0, likedByMe: Boolean(f.likedByMe), comments: Array.isArray(f.comments) ? f.comments : [] })).filter(Boolean);
         if (feedArr.length === 0) feedArr = base.social.feed;
-
         return {
-          ...base,
-          ...parsed,
+          ...base, ...parsed,
           habits: Array.isArray(parsed.habits) ? parsed.habits : [],
           dailyLogs: parsed.dailyLogs && typeof parsed.dailyLogs === "object" ? parsed.dailyLogs : {},
           pillarBonusesClaimed: parsed.pillarBonusesClaimed && typeof parsed.pillarBonusesClaimed === "object" ? parsed.pillarBonusesClaimed : {},
           allPillarsBonusesClaimed: Array.isArray(parsed.allPillarsBonusesClaimed) ? parsed.allPillarsBonusesClaimed : [],
           frozenDates: Array.isArray(parsed.frozenDates) ? parsed.frozenDates : [],
           backloggedDays: Array.isArray(parsed.backloggedDays) ? parsed.backloggedDays : [],
-          unlockedThemes: [...new Set(unlocked)],
-          unlockedAnimals: [...new Set(unlockedAnimals)],
-          unlockedAvatarBgs: [...new Set(unlockedAvatarBgs)],
-          activeAvatar,
-          activeAvatarBg,
-          trendLines: { ...DEFAULT_TREND_LINES, ...(parsed.trendLines || {}) },
-          friendCode: parsed.friendCode || base.friendCode,
-          privacy: { ...DEFAULT_PRIVACY, ...(parsed.privacy || {}) },
-          lastSeen: Date.now(),
+          unlockedThemes: [...new Set(unlocked)], unlockedAnimals: [...new Set(unlockedAnimals)], unlockedAvatarBgs: [...new Set(unlockedAvatarBgs)],
+          activeAvatar, activeAvatarBg, trendLines: { ...DEFAULT_TREND_LINES, ...(parsed.trendLines || {}) },
+          friendCode: parsed.friendCode || base.friendCode, privacy: { ...DEFAULT_PRIVACY, ...(parsed.privacy || {}) }, lastSeen: Date.now(),
           social: { interactionsToday: parsed.social?.interactionsToday || {}, feed: feedArr },
-          inventory: {
-            streakFreezes: Math.min(FREEZE_MAX, Number(parsed.inventory?.streakFreezes) || 0),
-            pointMultipliers: Math.min(MULTIPLIER_MAX, Number(parsed.inventory?.pointMultipliers) || 0)
-          },
-          totalSpent: roundPts(parsed.totalSpent),
-          bonusPointsEarned: roundPts(parsed.bonusPointsEarned),
-          storePurchases: Number(parsed.storePurchases) || 0,
-          multipliersUsed: Number(parsed.multipliersUsed) || 0,
-          maxHabitSlots: Math.max(1, Number(parsed.maxHabitSlots) || 1),
-          activeTheme: active
+          inventory: { streakFreezes: Math.min(FREEZE_MAX, Number(parsed.inventory?.streakFreezes) || 0), pointMultipliers: Math.min(MULTIPLIER_MAX, Number(parsed.inventory?.pointMultipliers) || 0) },
+          totalSpent: roundPts(parsed.totalSpent), bonusPointsEarned: roundPts(parsed.bonusPointsEarned),
+          storePurchases: Number(parsed.storePurchases) || 0, multipliersUsed: Number(parsed.multipliersUsed) || 0,
+          maxHabitSlots: Math.max(1, Number(parsed.maxHabitSlots) || 1), activeTheme: active
         };
-      } catch (err) {
-        console.warn("Could not read saved state, starting fresh:", err);
-        return base;
-      }
+      } catch (err) { return base; }
     }
 
-    function saveState(state) {
-      try { state.lastSeen = Date.now(); localStorage.setItem("consecrated_state", JSON.stringify(state)); }
-      catch (err) { console.warn("Could not save state:", err); }
-    }
+    function saveState(state) { try { state.lastSeen = Date.now(); localStorage.setItem("consecrated_state", JSON.stringify(state)); } catch (err) {} }
 
     let appState = loadState();
     let selectedDate = getTodayKey();
@@ -1714,7 +1515,9 @@
     let chartHitLines = [];
     let hoveredLineId = null;
     let focusedHabitId = null;
-    let hoveredCategoryKey = null; // "overall" | "physical" | "spiritual" | "social" | "intellectual"
+    let hoveredCategoryKey = null;
+    let selectedHabitId = null;
+    let selectedCategoryKey = null;
     let editingHabitId = null;
     let loggingHabitId = null;
     let logDraftVal = 0;
@@ -1730,114 +1533,53 @@
     const openCommentDrawers = new Set();
 
     function applyTheme(themeId) {
-      const classes = STORE_THEMES.filter((t) => t.id !== "midnight").map((t) => `theme-${t.id}`);
-      document.body.classList.remove(...classes);
+      document.body.classList.remove(...STORE_THEMES.filter((t) => t.id !== "midnight").map((t) => `theme-${t.id}`));
       if (themeId && themeId !== "midnight") document.body.classList.add(`theme-${themeId}`);
     }
 
     function startThemePreview(themeId) {
-      const theme = STORE_THEMES.find((t) => t.id === themeId);
-      if (!theme) return;
-      previewThemeId = themeId;
-      applyTheme(themeId);
-      const banner = document.getElementById("preview-banner");
-      const text = document.getElementById("preview-banner-text");
-      const buyBtn = document.getElementById("preview-buy-btn");
-      if (banner && text && buyBtn) {
-        text.textContent = `${theme.icon} Previewing ${theme.name}`;
-        buyBtn.textContent = "Get Free";
-        buyBtn.disabled = false;
-        banner.classList.add("active");
-      }
+      const theme = STORE_THEMES.find((t) => t.id === themeId); if (!theme) return;
+      previewThemeId = themeId; applyTheme(themeId);
+      const banner = document.getElementById("preview-banner"), text = document.getElementById("preview-banner-text"), buyBtn = document.getElementById("preview-buy-btn");
+      if (banner && text && buyBtn) { text.textContent = `${theme.icon} Previewing ${theme.name}`; buyBtn.textContent = "Get Free"; buyBtn.disabled = false; banner.classList.add("active"); }
     }
 
-    function exitThemePreview() {
-      if (!previewThemeId) return;
-      previewThemeId = null;
-      applyTheme(appState.activeTheme);
-      document.getElementById("preview-banner")?.classList.remove("active");
-    }
-
+    function exitThemePreview() { if (!previewThemeId) return; previewThemeId = null; applyTheme(appState.activeTheme); document.getElementById("preview-banner")?.classList.remove("active"); }
     function getHabitValue(dateKey, habitId) { return (appState.dailyLogs[dateKey] && Number(appState.dailyLogs[dateKey][habitId])) || 0; }
     function isHabitActiveOnDate(habit, dateKey) { return dateKey >= (habit.createdAt || getTodayKey()); }
-    function getHabitPointsForDay(habit, value) {
-      if (!habit || habit.goal <= 0 || value <= 0) return 0;
-      const ratio = Math.min(1, value / habit.goal);
-      return roundPts(roundPts((Number(habit.points) || 0) * ratio) + (value >= habit.goal ? GOAL_BONUS_PTS : 0));
-    }
+    function getHabitPointsForDay(habit, value) { if (!habit || habit.goal <= 0 || value <= 0) return 0; return roundPts(roundPts((Number(habit.points) || 0) * Math.min(1, value / habit.goal)) + (value >= habit.goal ? GOAL_BONUS_PTS : 0)); }
 
     function getLifetimeEarnedPoints() {
       let earned = roundPts(appState.bonusPointsEarned);
-      Object.keys(appState.dailyLogs).forEach((dateKey) => {
-        appState.habits.forEach((habit) => {
-          const pts = getHabitPointsForDay(habit, getHabitValue(dateKey, habit.id));
-          if (pts > 0) earned = roundPts(earned + pts);
-        });
-      });
+      Object.keys(appState.dailyLogs).forEach((dk) => appState.habits.forEach((h) => { const pts = getHabitPointsForDay(h, getHabitValue(dk, h.id)); if (pts > 0) earned = roundPts(earned + pts); }));
       return earned;
     }
 
     function recalculateTotalPoints() {
       let earned = roundPts(appState.bonusPointsEarned);
-      Object.keys(appState.dailyLogs).forEach((dateKey) => {
-        appState.habits.forEach((habit) => {
-          earned = roundPts(earned + getHabitPointsForDay(habit, getHabitValue(dateKey, habit.id)));
-        });
-      });
+      Object.keys(appState.dailyLogs).forEach((dk) => appState.habits.forEach((h) => { earned = roundPts(earned + getHabitPointsForDay(h, getHabitValue(dk, h.id))); }));
       appState.totalPoints = Math.max(0, roundPts(earned - roundPts(appState.totalSpent)));
     }
 
     function computeHabitStats(habit) {
-      const todayKey = getTodayKey();
-      const todayDate = parseDateKey(todayKey);
-      const frozenSet = new Set(appState.frozenDates || []);
+      const todayKey = getTodayKey(), todayDate = parseDateKey(todayKey), frozenSet = new Set(appState.frozenDates || []);
       let startDate = habit.createdAt ? parseDateKey(habit.createdAt) : (typeof habit.id === "number" && habit.id > 1000000000000 ? new Date(habit.id) : new Date());
       startDate = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
       let totalPoints = 0, totalLoggedSum = 0, lastLoggedKey = null;
-
-      Object.keys(appState.dailyLogs).forEach((dateKey) => {
-        const val = getHabitValue(dateKey, habit.id);
-        if (val > 0) {
-          const dt = parseDateKey(dateKey);
-          if (dt < startDate) startDate = dt;
-          if (!lastLoggedKey || dateKey > lastLoggedKey) lastLoggedKey = dateKey;
-          totalLoggedSum += val;
-          totalPoints = roundPts(totalPoints + getHabitPointsForDay(habit, val));
-        }
+      Object.keys(appState.dailyLogs).forEach((dk) => {
+        const val = getHabitValue(dk, habit.id);
+        if (val > 0) { const dt = parseDateKey(dk); if (dt < startDate) startDate = dt; if (!lastLoggedKey || dk > lastLoggedKey) lastLoggedKey = dk; totalLoggedSum += val; totalPoints = roundPts(totalPoints + getHabitPointsForDay(habit, val)); }
       });
-
       if (startDate > todayDate) startDate = new Date(todayDate);
-      const startKey = toDateKey(startDate);
-      const dayKeys = [];
-      const cursor = new Date(startDate);
+      const startKey = toDateKey(startDate), dayKeys = [], cursor = new Date(startDate);
       while (cursor <= todayDate && dayKeys.length < 2000) { dayKeys.push(toDateKey(cursor)); cursor.setDate(cursor.getDate() + 1); }
-
       const totalDays = Math.max(1, dayKeys.length);
       let daysMet = 0, bestStreak = 0, runningStreak = 0;
-      dayKeys.forEach((key) => {
-        const met = getHabitValue(key, habit.id) >= habit.goal;
-        if (met) { daysMet += 1; runningStreak += 1; if (runningStreak > bestStreak) bestStreak = runningStreak; }
-        else if (!frozenSet.has(key)) runningStreak = 0;
-      });
-
+      dayKeys.forEach((k) => { if (getHabitValue(k, habit.id) >= habit.goal) { daysMet += 1; runningStreak += 1; if (runningStreak > bestStreak) bestStreak = runningStreak; } else if (!frozenSet.has(k)) runningStreak = 0; });
       let currentStreak = 0;
-      for (let i = dayKeys.length - 1; i >= 0; i--) {
-        const key = dayKeys[i];
-        const met = getHabitValue(key, habit.id) >= habit.goal;
-        if (met) currentStreak += 1;
-        else if (frozenSet.has(key)) continue;
-        else if (i === dayKeys.length - 1) continue;
-        else break;
-      }
-
+      for (let i = dayKeys.length - 1; i >= 0; i--) { const k = dayKeys[i]; if (getHabitValue(k, habit.id) >= habit.goal) currentStreak += 1; else if (frozenSet.has(k)) continue; else if (i === dayKeys.length - 1) continue; else break; }
       const last7 = [];
-      for (let i = 6; i >= 0; i--) {
-        const d = new Date(todayDate); d.setDate(todayDate.getDate() - i);
-        const key = toDateKey(d); const val = getHabitValue(key, habit.id);
-        if (frozenSet.has(key)) last7.push({ key, status: "frozen" });
-        else last7.push({ key, status: val >= habit.goal ? "hit" : (val > 0 || (d < todayDate && d >= startDate) ? "miss" : "none") });
-      }
-
+      for (let i = 6; i >= 0; i--) { const d = new Date(todayDate); d.setDate(todayDate.getDate() - i); const k = toDateKey(d), val = getHabitValue(k, habit.id); last7.push({ key: k, status: frozenSet.has(k) ? "frozen" : (val >= habit.goal ? "hit" : (val > 0 || (d < todayDate && d >= startDate) ? "miss" : "none")) }); }
       const badgeTier = getHighestBadgeTier(bestStreak);
       return { currentStreak, bestStreak, completionPct: Math.round((daysMet / totalDays) * 100), daysMet, totalDays, totalPoints, dailyAvg: Number((totalLoggedSum / totalDays).toFixed(1)), startKey, lastLoggedKey, last7, badgeTier, isGlistening: Boolean(badgeTier && currentStreak >= bestStreak && bestStreak > 0) };
     }
@@ -1845,61 +1587,36 @@
     function computePillarStats(pillar) {
       const pHabits = appState.habits.filter((h) => h.pillar === pillar);
       if (pHabits.length === 0) return { hasHabits: false, bestStreak: 0, currentStreak: 0, badgeTier: null, isGlistening: false };
-      const todayDate = parseDateKey(getTodayKey());
-      const frozenSet = new Set(appState.frozenDates || []);
+      const todayDate = parseDateKey(getTodayKey()), frozenSet = new Set(appState.frozenDates || []);
       let startDate = new Date(todayDate);
       pHabits.forEach((h) => { const d = h.createdAt ? parseDateKey(h.createdAt) : new Date(todayDate); if (d < startDate) startDate = d; });
       Object.keys(appState.dailyLogs).forEach((k) => { const d = parseDateKey(k); if (d < startDate) startDate = d; });
-
-      const dayKeys = []; const cur = new Date(startDate);
+      const dayKeys = [], cur = new Date(startDate);
       while (cur <= todayDate && dayKeys.length < 2000) { dayKeys.push(toDateKey(cur)); cur.setDate(cur.getDate() + 1); }
-
       let bestStreak = 0, running = 0;
-      dayKeys.forEach((key) => {
-        if (pHabits.every((h) => getHabitValue(key, h.id) >= h.goal)) { running += 1; if (running > bestStreak) bestStreak = running; }
-        else if (!frozenSet.has(key)) running = 0;
-      });
+      dayKeys.forEach((k) => { if (pHabits.every((h) => getHabitValue(k, h.id) >= h.goal)) { running += 1; if (running > bestStreak) bestStreak = running; } else if (!frozenSet.has(k)) running = 0; });
       let currentStreak = 0;
-      for (let i = dayKeys.length - 1; i >= 0; i--) {
-        const key = dayKeys[i];
-        if (pHabits.every((h) => getHabitValue(key, h.id) >= h.goal)) currentStreak += 1;
-        else if (frozenSet.has(key)) continue;
-        else if (i === dayKeys.length - 1) continue;
-        else break;
-      }
+      for (let i = dayKeys.length - 1; i >= 0; i--) { const k = dayKeys[i]; if (pHabits.every((h) => getHabitValue(k, h.id) >= h.goal)) currentStreak += 1; else if (frozenSet.has(k)) continue; else if (i === dayKeys.length - 1) continue; else break; }
       const badgeTier = getHighestBadgeTier(bestStreak);
       return { hasHabits: true, bestStreak, currentStreak, badgeTier, isGlistening: Boolean(badgeTier && currentStreak >= bestStreak && bestStreak > 0) };
     }
 
     function getCategoryPercentForDate(pillar, dateKey) {
-      const pHabits = appState.habits.filter(
-        (h) => h.pillar === pillar && (isHabitActiveOnDate(h, dateKey) || getHabitValue(dateKey, h.id) > 0)
-      );
+      const pHabits = appState.habits.filter((h) => h.pillar === pillar && (isHabitActiveOnDate(h, dateKey) || getHabitValue(dateKey, h.id) > 0));
       if (pHabits.length === 0) return 0;
       let totalWeight = 0, weightedSum = 0;
-      pHabits.forEach((h) => {
-        const w = h.weight || 1;
-        const pct = h.goal > 0 ? Math.min(100, (getHabitValue(dateKey, h.id) / h.goal) * 100) : 0;
-        totalWeight += w; weightedSum += pct * w;
-      });
+      pHabits.forEach((h) => { const w = h.weight || 1; totalWeight += w; weightedSum += (h.goal > 0 ? Math.min(100, (getHabitValue(dateKey, h.id) / h.goal) * 100) : 0) * w; });
       return Math.round(weightedSum / totalWeight);
     }
 
     function buildMeObject() {
-      const myStreak = appState.habits.reduce((m, h) => Math.max(m, computeHabitStats(h).currentStreak), 0);
-      const myPillars = {};
-      ["physical", "spiritual", "social", "intellectual"].forEach((p) => {
-        const pHabits = appState.habits.filter((h) => h.pillar === p);
-        if (pHabits.length === 0) myPillars[p] = 0;
-        else myPillars[p] = Math.round(pHabits.reduce((s, h) => s + (h.goal > 0 ? Math.min(100, (getHabitValue(selectedDate, h.id) / h.goal) * 100) : 0), 0) / pHabits.length);
-      });
-      const myEarnedMedals = appState.habits.map((h) => computeHabitStats(h).badgeTier).filter(Boolean).slice(0, 3).map((t) => t.cls);
-      return { id: "me", name: "You", handle: "@you", code: appState.friendCode, isBot: false, isOnline: true, lastSeen: appState.lastSeen || Date.now(), avatarId: appState.activeAvatar, avatarBg: appState.activeAvatarBg, streak: myStreak, points: appState.totalPoints, pillars: myPillars, topMedals: myEarnedMedals };
+      const myStreak = appState.habits.reduce((m, h) => Math.max(m, computeHabitStats(h).currentStreak), 0), myPillars = {};
+      ["physical", "spiritual", "social", "intellectual"].forEach((p) => { const ph = appState.habits.filter((h) => h.pillar === p); myPillars[p] = ph.length === 0 ? 0 : Math.round(ph.reduce((s, h) => s + (h.goal > 0 ? Math.min(100, (getHabitValue(selectedDate, h.id) / h.goal) * 100) : 0), 0) / ph.length); });
+      return { id: "me", name: "You", handle: "@you", code: appState.friendCode, isBot: false, isOnline: true, lastSeen: appState.lastSeen || Date.now(), avatarId: appState.activeAvatar, avatarBg: appState.activeAvatarBg, streak: myStreak, points: appState.totalPoints, pillars: myPillars, topMedals: appState.habits.map((h) => computeHabitStats(h).badgeTier).filter(Boolean).slice(0, 3).map((t) => t.cls) };
     }
 
     function getAllKnownUsers() { return [buildMeObject(), PETER_BOT]; }
-    function getPersonById(personId) { return personId === "me" ? buildMeObject() : PETER_BOT; }
-
+    function getPersonById(id) { return id === "me" ? buildMeObject() : PETER_BOT; }
     function getPresenceHtml(person, compact = false) {
       if (!person) return "";
       if (person.id === "me" && appState.privacy.showOnlineStatus === "off") return `<span class="presence-badge"><span class="presence-dot offline"></span>Status hidden</span>`;
@@ -1908,41 +1625,17 @@
     }
 
     function showSocialToast(msg) { const el = document.getElementById("social-toast"); if (!el) return; el.textContent = msg; setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, 3500); }
-    function cheerFriend(friendId) {
-      const today = getTodayKey(); const key = `${today}:${friendId}:cheer`;
-      if (appState.social.interactionsToday[key]) { showSocialToast("You already cheered Peter today!"); return; }
-      appState.social.interactionsToday[key] = true; saveState(appState); showSocialToast("Sent a Cheer 👏 to Peter!"); renderSocial();
-    }
-
-    function autoPostMedalUnlock(label, tier) {
-      if (!tier || appState.privacy.activityFeed === "nobody") return;
-      appState.social.feed.unshift({ id: `medal-${Date.now()}-${Math.floor(Math.random() * 1000)}`, type: "medal", authorId: "me", author: "You", handle: "@you", avatarId: appState.activeAvatar, isBot: false, title: `Earned the ${tier.name}!`, body: `Unlocked the ${tier.name} for "${label}".`, medalTierCls: tier.cls, medalTierIcon: tier.icon || "", medalTierName: tier.name, createdAt: Date.now(), likes: 0, likedByMe: false, comments: [] });
-      if (appState.social.feed.length > 50) appState.social.feed.pop();
-    }
-
-    function canSeePrivacySetting(settingVal, audience) { return settingVal === "everyone" || (settingVal === "friends" && audience === "friends"); }
+    function cheerFriend(friendId) { const key = `${getTodayKey()}:${friendId}:cheer`; if (appState.social.interactionsToday[key]) { showSocialToast("You already cheered Peter today!"); return; } appState.social.interactionsToday[key] = true; saveState(appState); showSocialToast("Sent a Cheer 👏 to Peter!"); renderSocial(); }
+    function autoPostMedalUnlock(label, tier) { if (!tier || appState.privacy.activityFeed === "nobody") return; appState.social.feed.unshift({ id: `medal-${Date.now()}-${Math.floor(Math.random() * 1000)}`, type: "medal", authorId: "me", author: "You", handle: "@you", avatarId: appState.activeAvatar, isBot: false, title: `Earned the ${tier.name}!`, body: `Unlocked the ${tier.name} for "${label}".`, medalTierCls: tier.cls, medalTierIcon: tier.icon || "", medalTierName: tier.name, createdAt: Date.now(), likes: 0, likedByMe: false, comments: [] }); if (appState.social.feed.length > 50) appState.social.feed.pop(); }
+    function canSeePrivacySetting(val, aud) { return val === "everyone" || (val === "friends" && aud === "friends"); }
 
     function renderAnimalPickerGrid() {
       const rRow = document.getElementById("rainbow-bg-swatches");
-      if (rRow) {
-        rRow.innerHTML = RAINBOW_AVATAR_BGS.map((b) => `<button type="button" class="bg-swatch-btn ${b.cls} ${appState.activeAvatarBg === b.id ? "active" : ""}" data-pick-bg="${b.id}" title="${b.name} (Free)"></button>`).join("");
-        rRow.querySelectorAll("[data-pick-bg]").forEach((btn) => btn.addEventListener("click", () => { appState.activeAvatarBg = btn.dataset.pickBg; saveState(appState); renderAll(); renderAnimalPickerGrid(); }));
-      }
+      if (rRow) { rRow.innerHTML = RAINBOW_AVATAR_BGS.map((b) => `<button type="button" class="bg-swatch-btn ${b.cls} ${appState.activeAvatarBg === b.id ? "active" : ""}" data-pick-bg="${b.id}" title="${b.name} (Free)"></button>`).join(""); rRow.querySelectorAll("[data-pick-bg]").forEach((btn) => btn.addEventListener("click", () => { appState.activeAvatarBg = btn.dataset.pickBg; saveState(appState); renderAll(); renderAnimalPickerGrid(); })); }
       const sRow = document.getElementById("scene-bg-swatches");
-      if (sRow) {
-        sRow.innerHTML = ANIMATED_AVATAR_BGS.map((b) => {
-          const unlocked = appState.unlockedAvatarBgs.includes(b.id);
-          return `<button type="button" class="bg-swatch-btn bg-${b.id} ${appState.activeAvatarBg === b.id ? "active" : ""}" data-pick-scene="${b.id}" title="${b.name}${unlocked ? "" : " (Unlock free in Store)"}" ${unlocked ? "" : "disabled"}>${getSceneInnerHtml(b.id)}</button>`;
-        }).join("");
-        sRow.querySelectorAll("[data-pick-scene]").forEach((btn) => btn.addEventListener("click", () => { if (!appState.unlockedAvatarBgs.includes(btn.dataset.pickScene)) return; appState.activeAvatarBg = btn.dataset.pickScene; saveState(appState); renderAll(); renderAnimalPickerGrid(); }));
-      }
-      const grid = document.getElementById("animal-picker-grid");
-      if (!grid) return;
-      grid.innerHTML = ANIMAL_AVATARS.map((a) => {
-        const unlocked = appState.unlockedAnimals.includes(a.id);
-        const active = appState.activeAvatar === a.id;
-        return `<button type="button" class="animal-pick-card ${active ? "active" : ""}" data-pick-animal="${a.id}" ${unlocked ? "" : "disabled"}><div class="avatar-circle" style="width:58px;height:58px;">${renderAvatarBox(a.id, appState.activeAvatarBg, 58)}</div><span class="animal-pick-name">${a.name}</span><span class="animal-pick-tag">${active ? "EQUIPPED" : unlocked ? "OWNED" : "IN STORE (FREE)"}</span></button>`;
-      }).join("");
+      if (sRow) { sRow.innerHTML = ANIMATED_AVATAR_BGS.map((b) => { const u = appState.unlockedAvatarBgs.includes(b.id); return `<button type="button" class="bg-swatch-btn bg-${b.id} ${appState.activeAvatarBg === b.id ? "active" : ""}" data-pick-scene="${b.id}" title="${b.name}${u ? "" : " (Unlock free in Store)"}" ${u ? "" : "disabled"}>${getSceneInnerHtml(b.id)}</button>`; }).join(""); sRow.querySelectorAll("[data-pick-scene]").forEach((btn) => btn.addEventListener("click", () => { if (!appState.unlockedAvatarBgs.includes(btn.dataset.pickScene)) return; appState.activeAvatarBg = btn.dataset.pickScene; saveState(appState); renderAll(); renderAnimalPickerGrid(); })); }
+      const grid = document.getElementById("animal-picker-grid"); if (!grid) return;
+      grid.innerHTML = ANIMAL_AVATARS.map((a) => { const u = appState.unlockedAnimals.includes(a.id), act = appState.activeAvatar === a.id; return `<button type="button" class="animal-pick-card ${act ? "active" : ""}" data-pick-animal="${a.id}" ${u ? "" : "disabled"}><div class="avatar-circle" style="width:58px;height:58px;">${renderAvatarBox(a.id, appState.activeAvatarBg, 58)}</div><span class="animal-pick-name">${a.name}</span><span class="animal-pick-tag">${act ? "EQUIPPED" : u ? "OWNED" : "IN STORE (FREE)"}</span></button>`; }).join("");
       grid.querySelectorAll("[data-pick-animal]").forEach((btn) => btn.addEventListener("click", () => { const id = btn.dataset.pickAnimal; if (!appState.unlockedAnimals.includes(id)) return; appState.activeAvatar = id; saveState(appState); renderAll(); renderAnimalPickerGrid(); showSocialToast(`Avatar updated to ${getAnimalById(id).name}!`); }));
     }
 
@@ -1959,10 +1652,7 @@
       const modal = document.getElementById("friend-profile-modal"), titleEl = document.getElementById("fp-title"), bodyEl = document.getElementById("fp-body");
       if (!modal || !titleEl || !bodyEl || !person) return;
       titleEl.textContent = `${person.name} (${person.handle})`;
-      const pillarsHtml = ["physical", "spiritual", "social", "intellectual"].map((p) => {
-        const pct = person.pillars ? (person.pillars[p] || 0) : 0; const color = getProgressColor(pct);
-        return `<div style="text-align:left;margin-bottom:8px;"><div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.74rem;margin-bottom:2px;"><span>${PILLAR_ICONS[p]} ${p.charAt(0).toUpperCase() + p.slice(1)}</span><strong style="color:${color};">${pct}%</strong></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${color};"></div></div></div>`;
-      }).join("");
+      const pillarsHtml = ["physical", "spiritual", "social", "intellectual"].map((p) => { const pct = person.pillars ? (person.pillars[p] || 0) : 0, color = getProgressColor(pct); return `<div style="text-align:left;margin-bottom:8px;"><div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.74rem;margin-bottom:2px;"><span>${PILLAR_ICONS[p]} ${p.charAt(0).toUpperCase() + p.slice(1)}</span><strong style="color:${color};">${pct}%</strong></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${color};"></div></div></div>`; }).join("");
       const medalsHtml = (person.topMedals || []).map((m) => renderBadgeChipHtml(STREAK_BADGE_TIERS.find((t) => t.cls.includes(m)) || STREAK_BADGE_TIERS[0], true, "large")).join(" ");
       const cheered = Boolean(appState.social.interactionsToday[`${getTodayKey()}:${person.id}:cheer`]);
       bodyEl.innerHTML = `<div class="profile-avatar-stage" style="margin:0 auto 10px;width:108px;height:108px;">${renderAvatarBox(person.avatarId, person.avatarBg || "default", 108)}</div><div style="display:flex;justify-content:center;margin-bottom:6px;">${getPresenceHtml(person)}</div><div style="font-family:var(--font-mono);font-size:0.78rem;color:var(--text-muted);margin-bottom:10px;">Friend Code: <strong style="color:var(--pillar-spiritual);">${person.code}</strong></div><div style="display:flex;justify-content:center;gap:12px;margin-bottom:14px;"><div class="ticker-pill"><span class="ticker-label">STREAK</span><span class="ticker-value">${person.streak}d</span></div><div class="ticker-pill ticker-highlight"><span class="ticker-label">POINTS</span><span class="ticker-value">${fmtPts(person.points)}</span></div></div><div style="display:flex;justify-content:center;gap:12px;margin-bottom:14px;">${medalsHtml || `<span class="placeholder-text">No medals yet</span>`}</div><div class="social-subpanel" style="margin-bottom:14px;">${pillarsHtml}</div>${person.isBot ? `<div style="display:flex;gap:8px;"><button type="button" class="mini-action-btn" style="flex:1;" id="fp-cheer-btn" ${cheered ? "disabled" : ""}>${cheered ? "Cheered ✓" : "👏 Cheer"}</button></div>` : `<p class="placeholder-text">Click <strong>Change Avatar</strong> on the Profile tab to switch animals or backgrounds.</p>`}`;
@@ -1972,49 +1662,35 @@
 
     function renderSocial() {
       const codeEl = document.getElementById("my-friend-code"); if (codeEl) codeEl.textContent = appState.friendCode;
-      const today = getTodayKey(); const meObj = buildMeObject();
+      const today = getTodayKey(), meObj = buildMeObject();
       const feedEl = document.getElementById("activity-feed-list"), countEl = document.getElementById("feed-count-label");
       const visibleFeed = appState.social.feed.filter((f) => feedFilter === "all" || f.type === feedFilter);
       if (countEl) countEl.textContent = `${visibleFeed.length} update${visibleFeed.length === 1 ? "" : "s"}`;
 
       if (feedEl) {
-        if (visibleFeed.length === 0) { feedEl.innerHTML = `<div class="empty-slot-box compact"><p class="placeholder-text">No ${feedFilter === "medal" ? "medal unlocks" : "posts"} yet. Share something above!</p></div>`; }
+        if (visibleFeed.length === 0) feedEl.innerHTML = `<div class="empty-slot-box compact"><p class="placeholder-text">No ${feedFilter === "medal" ? "medal unlocks" : "posts"} yet. Share something above!</p></div>`;
         else {
           feedEl.innerHTML = visibleFeed.map((f) => {
             const authorPerson = getPersonById(f.authorId);
             const isOnline = authorPerson.id === "me" ? appState.privacy.showOnlineStatus !== "off" : Boolean(authorPerson.isOnline);
-            const isMedal = f.type === "medal";
-            const medalChip = isMedal && f.medalTierCls ? renderBadgeChipHtml({ cls: f.medalTierCls, icon: f.medalTierIcon || "" }, true, "") : "";
-            const isMine = f.authorId === "me";
-            const drawerOpen = openCommentDrawers.has(f.id);
-            const commentsHtml = (f.comments || []).map((c) => {
-              const cPerson = getPersonById(c.authorId);
-              return `<div class="comment-item"><div class="avatar-circle" style="width:26px;height:26px;border-width:1.5px;">${renderAvatarBox(c.avatarId || cPerson.avatarId, cPerson.avatarBg || "default", 26)}</div><div class="comment-content"><div><span class="comment-author">${escapeHtml(c.author)}</span><span class="comment-time">${formatRelativeTime(c.createdAt)}</span></div><div>${escapeHtml(c.text)}</div></div></div>`;
-            }).join("");
+            const isMedal = f.type === "medal", medalChip = isMedal && f.medalTierCls ? renderBadgeChipHtml({ cls: f.medalTierCls, icon: f.medalTierIcon || "" }, true, "") : "";
+            const isMine = f.authorId === "me", drawerOpen = openCommentDrawers.has(f.id);
+            const commentsHtml = (f.comments || []).map((c) => { const cp = getPersonById(c.authorId); return `<div class="comment-item"><div class="avatar-circle" style="width:26px;height:26px;border-width:1.5px;">${renderAvatarBox(c.avatarId || cp.avatarId, cp.avatarBg || "default", 26)}</div><div class="comment-content"><div><span class="comment-author">${escapeHtml(c.author)}</span><span class="comment-time">${formatRelativeTime(c.createdAt)}</span></div><div>${escapeHtml(c.text)}</div></div></div>`; }).join("");
             return `<article class="feed-card ${isMedal ? "is-medal-post" : ""}" data-post-id="${escapeHtml(f.id)}"><div class="feed-card-head"><button type="button" class="feed-author" data-open-profile="${escapeHtml(f.authorId)}" title="View ${escapeHtml(f.author)}'s profile"><span class="avatar-wrap-status"><span class="avatar-circle" style="width:42px;height:42px;">${renderAvatarBox(f.avatarId || authorPerson.avatarId, authorPerson.avatarBg || "default", 42)}</span><span class="avatar-status-dot ${isOnline ? "online" : "offline"}"></span></span><div><div class="feed-author-name">${escapeHtml(f.author)} ${f.isBot ? `<span class="bot-tag">BOT</span>` : ""}</div><div class="feed-author-meta"><span>${escapeHtml(f.handle)}</span><span>·</span><span>${formatRelativeTime(f.createdAt)}</span><span>·</span>${getPresenceHtml(authorPerson, true)}</div></div></button>${isMine ? `<button type="button" class="feed-delete-btn" data-delete-post="${escapeHtml(f.id)}" title="Delete post">&times;</button>` : ""}</div><div class="feed-post-title-row">${medalChip}<span class="feed-post-title">${escapeHtml(f.title)}</span>${isMedal ? `<span class="medal-post-pill">MEDAL</span>` : ""}</div><div class="feed-body">${escapeHtml(f.body)}</div><div class="feed-actions"><button type="button" class="mini-action-btn ${f.likedByMe ? "liked" : ""}" data-like-post="${escapeHtml(f.id)}">${f.likedByMe ? "❤️" : "🤍"} ${f.likes || 0}</button><button type="button" class="mini-action-btn" data-toggle-comments="${escapeHtml(f.id)}">💬 ${(f.comments || []).length}</button></div><div class="comments-drawer ${drawerOpen ? "open" : ""}" id="comments-${escapeHtml(f.id)}">${commentsHtml || `<span class="placeholder-text" style="font-size:0.78rem;">No comments yet — be the first!</span>`}<form class="comment-form" data-comment-form="${escapeHtml(f.id)}"><input type="text" placeholder="Write a comment..." maxlength="240" required /><button type="submit" class="mini-action-btn">Send</button></form></div></article>`;
           }).join("");
-
           feedEl.querySelectorAll("[data-open-profile]").forEach((btn) => btn.addEventListener("click", () => openFriendProfileModal(getPersonById(btn.dataset.openProfile))));
           feedEl.querySelectorAll("[data-delete-post]").forEach((btn) => btn.addEventListener("click", () => { const id = btn.dataset.deletePost; appState.social.feed = appState.social.feed.filter((p) => p.id !== id); openCommentDrawers.delete(id); saveState(appState); renderSocial(); showSocialToast("Post deleted."); }));
           feedEl.querySelectorAll("[data-like-post]").forEach((btn) => btn.addEventListener("click", () => { const post = appState.social.feed.find((p) => p.id === btn.dataset.likePost); if (!post) return; post.likedByMe = !post.likedByMe; post.likes = Math.max(0, (Number(post.likes) || 0) + (post.likedByMe ? 1 : -1)); saveState(appState); renderSocial(); }));
           feedEl.querySelectorAll("[data-toggle-comments]").forEach((btn) => btn.addEventListener("click", () => { const id = btn.dataset.toggleComments; if (openCommentDrawers.has(id)) openCommentDrawers.delete(id); else openCommentDrawers.add(id); document.getElementById(`comments-${id}`)?.classList.toggle("open"); }));
-          feedEl.querySelectorAll("[data-comment-form]").forEach((form) => form.addEventListener("submit", (e) => {
-            e.preventDefault(); const id = form.dataset.commentForm; const post = appState.social.feed.find((p) => p.id === id);
-            const text = (form.querySelector("input")?.value || "").trim(); if (!post || !text) return;
-            if (!Array.isArray(post.comments)) post.comments = [];
-            post.comments.push({ id: `c-${Date.now()}`, authorId: "me", author: "You", avatarId: appState.activeAvatar, text, createdAt: Date.now() });
-            openCommentDrawers.add(id); saveState(appState); renderSocial();
-          }));
+          feedEl.querySelectorAll("[data-comment-form]").forEach((form) => form.addEventListener("submit", (e) => { e.preventDefault(); const id = form.dataset.commentForm, post = appState.social.feed.find((p) => p.id === id), text = (form.querySelector("input")?.value || "").trim(); if (!post || !text) return; if (!Array.isArray(post.comments)) post.comments = []; post.comments.push({ id: `c-${Date.now()}`, authorId: "me", author: "You", avatarId: appState.activeAvatar, text, createdAt: Date.now() }); openCommentDrawers.add(id); saveState(appState); renderSocial(); }));
         }
       }
 
       const profileEl = document.getElementById("my-profile-preview");
       if (profileEl) {
-        const showPoints = canSeePrivacySetting(appState.privacy.totalPoints, profilePreviewAudience);
-        const showTrophies = canSeePrivacySetting(appState.privacy.trophyCase, profilePreviewAudience);
-        const showBars = canSeePrivacySetting(appState.privacy.pillarBars, profilePreviewAudience);
+        const showPoints = canSeePrivacySetting(appState.privacy.totalPoints, profilePreviewAudience), showTrophies = canSeePrivacySetting(appState.privacy.trophyCase, profilePreviewAudience), showBars = canSeePrivacySetting(appState.privacy.pillarBars, profilePreviewAudience);
         const myEarnedMedals = appState.habits.map((h) => computeHabitStats(h).badgeTier).filter(Boolean).slice(0, 3);
-        const barsHtml = showBars ? ["physical", "spiritual", "social", "intellectual"].map((p) => { const pct = meObj.pillars[p] || 0; const color = getProgressColor(pct); return `<div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.78rem;margin-bottom:3px;"><span>${PILLAR_ICONS[p]} ${p.charAt(0).toUpperCase() + p.slice(1)}</span><strong style="color:${color};">${pct}%</strong></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${color};"></div></div></div>`; }).join("") : `<p class="placeholder-text">Hidden from ${profilePreviewAudience === "friends" ? "Friends" : "Global viewers"} by your Privacy Settings.</p>`;
+        const barsHtml = showBars ? ["physical", "spiritual", "social", "intellectual"].map((p) => { const pct = meObj.pillars[p] || 0, color = getProgressColor(pct); return `<div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.78rem;margin-bottom:3px;"><span>${PILLAR_ICONS[p]} ${p.charAt(0).toUpperCase() + p.slice(1)}</span><strong style="color:${color};">${pct}%</strong></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${color};"></div></div></div>`; }).join("") : `<p class="placeholder-text">Hidden from ${profilePreviewAudience === "friends" ? "Friends" : "Global viewers"} by your Privacy Settings.</p>`;
         const medalsHtml = showTrophies ? (myEarnedMedals.length > 0 ? `<div style="display:flex;gap:14px;justify-content:center;">${myEarnedMedals.map((t) => renderBadgeChipHtml(t, true, "large")).join("")}</div>` : `<p class="placeholder-text">No medals unlocked yet — hit a 7-day streak on any habit to earn your Bronze Medal!</p>`) : `<p class="placeholder-text">Hidden from ${profilePreviewAudience === "friends" ? "Friends" : "Global viewers"} by your Privacy Settings.</p>`;
         const activeAnimal = getAnimalById(appState.activeAvatar);
         profileEl.innerHTML = `<div class="profile-banner"><button type="button" class="mini-action-btn" id="open-avatar-editor-btn">Change Avatar</button><div class="pill-toggle" id="profile-audience-toggle"><button type="button" class="${profilePreviewAudience === "friends" ? "active" : ""}" data-aud="friends">As Friend</button><button type="button" class="${profilePreviewAudience === "everyone" ? "active" : ""}" data-aud="everyone">As Everyone</button></div></div><div class="profile-body"><div class="profile-avatar-stage" title="${activeAnimal.name}">${renderAvatarBox(meObj.avatarId, meObj.avatarBg, 124)}</div><div class="profile-name">You <span style="color:var(--text-muted);font-weight:400;font-size:0.95rem;">@you</span></div><div style="margin-top:4px;">${getPresenceHtml(meObj)}</div><div class="profile-code-row"><span>${activeAnimal.name} · Friend Code: <strong style="color:var(--pillar-spiritual);">${appState.friendCode}</strong></span></div><div class="profile-stats-row"><div class="ticker-pill"><span class="ticker-label">BEST STREAK</span><span class="ticker-value">${meObj.streak}d</span></div><div class="ticker-pill ticker-highlight"><span class="ticker-label">POINTS</span><span class="ticker-value">${showPoints ? fmtPts(appState.totalPoints) : "Hidden"}</span></div><div class="ticker-pill"><span class="ticker-label">HABITS</span><span class="ticker-value">${appState.habits.length}</span></div></div><div class="profile-section"><h4>🏆 Top Medals</h4>${medalsHtml}</div><div class="profile-section"><h4>📊 Today's 4-Pillar Progress</h4>${barsHtml}</div></div>`;
@@ -2022,16 +1698,11 @@
         profileEl.querySelectorAll("#profile-audience-toggle button").forEach((btn) => btn.addEventListener("click", () => { profilePreviewAudience = btn.dataset.aud; renderSocial(); }));
       }
 
-      let entries = [PETER_BOT];
-      if (lbScope === "friends" || appState.privacy.showGlobal === "on") entries.push(meObj);
+      let entries = [PETER_BOT]; if (lbScope === "friends" || appState.privacy.showGlobal === "on") entries.push(meObj);
       entries.sort((a, b) => lbMetric === "streak" ? (b.streak - a.streak) : (b.points - a.points));
       const lbEl = document.getElementById("leaderboard-list");
       if (lbEl) {
-        lbEl.innerHTML = entries.map((p, idx) => {
-          const cheered = Boolean(appState.social.interactionsToday[`${today}:${p.id}:cheer`]);
-          const isOnline = p.id === "me" ? appState.privacy.showOnlineStatus !== "off" : Boolean(p.isOnline);
-          return `<div class="lb-row ${p.id === "me" ? "is-me" : ""}" data-person-id="${p.id}"><div class="lb-left"><span class="lb-rank">#${idx + 1}</span><span class="avatar-wrap-status"><span class="avatar-circle" style="width:42px;height:42px;">${renderAvatarBox(p.avatarId, p.avatarBg || "default", 42)}</span><span class="avatar-status-dot ${isOnline ? "online" : "offline"}"></span></span><div class="lb-name-wrap"><span class="lb-name">${p.name} ${p.isBot ? `<span class="bot-tag">BOT</span>` : ""}</span><span class="lb-sub">${p.handle} · ${p.streak}d streak · ${getPresenceHtml(p, true)}</span></div></div><div class="lb-right"><span class="lb-score">${lbMetric === "streak" ? `${p.streak}d` : `${fmtPts(p.points)} pts`}</span>${p.isBot ? `<button type="button" class="mini-action-btn" data-cheer="${p.id}" ${cheered ? "disabled" : ""} title="Cheer">👏</button>` : ""}</div></div>`;
-        }).join("");
+        lbEl.innerHTML = entries.map((p, idx) => { const cheered = Boolean(appState.social.interactionsToday[`${today}:${p.id}:cheer`]), isOnline = p.id === "me" ? appState.privacy.showOnlineStatus !== "off" : Boolean(p.isOnline); return `<div class="lb-row ${p.id === "me" ? "is-me" : ""}" data-person-id="${p.id}"><div class="lb-left"><span class="lb-rank">#${idx + 1}</span><span class="avatar-wrap-status"><span class="avatar-circle" style="width:42px;height:42px;">${renderAvatarBox(p.avatarId, p.avatarBg || "default", 42)}</span><span class="avatar-status-dot ${isOnline ? "online" : "offline"}"></span></span><div class="lb-name-wrap"><span class="lb-name">${p.name} ${p.isBot ? `<span class="bot-tag">BOT</span>` : ""}</span><span class="lb-sub">${p.handle} · ${p.streak}d streak · ${getPresenceHtml(p, true)}</span></div></div><div class="lb-right"><span class="lb-score">${lbMetric === "streak" ? `${p.streak}d` : `${fmtPts(p.points)} pts`}</span>${p.isBot ? `<button type="button" class="mini-action-btn" data-cheer="${p.id}" ${cheered ? "disabled" : ""} title="Cheer">👏</button>` : ""}</div></div>`; }).join("");
         lbEl.querySelectorAll(".lb-row").forEach((row) => row.addEventListener("click", (e) => { if (e.target.closest("button")) return; openFriendProfileModal(getPersonById(row.dataset.personId)); }));
         lbEl.querySelectorAll("[data-cheer]").forEach((btn) => btn.addEventListener("click", (e) => { e.stopPropagation(); cheerFriend(btn.dataset.cheer); }));
       }
@@ -2054,32 +1725,23 @@
     }
 
     function computeRightShelfAchievements() {
-      const statsList = appState.habits.map((h) => ({ h, s: computeHabitStats(h) }));
-      const negStats = statsList.filter((x) => x.h.polarity === "negative");
-      const highWeightStats = statsList.filter((x) => (x.h.weight || 0) >= 12);
+      const statsList = appState.habits.map((h) => ({ h, s: computeHabitStats(h) })), negStats = statsList.filter((x) => x.h.polarity === "negative"), highWeightStats = statsList.filter((x) => (x.h.weight || 0) >= 12);
       const allRounderTiers = [{ streak: 3, habits: 3 }, { streak: 7, habits: 5 }, { streak: 14, habits: 6 }, { streak: 30, habits: 7 }, { streak: 60, habits: 8 }, { streak: 90, habits: 9 }, { streak: 120, habits: 10 }, { streak: 180, habits: 12 }];
       let arIdx = -1; allRounderTiers.forEach((req, idx) => { if (statsList.filter((x) => x.s.bestStreak >= req.streak).length >= req.habits) arIdx = idx; });
-      const arNext = allRounderTiers[arIdx + 1];
-      const shadowBest = negStats.reduce((m, x) => Math.max(m, x.s.bestStreak), 0);
-      const shadowThresholds = [7, 30, 60, 90, 120, 150, 180, 365]; const shIdx = getTierIndexByValue(shadowBest, shadowThresholds);
-      let perfBest = 0, perfRun = 0;
-      const logDates = Object.keys(appState.dailyLogs).sort();
-      if (logDates.length > 0 && appState.habits.length > 0) {
-        const dEnd = parseDateKey(getTodayKey()), c = parseDateKey(logDates[0]); let guard = 0;
-        while (c <= dEnd && guard < 2000) { guard += 1; if (getDayPercent(toDateKey(c)) >= 100) { perfRun += 1; if (perfRun > perfBest) perfBest = perfRun; } else perfRun = 0; c.setDate(c.getDate() + 1); }
-      }
-      const perfThresholds = [3, 7, 14, 30, 60, 90, 180, 365]; const pfIdx = getTierIndexByValue(perfBest, perfThresholds);
-      const lifetimePts = getLifetimeEarnedPoints(); const ptThresholds = [100, 250, 500, 1000, 2500, 5000, 10000, 25000]; const ptIdx = getTierIndexByValue(lifetimePts, ptThresholds);
+      const arNext = allRounderTiers[arIdx + 1], shadowBest = negStats.reduce((m, x) => Math.max(m, x.s.bestStreak), 0), shadowThresholds = [7, 30, 60, 90, 120, 150, 180, 365], shIdx = getTierIndexByValue(shadowBest, shadowThresholds);
+      let perfBest = 0, perfRun = 0; const logDates = Object.keys(appState.dailyLogs).sort();
+      if (logDates.length > 0 && appState.habits.length > 0) { const dEnd = parseDateKey(getTodayKey()), c = parseDateKey(logDates[0]); let guard = 0; while (c <= dEnd && guard < 2000) { guard += 1; if (getDayPercent(toDateKey(c)) >= 100) { perfRun += 1; if (perfRun > perfBest) perfBest = perfRun; } else perfRun = 0; c.setDate(c.getDate() + 1); } }
+      const perfThresholds = [3, 7, 14, 30, 60, 90, 180, 365], pfIdx = getTierIndexByValue(perfBest, perfThresholds);
+      const lifetimePts = getLifetimeEarnedPoints(), ptThresholds = [100, 250, 500, 1000, 2500, 5000, 10000, 25000], ptIdx = getTierIndexByValue(lifetimePts, ptThresholds);
       let overDays = 0; Object.keys(appState.dailyLogs).forEach((k) => { if (appState.habits.some((h) => h.goal > 0 && (getHabitValue(k, h.id) / h.goal) >= 1.5)) overDays += 1; });
-      const overThresholds = [1, 5, 15, 30, 60, 100, 150, 250]; const ovIdx = getTierIndexByValue(overDays, overThresholds);
-      const comebackCount = statsList.filter((x) => x.s.bestStreak >= 7 && x.s.totalDays > x.s.bestStreak + 1).length;
-      const cbThresholds = [1, 2, 3, 5, 7, 10, 15, 20]; const cbIdx = getTierIndexByValue(comebackCount, cbThresholds);
-      const purchases = appState.storePurchases || 0; const colThresholds = [1, 3, 5, 8, 12, 18, 25, 40]; const colIdx = getTierIndexByValue(purchases, colThresholds);
-      const archBest = highWeightStats.reduce((m, x) => Math.max(m, x.s.bestStreak), 0); const archThresholds = [3, 7, 14, 30, 60, 90, 180, 365]; const arcIdx = getTierIndexByValue(archBest, archThresholds);
-      const backlogged = (appState.backloggedDays || []).length; const ttThresholds = [3, 7, 14, 30, 60, 90, 120, 180]; const ttIdx = getTierIndexByValue(backlogged, ttThresholds);
-      const ironBest = (appState.frozenDates || []).length === 0 ? statsList.reduce((m, x) => Math.max(m, x.s.bestStreak), 0) : 0; const ironThresholds = [7, 30, 60, 90, 120, 150, 180, 365]; const irIdx = getTierIndexByValue(ironBest, ironThresholds);
-      const multUsed = appState.multipliersUsed || 0; const mmThresholds = [1, 3, 5, 10, 15, 25, 40, 60]; const mmIdx = getTierIndexByValue(multUsed, mmThresholds);
-      const wkThresholds = [2, 4, 8, 12, 18, 26, 36, 52]; const wkIdx = getTierIndexByValue(0, wkThresholds);
+      const overThresholds = [1, 5, 15, 30, 60, 100, 150, 250], ovIdx = getTierIndexByValue(overDays, overThresholds);
+      const comebackCount = statsList.filter((x) => x.s.bestStreak >= 7 && x.s.totalDays > x.s.bestStreak + 1).length, cbThresholds = [1, 2, 3, 5, 7, 10, 15, 20], cbIdx = getTierIndexByValue(comebackCount, cbThresholds);
+      const purchases = appState.storePurchases || 0, colThresholds = [1, 3, 5, 8, 12, 18, 25, 40], colIdx = getTierIndexByValue(purchases, colThresholds);
+      const archBest = highWeightStats.reduce((m, x) => Math.max(m, x.s.bestStreak), 0), archThresholds = [3, 7, 14, 30, 60, 90, 180, 365], arcIdx = getTierIndexByValue(archBest, archThresholds);
+      const backlogged = (appState.backloggedDays || []).length, ttThresholds = [3, 7, 14, 30, 60, 90, 120, 180], ttIdx = getTierIndexByValue(backlogged, ttThresholds);
+      const ironBest = (appState.frozenDates || []).length === 0 ? statsList.reduce((m, x) => Math.max(m, x.s.bestStreak), 0) : 0, ironThresholds = [7, 30, 60, 90, 120, 150, 180, 365], irIdx = getTierIndexByValue(ironBest, ironThresholds);
+      const multUsed = appState.multipliersUsed || 0, mmThresholds = [1, 3, 5, 10, 15, 25, 40, 60], mmIdx = getTierIndexByValue(multUsed, mmThresholds);
+      const wkThresholds = [2, 4, 8, 12, 18, 26, 36, 52], wkIdx = getTierIndexByValue(0, wkThresholds);
       const makeItem = (title, icon, tierIdx, progressText, nextText) => ({ title, icon, tier: tierIdx >= 0 ? STREAK_BADGE_TIERS[tierIdx] : null, tierIdx, tierLabel: tierIdx >= 0 ? STREAK_BADGE_TIERS[tierIdx].name : "Locked (Not Yet Earned)", nextHtml: tierIdx >= 7 ? `<strong>Maxed Out!</strong> You've earned the Prismatic Astral Star.` : `<strong>Next (${STREAK_BADGE_TIERS[tierIdx + 1]?.name || "Next Tier"}):</strong> ${nextText}<br/><span style="opacity:0.8;">Current: ${progressText}</span>` });
       return [
         makeItem("The All-Rounder", "🌐", arIdx, "See habit streaks", arNext ? `${arNext.streak}-day streak across ${arNext.habits} habits` : ""),
@@ -2109,7 +1771,7 @@
 
     function showNextCelebrationModal() {
       if (pendingCelebrationQueue.length === 0) { if (pendingMedalQueue.length > 0) showNextMedalModal(); return; }
-      const next = pendingCelebrationQueue.shift(); const modal = document.getElementById("celebration-modal");
+      const next = pendingCelebrationQueue.shift(), modal = document.getElementById("celebration-modal");
       document.getElementById("celebration-icon").textContent = next.icon || "🎉";
       document.getElementById("celebration-title").textContent = next.title || "Good job!";
       document.getElementById("celebration-text").textContent = next.text || "";
@@ -2119,7 +1781,7 @@
 
     function showNextMedalModal() {
       if (pendingMedalQueue.length === 0) return;
-      const next = pendingMedalQueue.shift(); const modal = document.getElementById("medal-modal");
+      const next = pendingMedalQueue.shift(), modal = document.getElementById("medal-modal");
       document.getElementById("medal-modal-subtitle").textContent = next.label;
       document.getElementById("medal-modal-badge").innerHTML = renderBadgeChipHtml(next.tier, true, "xlarge");
       document.getElementById("medal-modal-tier").textContent = next.tier.name;
@@ -2130,7 +1792,7 @@
       const tip = document.getElementById("award-tooltip"); if (!tip) return;
       tip.innerHTML = `<div class="award-tooltip-title">${title}</div><div class="award-tooltip-tier">${tierLabel}</div><div class="award-tooltip-next">${nextHtml}</div>`;
       tip.style.display = "block"; tip.setAttribute("aria-hidden", "false");
-      const rect = el.getBoundingClientRect(); const tipW = tip.offsetWidth || 255, tipH = tip.offsetHeight || 110;
+      const rect = el.getBoundingClientRect(), tipW = tip.offsetWidth || 255, tipH = tip.offsetHeight || 110;
       let left = rect.left + rect.width / 2 - tipW / 2, top = rect.top - tipH - 12;
       if (left < 10) left = 10; if (left + tipW > window.innerWidth - 10) left = window.innerWidth - tipW - 10; if (top < 10) top = rect.bottom + 12;
       tip.style.left = `${left}px`; tip.style.top = `${top}px`;
@@ -2143,7 +1805,6 @@
       const statsList = appState.habits.map((h) => ({ habit: h, stats: computeHabitStats(h) }));
       const totalDaysEl = document.getElementById("ach-total-days"); if (totalDaysEl) totalDaysEl.textContent = statsList.reduce((sum, s) => sum + s.stats.daysMet, 0);
       const freezesEl = document.getElementById("ach-freezes"); if (freezesEl) freezesEl.textContent = `${appState.inventory.streakFreezes} / ${FREEZE_MAX}`;
-
       const tooltipData = [], spotsHtml = [];
       const registerTooltip = (id, title, tierLabel, nextHtml) => tooltipData.push({ id, title, tierLabel, nextHtml });
       const activeThemeKey = previewThemeId || appState.activeTheme || "midnight";
@@ -2214,7 +1875,7 @@
       const activeHabits = appState.habits.filter((h) => isHabitActiveOnDate(h, dateKey) || getHabitValue(dateKey, h.id) > 0);
       if (activeHabits.length === 0) return 0;
       let totalWeight = 0, weightedSum = 0;
-      activeHabits.forEach((h) => { const w = h.weight || 1; const pct = h.goal > 0 ? Math.min(100, (getHabitValue(dateKey, h.id) / h.goal) * 100) : 0; totalWeight += w; weightedSum += pct * w; });
+      activeHabits.forEach((h) => { const w = h.weight || 1; totalWeight += w; weightedSum += (h.goal > 0 ? Math.min(100, (getHabitValue(dateKey, h.id) / h.goal) * 100) : 0) * w; });
       return Math.round(weightedSum / totalWeight);
     }
 
@@ -2264,8 +1925,7 @@
       if (cleanVal === 0) { delete appState.dailyLogs[dateKey][habitId]; if (Object.keys(appState.dailyLogs[dateKey]).length === 0) delete appState.dailyLogs[dateKey]; }
       else appState.dailyLogs[dateKey][habitId] = cleanVal;
 
-      pendingCelebrationQueue = [];
-      let multBonus = 0;
+      pendingCelebrationQueue = []; let multBonus = 0;
       if (!prevMet && newMet && appState.inventory.pointMultipliers > 0) { appState.inventory.pointMultipliers -= 1; appState.multipliersUsed = (appState.multipliersUsed || 0) + 1; multBonus = roundPts(newPts); appState.bonusPointsEarned = roundPts(appState.bonusPointsEarned + multBonus); }
 
       const pointsGained = roundPts(Math.max(0, newPts - prevPts) + multBonus), justCompletedGoal = !prevMet && newMet; let totalBonusAwarded = 0;
@@ -2364,24 +2024,15 @@
       document.getElementById("buy-mult-btn")?.addEventListener("click", purchaseMultiplier);
 
       const bgsGrid = document.getElementById("store-avatar-bgs-grid");
-      bgsGrid.innerHTML = ANIMATED_AVATAR_BGS.map((b) => {
-        const owned = appState.unlockedAvatarBgs.includes(b.id), equipped = appState.activeAvatarBg === b.id;
-        return `<div class="store-card"><div><div class="store-card-top"><div class="store-avatar-preview">${renderAvatarBox(appState.activeAvatar, b.id, 58)}</div><span class="store-badge">${equipped ? "ACTIVE" : owned ? "OWNED" : "FREE"}</span></div><h3 style="margin-top:8px;">${b.name}</h3><p>${b.desc}</p></div>${equipped ? `<button type="button" class="buy-btn equipped" disabled>Equipped</button>` : owned ? `<button type="button" class="buy-btn equip" data-bg-id="${b.id}">Equip</button>` : `<button type="button" class="buy-btn" data-bg-id="${b.id}">Get Free · 0 pts</button>`}</div>`;
-      }).join("");
+      bgsGrid.innerHTML = ANIMATED_AVATAR_BGS.map((b) => { const owned = appState.unlockedAvatarBgs.includes(b.id), equipped = appState.activeAvatarBg === b.id; return `<div class="store-card"><div><div class="store-card-top"><div class="store-avatar-preview">${renderAvatarBox(appState.activeAvatar, b.id, 58)}</div><span class="store-badge">${equipped ? "ACTIVE" : owned ? "OWNED" : "FREE"}</span></div><h3 style="margin-top:8px;">${b.name}</h3><p>${b.desc}</p></div>${equipped ? `<button type="button" class="buy-btn equipped" disabled>Equipped</button>` : owned ? `<button type="button" class="buy-btn equip" data-bg-id="${b.id}">Equip</button>` : `<button type="button" class="buy-btn" data-bg-id="${b.id}">Get Free · 0 pts</button>`}</div>`; }).join("");
       bgsGrid.querySelectorAll("[data-bg-id]").forEach((btn) => btn.addEventListener("click", () => handleAvatarBgAction(btn.dataset.bgId)));
 
       const avatarsGrid = document.getElementById("store-avatars-grid");
-      avatarsGrid.innerHTML = ANIMAL_AVATARS.map((a) => {
-        const owned = appState.unlockedAnimals.includes(a.id), equipped = appState.activeAvatar === a.id;
-        return `<div class="store-card"><div><div class="store-card-top"><div class="store-avatar-preview">${renderAvatarBox(a.id, appState.activeAvatarBg, 58)}</div><span class="store-badge">${equipped ? "ACTIVE" : owned ? "OWNED" : "FREE"}</span></div><h3 style="margin-top:8px;">${a.name}</h3><p>${a.desc}</p></div>${equipped ? `<button type="button" class="buy-btn equipped" disabled>Equipped</button>` : owned ? `<button type="button" class="buy-btn equip" data-animal-id="${a.id}">Equip</button>` : `<button type="button" class="buy-btn" data-animal-id="${a.id}">Get Free · 0 pts</button>`}</div>`;
-      }).join("");
+      avatarsGrid.innerHTML = ANIMAL_AVATARS.map((a) => { const owned = appState.unlockedAnimals.includes(a.id), equipped = appState.activeAvatar === a.id; return `<div class="store-card"><div><div class="store-card-top"><div class="store-avatar-preview">${renderAvatarBox(a.id, appState.activeAvatarBg, 58)}</div><span class="store-badge">${equipped ? "ACTIVE" : owned ? "OWNED" : "FREE"}</span></div><h3 style="margin-top:8px;">${a.name}</h3><p>${a.desc}</p></div>${equipped ? `<button type="button" class="buy-btn equipped" disabled>Equipped</button>` : owned ? `<button type="button" class="buy-btn equip" data-animal-id="${a.id}">Equip</button>` : `<button type="button" class="buy-btn" data-animal-id="${a.id}">Get Free · 0 pts</button>`}</div>`; }).join("");
       avatarsGrid.querySelectorAll("[data-animal-id]").forEach((btn) => btn.addEventListener("click", () => handleAnimalAction(btn.dataset.animalId)));
 
       const themesGrid = document.getElementById("store-themes-grid");
-      themesGrid.innerHTML = STORE_THEMES.map((t) => {
-        const owned = appState.unlockedThemes.includes(t.id), equipped = appState.activeTheme === t.id;
-        return `<div class="store-card"><div><div class="store-card-top"><span class="store-icon">${t.icon}</span><span class="store-badge">${equipped ? "ACTIVE" : owned ? "OWNED" : "FREE"}</span></div><h3>${t.name}</h3><p>${t.desc}</p></div>${equipped ? `<button type="button" class="buy-btn equipped" disabled>Equipped</button>` : owned ? `<button type="button" class="buy-btn equip" data-theme-id="${t.id}">Equip Theme</button>` : `<div class="store-btn-row"><button type="button" class="preview-btn" data-preview-id="${t.id}">Preview</button><button type="button" class="buy-btn" data-theme-id="${t.id}">Get Free · 0 pts</button></div>`}</div>`;
-      }).join("");
+      themesGrid.innerHTML = STORE_THEMES.map((t) => { const owned = appState.unlockedThemes.includes(t.id), equipped = appState.activeTheme === t.id; return `<div class="store-card"><div><div class="store-card-top"><span class="store-icon">${t.icon}</span><span class="store-badge">${equipped ? "ACTIVE" : owned ? "OWNED" : "FREE"}</span></div><h3>${t.name}</h3><p>${t.desc}</p></div>${equipped ? `<button type="button" class="buy-btn equipped" disabled>Equipped</button>` : owned ? `<button type="button" class="buy-btn equip" data-theme-id="${t.id}">Equip Theme</button>` : `<div class="store-btn-row"><button type="button" class="preview-btn" data-preview-id="${t.id}">Preview</button><button type="button" class="buy-btn" data-theme-id="${t.id}">Get Free · 0 pts</button></div>`}</div>`; }).join("");
       themesGrid.querySelectorAll("[data-theme-id]").forEach((btn) => btn.addEventListener("click", () => handleThemeAction(btn.dataset.themeId)));
       themesGrid.querySelectorAll("[data-preview-id]").forEach((btn) => btn.addEventListener("click", () => startThemePreview(btn.dataset.previewId)));
     }
@@ -2408,12 +2059,21 @@
         return;
       }
       appState.habits.forEach((habit) => {
-        const card = document.createElement("div"); card.className = `habit-card pillar-${habit.pillar}`;
+        const card = document.createElement("div");
+        card.className = `habit-card pillar-${habit.pillar}`;
+        card.classList.toggle("is-selected", selectedHabitId === String(habit.id));
         const isNeg = habit.polarity === "negative", lineColor = getHabitHexColor(habit), stats = computeHabitStats(habit);
         const val = getHabitValue(selectedDate, habit.id), truePct = habit.goal > 0 ? Math.round((val / habit.goal) * 100) : 0;
         const barWidthPct = isNeg ? Math.max(0, Math.min(100, 100 - truePct)) : Math.min(100, truePct), barColor = getProgressColor(truePct);
         const metaText = isNeg ? (val >= habit.goal ? `Clean ✓ · <strong>0%</strong>` : `Unconfirmed · <strong>${Math.max(0, 100 - truePct)}%</strong> left`) : `${val} / ${habit.goal} ${habit.unit} · <strong>${truePct}%</strong>`;
         card.innerHTML = `<div class="habit-card-actions"><button type="button" class="habit-edit-btn" data-edit-id="${habit.id}" title="Edit habit">✎</button><span class="habit-pillar-icon" title="${habit.pillar}">${PILLAR_ICONS[habit.pillar] || "◆"}</span></div><div class="habit-card-title"><span class="habit-color-dot" style="background:${lineColor};" title="Graph line color"></span><span>${habit.name}</span>${stats.badgeTier ? renderBadgeChipHtml(stats.badgeTier, stats.isGlistening, "") : ""}</div><div class="habit-card-meta">${metaText} (${formatShortDate(selectedDate)})</div><div class="progress-track"><div class="progress-fill" style="width: ${barWidthPct}%; background: ${barColor};"></div></div><button type="button" class="log-progress-btn ${isNeg ? "neg-btn" : ""}" data-log-id="${habit.id}">Log Progress</button><div class="habit-card-footer"><span>Weight: ${habit.weight}</span><span class="habit-points-badge">+${fmtPts(habit.points)} (+5.00 bonus)</span></div>`;
+
+        card.addEventListener("click", (e) => {
+          if (e.target.closest("button, input, select, .habit-card-actions")) return;
+          if (selectedHabitId === String(habit.id)) selectedHabitId = null;
+          else { selectedHabitId = String(habit.id); selectedCategoryKey = null; }
+          renderHabits(); renderRightColumn(); renderChart();
+        });
         card.addEventListener("mouseenter", () => { focusedHabitId = String(habit.id); renderChart(); });
         card.addEventListener("mousemove", (e) => { if (e.target.closest("button, input, select, .habit-card-actions")) { hideHabitPopover(); return; } showHabitPopover(card, habit); });
         card.addEventListener("mouseleave", () => { hideHabitPopover(); if (focusedHabitId !== null) { focusedHabitId = null; renderChart(); } });
@@ -2434,7 +2094,7 @@
       const overallChecked = Boolean(appState.trendLines.overall);
 
       const overallHtml = `
-        <div class="overview-pillar-row overall-row" data-cat-hover="overall">
+        <div class="overview-pillar-row overall-row ${selectedCategoryKey === "overall" ? "is-selected" : ""}" data-cat-hover="overall">
           <div class="overview-pillar-top">
             <label class="overview-label-wrap">
               <input type="checkbox" class="trend-check" data-trend-key="overall" ${overallChecked ? "checked" : ""} />
@@ -2456,7 +2116,7 @@
         const label = pillar.charAt(0).toUpperCase() + pillar.slice(1);
         const checked = Boolean(appState.trendLines[pillar]);
         return `
-          <div class="overview-pillar-row" data-cat-hover="${pillar}">
+          <div class="overview-pillar-row ${selectedCategoryKey === pillar ? "is-selected" : ""}" data-cat-hover="${pillar}">
             <div class="overview-pillar-top">
               <label class="overview-label-wrap">
                 <input type="checkbox" class="trend-check" data-trend-key="${pillar}" ${checked ? "checked" : ""} />
@@ -2480,14 +2140,15 @@
       });
 
       overviewEl.querySelectorAll("[data-cat-hover]").forEach((row) => {
-        row.addEventListener("mouseenter", () => {
-          hoveredCategoryKey = row.dataset.catHover;
-          renderChart();
+        const key = row.dataset.catHover;
+        row.addEventListener("click", (e) => {
+          if (e.target.closest("input, label")) return;
+          if (selectedCategoryKey === key) selectedCategoryKey = null;
+          else { selectedCategoryKey = key; selectedHabitId = null; }
+          renderHabits(); renderRightColumn(); renderChart();
         });
-        row.addEventListener("mouseleave", () => {
-          hoveredCategoryKey = null;
-          renderChart();
-        });
+        row.addEventListener("mouseenter", () => { hoveredCategoryKey = key; renderChart(); });
+        row.addEventListener("mouseleave", () => { hoveredCategoryKey = null; renderChart(); });
       });
     }
 
@@ -2525,7 +2186,8 @@
         return { habit, points: pts };
       });
 
-      const focusedEntry = focusedHabitId ? habitSeries.find((hs) => String(hs.habit.id) === focusedHabitId) : null;
+      const activeHabitId = selectedHabitId || focusedHabitId;
+      const focusedEntry = activeHabitId ? habitSeries.find((hs) => String(hs.habit.id) === activeHabitId) : null;
       const maxVal = focusedEntry ? Math.max(100, ...focusedEntry.points) : Math.max(100, ...allVals);
       const range = maxVal || 1;
       const getX = (idx) => padX + (series.length === 1 ? w / 2 : (idx / (series.length - 1)) * w);
@@ -2540,10 +2202,10 @@
       const labelStep = series.length > 14 ? 4 : series.length > 7 ? 2 : 1;
       ctx.font = "11px Lora, Georgia, serif";
 
-      // 1) Hovering a single habit card isolates that habit
-      if (focusedEntry) {
+      // 1) Locked or hovered single habit card isolates that habit
+      if (focusedEntry && !selectedCategoryKey) {
         const { habit, points } = focusedEntry, hex = getHabitHexColor(habit);
-        if (headingEl) headingEl.textContent = `${habit.name.toUpperCase()} (%)`;
+        if (headingEl) headingEl.textContent = `${habit.name.toUpperCase()} (%)${selectedHabitId === String(habit.id) ? " · LOCKED" : ""}`;
         if (metaEl) metaEl.textContent = `${formatShortDate(selectedDate)}: ${habit.goal > 0 ? Math.round((getHabitValue(selectedDate, habit.id) / habit.goal) * 100) : 0}%`;
         const coords = points.map((pct, idx) => ({ x: getX(idx), y: getY(pct), pct, dateLabel: series[idx].label }));
         ctx.save(); ctx.lineWidth = 3.5; ctx.strokeStyle = hex; ctx.beginPath(); coords.forEach((c, idx) => (idx === 0 ? ctx.moveTo(c.x, c.y) : ctx.lineTo(c.x, c.y))); ctx.stroke(); ctx.restore();
@@ -2557,11 +2219,13 @@
         ctx.textAlign = "start"; return;
       }
 
-      // 2) Normal view OR Category Hover Isolate Preview
-      const isHoveringOverall = hoveredCategoryKey === "overall";
-      const isHoveringPillar = hoveredCategoryKey && hoveredCategoryKey !== "overall";
-      if (isHoveringOverall) { if (headingEl) headingEl.textContent = "OVERALL PROGRESS PREVIEW (%)"; }
-      else if (isHoveringPillar) { if (headingEl) headingEl.textContent = `${hoveredCategoryKey.toUpperCase()} CATEGORY PREVIEW (%)`; }
+      // 2) Normal view OR Locked/Hovered Category Preview
+      const activeCatKey = selectedCategoryKey || hoveredCategoryKey;
+      const isHoveringOverall = activeCatKey === "overall";
+      const isHoveringPillar = activeCatKey && activeCatKey !== "overall";
+      const lockSuffix = selectedCategoryKey ? " · LOCKED" : "";
+      if (isHoveringOverall) { if (headingEl) headingEl.textContent = `OVERALL PROGRESS (%)${lockSuffix}`; }
+      else if (isHoveringPillar) { if (headingEl) headingEl.textContent = `${activeCatKey.toUpperCase()} CATEGORY (%)${lockSuffix}`; }
       else { if (headingEl) headingEl.textContent = "DAILY GOAL PERCENTAGE (%)"; }
       if (metaEl) metaEl.textContent = `${formatShortDate(selectedDate)}: ${getDayPercent(selectedDate)}%`;
 
@@ -2576,32 +2240,32 @@
 
       // Individual habit lines (thin: 1.75px)
       habitSeries.forEach(({ habit, points }) => {
-        if (isHoveringPillar && habit.pillar !== hoveredCategoryKey) return;
+        if (isHoveringPillar && habit.pillar !== activeCatKey) return;
         const hex = getHabitHexColor(habit);
         const coords = points.map((pct, idx) => ({ x: getX(idx), y: getY(pct), pct, dateLabel: series[idx].label }));
         ctx.save(); ctx.lineWidth = hoveredLineId === String(habit.id) ? 3 : 1.75;
-        ctx.strokeStyle = hoveredLineId === String(habit.id) ? hex : hexToRgba(hex, isHoveringPillar ? 0.72 : 0.45);
+        ctx.strokeStyle = hoveredLineId === String(habit.id) ? hex : hexToRgba(hex, isHoveringPillar ? 0.75 : 0.45);
         ctx.beginPath(); coords.forEach((c, idx) => (idx === 0 ? ctx.moveTo(c.x, c.y) : ctx.lineTo(c.x, c.y))); ctx.stroke(); ctx.restore();
         chartHitLines.push({ id: String(habit.id), name: habit.name, color: hex, coords });
       });
 
-      // Category combined trend lines (medium-thick: 3.2px)
+      // Category combined trend lines (thicker: 4.5px, hover: 5.5px)
       ["physical", "spiritual", "social", "intellectual"].forEach((pillar) => {
-        const showThis = isHoveringPillar ? hoveredCategoryKey === pillar : (!isHoveringOverall && Boolean(appState.trendLines[pillar]));
+        const showThis = isHoveringPillar ? activeCatKey === pillar : (!isHoveringOverall && Boolean(appState.trendLines[pillar]));
         if (!showThis) return;
         if (!appState.habits.some((h) => h.pillar === pillar)) return;
         const color = PILLAR_DEFAULT_HEX[pillar] || "#5cc8ff";
         const coords = series.map((s, idx) => { const pct = getCategoryPercentForDate(pillar, s.key); return { x: getX(idx), y: getY(pct), pct, dateLabel: s.label }; });
-        ctx.save(); ctx.lineWidth = hoveredLineId === `cat:${pillar}` ? 4.2 : 3.2; ctx.strokeStyle = color;
+        ctx.save(); ctx.lineWidth = hoveredLineId === `cat:${pillar}` ? 5.5 : 4.5; ctx.strokeStyle = color;
         ctx.beginPath(); coords.forEach((c, idx) => (idx === 0 ? ctx.moveTo(c.x, c.y) : ctx.lineTo(c.x, c.y))); ctx.stroke(); ctx.restore();
         chartHitLines.push({ id: `cat:${pillar}`, name: `${pillar.charAt(0).toUpperCase() + pillar.slice(1)} Combined`, color, coords });
       });
 
-      // Overall combined trend line (thickest: 4.5px)
+      // Overall combined trend line (thickest: 6px, hover: 7px)
       const showOverall = isHoveringOverall || (!isHoveringPillar && Boolean(appState.trendLines.overall));
       if (showOverall) {
         const overallCoords = series.map((s, idx) => ({ x: getX(idx), y: getY(s.percent), pct: s.percent, dateLabel: s.label }));
-        ctx.lineWidth = hoveredLineId === "overall" ? 5.5 : 4.5;
+        ctx.lineWidth = hoveredLineId === "overall" ? 7 : 6;
         for (let i = 1; i < series.length; i++) {
           ctx.beginPath(); ctx.strokeStyle = series[i].percent >= series[i - 1].percent ? "#00c853" : "#ff3b30";
           ctx.moveTo(overallCoords[i - 1].x, overallCoords[i - 1].y); ctx.lineTo(overallCoords[i].x, overallCoords[i].y); ctx.stroke();
@@ -2611,7 +2275,7 @@
 
       series.forEach((s, idx) => {
         const x = getX(idx), y = getY(s.percent), isSelected = s.key === selectedDate;
-        if (showOverall) { ctx.beginPath(); ctx.arc(x, y, isSelected ? 6 : 4, 0, Math.PI * 2); ctx.fillStyle = isSelected ? "#5cc8ff" : s.percent >= 100 ? "#00c853" : "#93b0c9"; ctx.fill(); if (isSelected || s.percent > 0) { ctx.fillStyle = textMainColor; ctx.textAlign = "center"; ctx.fillText(`${s.percent}%`, x, y - 10); } }
+        if (showOverall) { ctx.beginPath(); ctx.arc(x, y, isSelected ? 6.5 : 4.5, 0, Math.PI * 2); ctx.fillStyle = isSelected ? "#5cc8ff" : s.percent >= 100 ? "#00c853" : "#93b0c9"; ctx.fill(); if (isSelected || s.percent > 0) { ctx.fillStyle = textMainColor; ctx.textAlign = "center"; ctx.fillText(`${s.percent}%`, x, y - 12); } }
         if (idx % labelStep === 0 || idx === series.length - 1 || isSelected) { ctx.fillStyle = isSelected ? "#5cc8ff" : textMutedColor; ctx.textAlign = "center"; ctx.fillText(s.label, x, padY + h + 20); }
       });
       ctx.textAlign = "start";
@@ -2720,6 +2384,7 @@
       });
       deleteBtn.addEventListener("click", () => {
         if (editingHabitId === null) return; const habit = appState.habits.find((h) => h.id === editingHabitId); if (!habit || !confirm(`Delete "${habit.name}"?`)) return;
+        if (selectedHabitId === String(editingHabitId)) selectedHabitId = null;
         appState.habits = appState.habits.filter((h) => h.id !== editingHabitId); Object.keys(appState.dailyLogs).forEach((k) => { delete appState.dailyLogs[k][editingHabitId]; if (Object.keys(appState.dailyLogs[k]).length === 0) delete appState.dailyLogs[k]; });
         recalculateTotalPoints(); saveState(appState); renderAll(); closeModal();
       });
@@ -2741,7 +2406,7 @@
       document.getElementById("restart-no-btn")?.addEventListener("click", close);
       modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
       document.getElementById("restart-yes-btn")?.addEventListener("click", () => {
-        localStorage.removeItem("consecrated_state"); appState = createDefaultState(); previewThemeId = null; focusedHabitId = null; hoveredCategoryKey = null; pendingCelebrationQueue = []; pendingMedalQueue = []; openCommentDrawers.clear(); feedFilter = "all";
+        localStorage.removeItem("consecrated_state"); appState = createDefaultState(); previewThemeId = null; focusedHabitId = null; hoveredCategoryKey = null; selectedHabitId = null; selectedCategoryKey = null; pendingCelebrationQueue = []; pendingMedalQueue = []; openCommentDrawers.clear(); feedFilter = "all";
         document.getElementById("preview-banner")?.classList.remove("active"); selectedDate = getTodayKey(); document.getElementById("active-date").value = selectedDate; hoveredLineId = null; renderAll(); close();
       });
     }
