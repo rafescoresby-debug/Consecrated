@@ -274,32 +274,82 @@
       border: 2px solid var(--r-color);
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), inset 0 0 28px rgba(255, 255, 255, 0.08);
       display: flex; flex-direction: column; justify-content: space-between;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      cursor: pointer;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease, filter 0.18s ease;
     }
-    .shop-card:hover:not(.is-locked) { transform: translateY(-4px) scale(1.015); box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45), 0 0 22px var(--r-glow); }
+    .shop-card:hover:not(.is-locked) {
+      transform: translateY(-7px) scale(1.03);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5), 0 0 26px var(--r-glow);
+      z-index: 3;
+    }
+    .shop-card.is-selected {
+      transform: translateY(-6px) scale(1.025);
+      border-color: #ffffff;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.55), 0 0 0 2px var(--r-color), 0 0 32px var(--r-glow);
+      z-index: 4;
+    }
     .shop-card::before {
-      content: ""; position: absolute; inset: -30%; pointer-events: none;
-      background: radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.05) 35%, transparent 64%);
+      content: ""; position: absolute; inset: -30%; pointer-events: none; z-index: 1;
+      background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 38%, transparent 66%);
     }
     .shop-card::after {
-      content: ""; position: absolute; top: 0; left: -120%; width: 55%; height: 100%; pointer-events: none;
+      content: ""; position: absolute; top: 0; left: -120%; width: 55%; height: 100%; pointer-events: none; z-index: 3;
       background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.22), transparent);
       transform: skewX(-18deg); transition: left 0.45s ease;
     }
     .shop-card:hover:not(.is-locked)::after { left: 165%; }
-    .shop-card.is-locked { filter: saturate(0.45); opacity: 0.78; }
 
-    .shop-card-badges { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 8px 10px 0; gap: 6px; }
+    /* Locked cards fade to near-grayscale while keeping a subtle rarity tint */
+    .shop-card.is-locked {
+      filter: grayscale(0.86) brightness(0.68);
+      opacity: 0.86;
+      border-color: color-mix(in srgb, var(--r-color) 42%, #475569);
+    }
+    .shop-card.is-locked:hover {
+      transform: translateY(-3px) scale(1.01);
+      filter: grayscale(0.75) brightness(0.74);
+    }
+    .shop-card.is-locked.is-selected {
+      filter: grayscale(0.72) brightness(0.78);
+      border-color: rgba(255, 255, 255, 0.72);
+    }
+
+    .shop-card-badges { position: relative; z-index: 4; display: flex; justify-content: space-between; align-items: center; padding: 8px 10px 0; gap: 6px; }
     .rarity-tag { font-family: var(--font-mono); font-size: 0.62rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 7px; border-radius: 5px; background: var(--r-color); color: #06182c; }
-    .lvl-tag { font-family: var(--font-mono); font-size: 0.64rem; font-weight: 800; padding: 2px 7px; border-radius: 5px; background: rgba(0, 0, 0, 0.55); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.22); }
+    .lvl-tag { font-family: var(--font-mono); font-size: 0.64rem; font-weight: 800; padding: 2px 7px; border-radius: 5px; background: rgba(0, 0, 0, 0.58); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.22); }
 
-    .shop-card-stage { position: relative; z-index: 2; flex: 1; display: flex; align-items: center; justify-content: center; padding: 8px; min-height: 92px; }
-    .shop-hero-icon { font-size: 3.4rem; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45)); }
-    .shop-hero-avatar { width: 96px; height: 96px; border-radius: 50%; overflow: hidden; border: 3px solid var(--r-color); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), 0 0 18px var(--r-glow); }
+    /* Full-bleed artwork stage (no circle crop) */
+    .shop-card-stage { position: relative; z-index: 2; flex: 1; display: flex; align-items: center; justify-content: center; padding: 6px 8px 2px; min-height: 92px; overflow: hidden; }
+    .shop-hero-icon { font-size: 3.6rem; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.48)); transition: transform 0.2s ease; }
+    .shop-hero-art {
+      position: relative; z-index: 3;
+      width: 100%; height: 100%; max-height: 178px;
+      object-fit: contain; display: block;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
+      user-select: none; -webkit-user-drag: none;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .shop-card:hover:not(.is-locked) .shop-hero-art,
+    .shop-card.is-selected .shop-hero-art,
+    .shop-card:hover:not(.is-locked) .shop-hero-icon { transform: scale(1.06); }
+    .shop-bg-scene-wrap { position: relative; z-index: 2; width: 100%; height: 100%; min-height: 118px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.16); }
+    .shop-lock-overlay {
+      position: absolute; inset: 0; z-index: 5; pointer-events: none;
+      display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at center, rgba(6, 16, 28, 0.32) 0%, rgba(6, 16, 28, 0.62) 100%);
+    }
+    .shop-lock-glyph {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.35rem;
+      background: rgba(6, 16, 28, 0.78);
+      border: 1.5px solid color-mix(in srgb, var(--r-color) 65%, #cbd5e1);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+    }
 
     .shop-card-footer {
-      position: relative; z-index: 2;
-      background: rgba(6, 16, 28, 0.88);
+      position: relative; z-index: 4;
+      background: rgba(6, 16, 28, 0.9);
       border-top: 2px solid var(--r-color);
       padding: 9px 10px 10px;
       display: flex; flex-direction: column; gap: 6px;
@@ -311,7 +361,7 @@
     .shop-btn-row { display: flex; gap: 6px; }
     .buy-btn { flex: 1; width: 100%; padding: 8px 8px; border-radius: 7px; border: 1.5px solid var(--pos-border); background: var(--pos-green); color: #06182c; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 800; letter-spacing: 0.03em; cursor: pointer; transition: filter 0.14s ease, transform 0.1s ease; white-space: nowrap; }
     .buy-btn:hover:not(:disabled) { filter: brightness(1.12); transform: translateY(-1px); }
-    .buy-btn:disabled { opacity: 0.6; cursor: not-allowed; border-color: rgba(255,255,255,0.2); color: #e2e8f0; background: rgba(15, 23, 42, 0.7); }
+    .buy-btn:disabled { opacity: 0.65; cursor: not-allowed; border-color: rgba(255,255,255,0.2); color: #e2e8f0; background: rgba(15, 23, 42, 0.78); }
     .buy-btn.equip { border-color: rgba(56, 189, 248, 0.75); color: #06182c; background: #38bdf8; }
     .buy-btn.equipped { border-color: rgba(255,255,255,0.25); color: #f8fafc; background: rgba(255, 255, 255, 0.14); cursor: default; }
     .preview-btn { padding: 8px 10px; border-radius: 7px; border: 1.5px solid rgba(255,255,255,0.35); background: rgba(255, 255, 255, 0.12); color: #f8fafc; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; cursor: pointer; }
@@ -362,7 +412,7 @@
     .scene-leaf { position: absolute; top: -12%; width: 7px; height: 5px; border-radius: 60% 0 60% 0; animation: av-leaf linear infinite; }
     @keyframes av-leaf { 0% { transform: translate(0, 0) rotate(0deg); opacity: 0; } 15% { opacity: 1; } 50% { transform: translate(12px, 55px) rotate(140deg); } 100% { transform: translate(-6px, 125px) rotate(310deg); opacity: 0; } }
 
-    @media (prefers-reduced-motion: reduce) { .avatar-scene-layer *, .award-spot, .award-spot::before, .streak-badge-chip.is-glistening::after { animation: none !important; } }
+    @media (prefers-reduced-motion: reduce) { .avatar-scene-layer *, .award-spot, .award-spot::before, .streak-badge-chip.is-glistening::after, .shop-card::after { animation: none !important; transition: none !important; } }
 
     .bg-picker-section { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--glass-border); }
     .bg-picker-label { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 8px; }
@@ -389,7 +439,6 @@
     .popover-dot.hit { background: var(--pos-green); border-color: rgba(0, 200, 83, 0.8); box-shadow: 0 0 6px rgba(0, 200, 83, 0.45); }
     .popover-dot.miss { background: var(--neg-red); border-color: rgba(255, 59, 48, 0.8); }
     .popover-dot.frozen { background: #7dd3fc; border-color: #bae6fd; box-shadow: 0 0 6px rgba(125, 211, 252, 0.6); }
-    .popover-footer { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); }
 
     /* 3D FUTURISTIC MEDALS & GEMS */
     .streak-badge-chip { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; overflow: hidden; flex-shrink: 0; font-size: 0.85rem; line-height: 1; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.6), inset 0 -2px 4px rgba(0, 0, 0, 0.4); }
@@ -553,6 +602,7 @@
     .log-progress-btn { width: 100%; margin-top: 4px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--pos-border); background: var(--pos-bg); color: var(--pos-green); font-family: var(--font-ui); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
     .log-progress-btn:hover { background: var(--pos-green); color: #06182c; }
     .log-progress-btn.neg-btn { border-color: var(--neg-border); background: var(--neg-bg); color: #ff6b61; }
+    .log-progress-btn.neg-btn:hover { background: var(--neg-red); color: #fff; }
     .habit-card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 2px; font-family: var(--font-mono); font-size: 0.76rem; }
     .habit-points-badge { font-weight: 700; color: var(--pos-green); }
     .overview-list { display: flex; flex-direction: column; gap: 10px; font-size: 0.82rem; }
@@ -606,11 +656,6 @@
     .levelup-reward-title { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #38bdf8; margin-bottom: 6px; font-weight: 700; }
     .levelup-reward-list { font-size: 0.84rem; line-height: 1.5; color: var(--text-main); list-style: none; display: flex; flex-direction: column; gap: 5px; }
     @keyframes pop-bounce { 0% { transform: scale(0.4); opacity: 0; } 60% { transform: scale(1.18); opacity: 1; } 100% { transform: scale(1); } }
-
-    .flying-coin { position: fixed; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff3b0 0%, #f5b942 45%, #b87d14 100%); border: 1px solid #ffd97d; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); }
-    .flying-coin.bonus-coin { width: 19px; height: 19px; background: radial-gradient(circle at 35% 35%, #ffffff 0%, #ffe066 40%, #f59e0b 100%); }
-    @keyframes counter-pop { 0% { transform: scale(1); } 50% { transform: scale(1.16); filter: brightness(1.3); } 100% { transform: scale(1); } }
-    .ticker-pop { animation: counter-pop 0.18s ease-out; }
 
     @media (max-width: 1180px) {
       .dashboard-grid { grid-template-columns: 1fr; height: auto; min-height: 0; }
@@ -819,7 +864,7 @@
           <div class="store-top-bar">
             <div>
               <h2>ITEM SHOP</h2>
-              <p class="placeholder-text" style="font-size:0.78rem;">Unlock 1 new avatar every level (Commons 1–5 · Uncommons 6–10 · Rares 11–15 · Epics 16–20 · Legendaries 21–25). All unlocked items are <strong>FREE (0 pts)</strong> for testing.</p>
+              <p class="placeholder-text" style="font-size:0.78rem;">Click any card to highlight it. Unlock 1 new avatar every level (Commons 1–5 · Uncommons 6–10 · Rares 11–15 · Epics 16–20 · Legendaries 21–25).</p>
             </div>
             <div class="status-tickers">
               <div class="ticker-pill"><span class="ticker-label">LEVEL</span><span class="ticker-value" id="store-level">LVL 1</span></div>
@@ -1268,7 +1313,6 @@
     let selectedDate = getTodayKey();
     let chartRangeDays = 7;
     let chartHitLines = [];
-    let hoveredLineId = null;
     let focusedHabitId = null;
     let hoveredCategoryKey = null;
     let selectedHabitId = null;
@@ -1277,7 +1321,6 @@
     let loggingHabitId = null;
     let logDraftVal = 0;
     let holdFrameId = null;
-    let chartAnimationState = null;
     let previewThemeId = null;
     let pendingCelebrationQueue = [];
     let pendingMedalQueue = [];
@@ -1288,6 +1331,7 @@
     let feedFilter = "all";
     let storePage = "progression";
     let storeAvatarFilter = "river";
+    let selectedShopCardKey = null;
     const openCommentDrawers = new Set();
 
     function applyTheme(themeId) {
@@ -1512,7 +1556,6 @@
     }
 
     function computeRightShelfAchievements() {
-      const statsList = appState.habits.map((h) => ({ h, s: computeHabitStats(h) }));
       const makeItem = (title, icon) => ({ title, icon, tier: null, tierIdx: -1, tierLabel: "Locked (Not Yet Earned)", nextHtml: `Keep logging habits to unlock ${title}.` });
       return [
         makeItem("The All-Rounder", "🌐"), makeItem("Shadow Slayer", "🛡️"), makeItem("The Perfectionist", "💯"),
@@ -1684,6 +1727,11 @@
     function handleAnimalAction(animalId) { const a = ANIMAL_AVATARS.find((x) => x.id === animalId); if (!a || getCurrentLevel() < a.unlockLevel) return; if (!appState.unlockedAnimals.includes(animalId)) { appState.storePurchases += 1; appState.unlockedAnimals.push(animalId); } appState.activeAvatar = animalId; saveState(appState); showStoreToast(`Equipped ${a.name}!`); renderAll(); }
     function handleThemeAction(themeId) { const t = STORE_THEMES.find((x) => x.id === themeId); if (!t) return; previewThemeId = null; document.getElementById("preview-banner")?.classList.remove("active"); if (!appState.unlockedThemes.includes(themeId)) { appState.storePurchases += 1; appState.unlockedThemes.push(themeId); } appState.activeTheme = themeId; applyTheme(themeId); saveState(appState); showStoreToast(`Equipped ${t.name}!`); renderAll(); }
 
+    function toggleShopSelection(cardKey) {
+      selectedShopCardKey = selectedShopCardKey === cardKey ? null : cardKey;
+      renderStore();
+    }
+
     function renderStore() {
       recalculateTotalPoints();
       const currentLvl = getCurrentLevel();
@@ -1696,16 +1744,19 @@
       const nextSlotNum = appState.maxHabitSlots + 1, slotLocked = currentLvl < nextSlotNum;
       const frzMaxed = appState.inventory.streakFreezes >= FREEZE_MAX, mltMaxed = appState.inventory.pointMultipliers >= MULTIPLIER_MAX;
       document.getElementById("store-upgrades-grid").innerHTML = `
-        <div class="shop-card rarity-legendary ${slotLocked ? "is-locked" : ""}">
+        <div class="shop-card rarity-legendary ${slotLocked ? "is-locked" : ""} ${selectedShopCardKey === "prog:slot" ? "is-selected" : ""}" data-shop-key="prog:slot">
           <div class="shop-card-badges"><span class="rarity-tag">Legendary</span><span class="lvl-tag">${slotLocked ? `🔒 LVL ${nextSlotNum}` : `OWNED: ${appState.maxHabitSlots}`}</span></div>
-          <div class="shop-card-stage"><span class="shop-hero-icon">➕</span></div>
+          <div class="shop-card-stage">
+            <span class="shop-hero-icon">➕</span>
+            ${slotLocked ? `<div class="shop-lock-overlay"><span class="shop-lock-glyph">🔒</span></div>` : ""}
+          </div>
           <div class="shop-card-footer">
             <div class="shop-card-title">Habit Slot #${nextSlotNum}</div>
             <div class="shop-card-sub">${slotLocked ? `Reach LVL ${nextSlotNum} to unlock` : "Expand your daily routine"}</div>
             <button type="button" class="buy-btn" id="buy-slot-btn" ${slotLocked ? "disabled" : ""}>${slotLocked ? `LOCKED · LVL ${nextSlotNum}` : "FREE · 0 PTS"}</button>
           </div>
         </div>
-        <div class="shop-card rarity-rare">
+        <div class="shop-card rarity-rare ${selectedShopCardKey === "prog:freeze" ? "is-selected" : ""}" data-shop-key="prog:freeze">
           <div class="shop-card-badges"><span class="rarity-tag">Rare</span><span class="lvl-tag">${appState.inventory.streakFreezes} / ${FREEZE_MAX}</span></div>
           <div class="shop-card-stage"><span class="shop-hero-icon">❄️</span></div>
           <div class="shop-card-footer">
@@ -1714,7 +1765,7 @@
             <button type="button" class="buy-btn" id="buy-freeze-btn" ${frzMaxed ? "disabled" : ""}>${frzMaxed ? "MAX HELD" : "FREE · 0 PTS"}</button>
           </div>
         </div>
-        <div class="shop-card rarity-epic">
+        <div class="shop-card rarity-epic ${selectedShopCardKey === "prog:mult" ? "is-selected" : ""}" data-shop-key="prog:mult">
           <div class="shop-card-badges"><span class="rarity-tag">Epic</span><span class="lvl-tag">${appState.inventory.pointMultipliers} / ${MULTIPLIER_MAX}</span></div>
           <div class="shop-card-stage"><span class="shop-hero-icon">⚡</span></div>
           <div class="shop-card-footer">
@@ -1723,18 +1774,22 @@
             <button type="button" class="buy-btn" id="buy-mult-btn" ${mltMaxed ? "disabled" : ""}>${mltMaxed ? "MAX HELD" : "FREE · 0 PTS"}</button>
           </div>
         </div>`;
-      document.getElementById("buy-slot-btn")?.addEventListener("click", purchaseHabitSlot);
-      document.getElementById("buy-freeze-btn")?.addEventListener("click", purchaseStreakFreeze);
-      document.getElementById("buy-mult-btn")?.addEventListener("click", purchaseMultiplier);
+      document.getElementById("buy-slot-btn")?.addEventListener("click", (e) => { e.stopPropagation(); purchaseHabitSlot(); });
+      document.getElementById("buy-freeze-btn")?.addEventListener("click", (e) => { e.stopPropagation(); purchaseStreakFreeze(); });
+      document.getElementById("buy-mult-btn")?.addEventListener("click", (e) => { e.stopPropagation(); purchaseMultiplier(); });
+      document.querySelectorAll("#store-upgrades-grid .shop-card").forEach((card) => card.addEventListener("click", () => toggleShopSelection(card.dataset.shopKey)));
 
-      // PAGE 2: COSMETIC AVATARS (5-CARD SHOWCASE PER CATEGORY OR 5 ANIMATED BGS)
+      // PAGE 2: COSMETIC AVATARS (FULL-BLEED ART, NO CIRCLE)
       const avGrid = document.getElementById("store-avatars-grid");
       if (storeAvatarFilter === "bgs") {
         avGrid.innerHTML = ANIMATED_AVATAR_BGS.map((b) => {
           const owned = appState.unlockedAvatarBgs.includes(b.id), equipped = appState.activeAvatarBg === b.id;
-          return `<div class="shop-card rarity-${b.rarity}">
+          const key = `bg:${b.id}`;
+          return `<div class="shop-card rarity-${b.rarity} ${selectedShopCardKey === key ? "is-selected" : ""}" data-shop-key="${key}">
             <div class="shop-card-badges"><span class="rarity-tag">${b.rarity}</span><span class="lvl-tag">${equipped ? "ACTIVE" : owned ? "OWNED" : "OPEN"}</span></div>
-            <div class="shop-card-stage"><div class="shop-hero-avatar">${renderAvatarBox(appState.activeAvatar, b.id, 96)}</div></div>
+            <div class="shop-card-stage">
+              <div class="shop-bg-scene-wrap bg-${b.id}">${getSceneInnerHtml(b.id)}</div>
+            </div>
             <div class="shop-card-footer">
               <div class="shop-card-title">${b.name}</div>
               <div class="shop-card-sub">${b.desc}</div>
@@ -1742,11 +1797,12 @@
             </div>
           </div>`;
         }).join("");
-        avGrid.querySelectorAll("[data-bg-id]").forEach((btn) => btn.addEventListener("click", () => handleAvatarBgAction(btn.dataset.bgId)));
+        avGrid.querySelectorAll("[data-bg-id]").forEach((btn) => btn.addEventListener("click", (e) => { e.stopPropagation(); handleAvatarBgAction(btn.dataset.bgId); }));
       } else {
         const items = ANIMAL_AVATARS.filter((a) => a.category === storeAvatarFilter);
         avGrid.innerHTML = items.map((a) => {
           const locked = currentLvl < a.unlockLevel, owned = appState.unlockedAnimals.includes(a.id), equipped = appState.activeAvatar === a.id;
+          const key = `av:${a.id}`;
           const btnHtml = equipped
             ? `<button type="button" class="buy-btn equipped" disabled>EQUIPPED</button>`
             : locked
@@ -1754,9 +1810,12 @@
             : owned
             ? `<button type="button" class="buy-btn equip" data-animal-id="${a.id}">EQUIP</button>`
             : `<button type="button" class="buy-btn" data-animal-id="${a.id}">FREE · 0 PTS</button>`;
-          return `<div class="shop-card rarity-${a.rarity} ${locked ? "is-locked" : ""}">
+          return `<div class="shop-card rarity-${a.rarity} ${locked ? "is-locked" : ""} ${selectedShopCardKey === key ? "is-selected" : ""}" data-shop-key="${key}">
             <div class="shop-card-badges"><span class="rarity-tag">${a.rarity}</span><span class="lvl-tag">${locked ? `🔒 LVL ${a.unlockLevel}` : `LVL ${a.unlockLevel}`}</span></div>
-            <div class="shop-card-stage"><div class="shop-hero-avatar">${renderAvatarBox(a.id, appState.activeAvatarBg, 96)}</div></div>
+            <div class="shop-card-stage">
+              <img class="shop-hero-art" src="${a.file}" alt="${a.name}" />
+              ${locked ? `<div class="shop-lock-overlay"><span class="shop-lock-glyph">🔒</span></div>` : ""}
+            </div>
             <div class="shop-card-footer">
               <div class="shop-card-title">${a.name}</div>
               <div class="shop-card-sub">${locked ? `Unlocks at Level ${a.unlockLevel}` : owned ? "Owned" : "Ready to claim"}</div>
@@ -1764,14 +1823,16 @@
             </div>
           </div>`;
         }).join("");
-        avGrid.querySelectorAll("[data-animal-id]").forEach((btn) => btn.addEventListener("click", () => handleAnimalAction(btn.dataset.animalId)));
+        avGrid.querySelectorAll("[data-animal-id]").forEach((btn) => btn.addEventListener("click", (e) => { e.stopPropagation(); handleAnimalAction(btn.dataset.animalId); }));
       }
+      avGrid.querySelectorAll(".shop-card").forEach((card) => card.addEventListener("click", () => toggleShopSelection(card.dataset.shopKey)));
 
       // PAGE 3: COSMETIC THEMES (4×2 ZERO-SCROLL SHOWCASE)
       const themesGrid = document.getElementById("store-themes-grid");
       themesGrid.innerHTML = STORE_THEMES.map((t) => {
         const owned = appState.unlockedThemes.includes(t.id), equipped = appState.activeTheme === t.id;
-        return `<div class="shop-card rarity-${t.rarity}">
+        const key = `theme:${t.id}`;
+        return `<div class="shop-card rarity-${t.rarity} ${selectedShopCardKey === key ? "is-selected" : ""}" data-shop-key="${key}">
           <div class="shop-card-badges"><span class="rarity-tag">${t.rarity}</span><span class="lvl-tag">${equipped ? "ACTIVE" : owned ? "OWNED" : "OPEN"}</span></div>
           <div class="shop-card-stage"><span class="shop-hero-icon">${t.icon}</span></div>
           <div class="shop-card-footer">
@@ -1781,14 +1842,16 @@
           </div>
         </div>`;
       }).join("");
-      themesGrid.querySelectorAll("[data-theme-id]").forEach((btn) => btn.addEventListener("click", () => handleThemeAction(btn.dataset.themeId)));
-      themesGrid.querySelectorAll("[data-preview-id]").forEach((btn) => btn.addEventListener("click", () => startThemePreview(btn.dataset.previewId)));
+      themesGrid.querySelectorAll("[data-theme-id]").forEach((btn) => btn.addEventListener("click", (e) => { e.stopPropagation(); handleThemeAction(btn.dataset.themeId); }));
+      themesGrid.querySelectorAll("[data-preview-id]").forEach((btn) => btn.addEventListener("click", (e) => { e.stopPropagation(); startThemePreview(btn.dataset.previewId); }));
+      themesGrid.querySelectorAll(".shop-card").forEach((card) => card.addEventListener("click", () => toggleShopSelection(card.dataset.shopKey)));
     }
 
     function setupStoreControls() {
       const subBtns = document.querySelectorAll(".store-tab-btn"), pages = document.querySelectorAll(".store-page");
       subBtns.forEach((btn) => btn.addEventListener("click", () => {
         storePage = btn.dataset.storePage;
+        selectedShopCardKey = null;
         subBtns.forEach((b) => b.classList.remove("active"));
         pages.forEach((p) => p.classList.remove("active"));
         btn.classList.add("active");
@@ -1798,6 +1861,7 @@
       const filterBtns = document.querySelectorAll("#store-avatar-filters .store-filter-btn");
       filterBtns.forEach((btn) => btn.addEventListener("click", () => {
         storeAvatarFilter = btn.dataset.avFilter;
+        selectedShopCardKey = null;
         filterBtns.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         renderStore();
@@ -2013,7 +2077,7 @@
       document.getElementById("close-restart-modal-btn")?.addEventListener("click", close);
       document.getElementById("restart-no-btn")?.addEventListener("click", close);
       document.getElementById("restart-yes-btn")?.addEventListener("click", () => {
-        localStorage.removeItem("consecrated_state"); appState = createDefaultState(); previewThemeId = null; selectedHabitId = null; selectedCategoryKey = null; pendingLevelUpQueue = [];
+        localStorage.removeItem("consecrated_state"); appState = createDefaultState(); previewThemeId = null; selectedHabitId = null; selectedCategoryKey = null; selectedShopCardKey = null; pendingLevelUpQueue = [];
         selectedDate = getTodayKey(); document.getElementById("active-date").value = selectedDate; renderAll(); close();
       });
     }
