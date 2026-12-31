@@ -7,7 +7,6 @@
     { id: "scene-autumn", name: "Autumn Breeze",   rarity: "legendary", desc: "Golden amber atmospheric drift." }
   ];
 
-  // 1-25 one-at-a-time rarity ladder (uses your exact filenames)
   const SHOP_AVATARS = [
     { id: "beaver",    name: "Beaver",       file: "beaver.png",    category: "river",   rarity: "common",    unlockLevel: 1  },
     { id: "seal",      name: "Seal",         file: "seal.png",      category: "river",   rarity: "uncommon",  unlockLevel: 6  },
@@ -58,10 +57,7 @@
   let unlockingKeys = new Set();
 
   function getSceneLayerHtml(bgId) {
-    if (typeof window.getSceneInnerHtml === "function") {
-      return window.getSceneInnerHtml(bgId);
-    }
-    return "";
+    return typeof window.getSceneInnerHtml === "function" ? window.getSceneInnerHtml(bgId) : "";
   }
 
   function showToast(msg) {
