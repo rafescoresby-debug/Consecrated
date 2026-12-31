@@ -59,6 +59,7 @@
     .top-row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; padding:10px 18px; border-bottom:1px solid var(--glass-border); }
     .header-left-hud { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
     .hud-profile-btn { display:flex; align-items:center; gap:11px; background:var(--glass-bg-inner); border:1px solid var(--glass-border); border-radius:12px; padding:5px 12px 5px 6px; cursor:pointer; color:var(--text-main); text-align:left; }
+    .hud-profile-btn:hover { border-color:var(--pillar-spiritual); }
     .hud-avatar-frame { width:48px; height:48px; border-radius:50%; overflow:hidden; border:2px solid var(--pillar-spiritual); flex-shrink:0; }
     .hud-level-info { display:flex; flex-direction:column; gap:4px; min-width:132px; }
     .hud-level-top { display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.74rem; }
@@ -109,17 +110,12 @@
     .chart-wrapper canvas { width:100%; height:100%; display:block; }
     .chart-meta-pill { font-family:var(--font-mono); font-size:0.76rem; color:var(--text-muted); margin-left:6px; }
     .chart-tooltip { position:absolute; pointer-events:none; display:none; z-index:10; background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:8px; padding:8px 11px; font-family:var(--font-mono); font-size:0.76rem; white-space:nowrap; }
-    .tooltip-row { display:flex; align-items:center; gap:7px; font-weight:700; margin-bottom:2px; }
-    .tooltip-dot { width:9px; height:9px; border-radius:50%; }
-    .tooltip-sub { color:var(--text-muted); font-size:0.7rem; }
 
-    /* Flying coins & counter pop */
     .flying-coin { position:fixed; width:14px; height:14px; border-radius:50%; background:radial-gradient(circle at 35% 35%,#fff3b0 0%,#f5b942 45%,#b87d14 100%); border:1px solid #ffd97d; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); }
     .flying-coin.bonus-coin { width:19px; height:19px; background:radial-gradient(circle at 35% 35%,#fff 0%,#ffe066 40%,#f59e0b 100%); }
     @keyframes counter-pop { 0%{transform:scale(1);} 50%{transform:scale(1.16);filter:brightness(1.3);} 100%{transform:scale(1);} }
     .ticker-pop { animation:counter-pop 0.18s ease-out; }
 
-    /* Avatar boxes */
     .avatar-bg-box { position:relative; overflow:hidden; border-radius:50%; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,var(--bg-deep) 0%,var(--bg-mid) 55%,var(--bg-teal) 100%); flex-shrink:0; }
     .avatar-bg-box > .avatar-fg-img { position:relative; z-index:3; width:100%; height:100%; object-fit:cover; display:block; }
     .avatar-scene-layer { position:absolute; inset:0; z-index:1; pointer-events:none; overflow:hidden; }
@@ -144,7 +140,6 @@
     .bg-swatch-btn:disabled { opacity:0.38; cursor:not-allowed; }
     .bg-swatch-default { background:linear-gradient(135deg,var(--bg-deep),var(--bg-mid),var(--bg-teal)); }
 
-    /* Medals */
     .streak-badge-chip { position:relative; display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; overflow:hidden; flex-shrink:0; font-size:0.85rem; box-shadow:0 3px 8px rgba(0,0,0,0.45),inset 0 2px 3px rgba(255,255,255,0.6); }
     .streak-badge-chip.large { width:52px; height:52px; font-size:1.6rem; }
     .streak-badge-chip.xlarge { width:72px; height:72px; font-size:2.2rem; }
@@ -155,10 +150,12 @@
     .streak-badge-chip.gem-sapphire { border-radius:10px; transform:rotate(45deg) scale(0.82); background:radial-gradient(circle at 28% 28%,#dbeafe 0%,#60a5fa 35%,#2563eb 70%,#1e3a8a 100%); }
     .streak-badge-chip.gem-ruby { border-radius:10px; transform:rotate(45deg) scale(0.82); background:radial-gradient(circle at 28% 28%,#ffe4e6 0%,#fb7185 35%,#e11d48 70%,#881337 100%); }
     .streak-badge-chip.gem-diamond { border-radius:10px; transform:rotate(45deg) scale(0.82); background:radial-gradient(circle at 28% 28%,#fff 0%,#e0f2fe 38%,#7dd3fc 72%,#38bdf8 100%); }
-    .streak-badge-chip.astral-star { background:conic-gradient(from 0deg,#ff7eb3,#ffd97d,#6ee7b7,#7dd3fc,#c084fc,#ff7eb3); border:2px solid #fff; }
+    .streak-badge-chip.astral-star { background:conic-gradient(from 0deg,#ff7eb3,#ffd97d,#6ee7b7,#7dd3fc,#c084fc,#ff7eb3); border:2px solid #fff; animation:astral-spin 6s linear infinite; }
     .streak-badge-chip.astral-star::before { content:"✦"; color:#fff; }
+    .streak-badge-chip.is-glistening::after { content:""; position:absolute; inset:-40%; background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,0.9) 50%,transparent 70%); transform:translateX(-120%) rotate(25deg); animation:badge-sheen 2.4s ease-in-out infinite; }
+    @keyframes badge-sheen { 0%,40%{transform:translateX(-130%) rotate(25deg);} 75%,100%{transform:translateX(130%) rotate(25deg);} }
+    @keyframes astral-spin { from{filter:hue-rotate(0deg);} to{filter:hue-rotate(360deg);} }
 
-    /* Habits & overview */
     .habit-card { position:relative; padding:12px 14px; border-radius:8px; border:1px solid var(--glass-border); background:var(--glass-bg-inner); display:flex; flex-direction:column; gap:6px; flex-shrink:0; cursor:pointer; }
     .habit-card.pillar-physical { background:rgba(255,183,128,0.12); border-color:rgba(255,183,128,0.35); }
     .habit-card.pillar-spiritual { background:rgba(203,166,247,0.12); border-color:rgba(203,166,247,0.35); }
@@ -181,11 +178,8 @@
     .overview-pillar-row { display:flex; flex-direction:column; gap:6px; padding:9px 10px; border-radius:8px; background:var(--glass-bg-inner); border:1px solid var(--glass-border); cursor:pointer; }
     .overview-pillar-row.overall-row { border-width:1.5px; border-color:var(--pillar-spiritual); padding:11px; }
     .overview-pillar-top { display:flex; justify-content:space-between; align-items:center; font-family:var(--font-mono); font-size:0.78rem; }
-    .overview-label-wrap { display:flex; align-items:center; gap:7px; cursor:pointer; }
-    .trend-check { width:14px; height:14px; accent-color:var(--pillar-spiritual); cursor:pointer; }
     .placeholder-text { color:var(--text-muted); font-size:0.86rem; line-height:1.5; }
 
-    /* Popovers & Trophy Case */
     .habit-popover, .award-tooltip { position:fixed; pointer-events:none; display:none; z-index:300; width:268px; background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:12px; padding:13px 14px; backdrop-filter:blur(16px); color:var(--text-main); }
     .popover-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0; }
     .popover-stat { background:var(--glass-bg-inner); border:1px solid var(--glass-border); border-radius:8px; padding:6px 8px; }
@@ -194,16 +188,18 @@
     .popover-dot.hit { background:var(--pos-green); }
     .popover-dot.miss { background:var(--neg-red); }
     .popover-dot.frozen { background:#7dd3fc; }
+
     #achievements .full-panel { display:flex; flex-direction:column; padding:18px 22px 20px; }
     #achievements .trophy-case-shell { position:relative; width:100%; aspect-ratio:16/9; margin-top:8px; border-radius:14px; border:1px solid rgba(103,182,214,0.35); background:linear-gradient(rgba(6,20,36,0.14),rgba(4,14,26,0.2)),url("trophy-case-bg.jpg") center/100% 100% no-repeat; overflow:hidden; }
-    #achievements .award-spot { position:absolute; transform:translate(-50%,-50%); border-radius:50%; border:2px dashed rgba(186,230,253,0.72); background:rgba(6,20,36,0.28); display:flex; align-items:center; justify-content:center; cursor:pointer; }
+    @keyframes award-float { 0%,100%{transform:translate(-50%,-50%) translateY(0px);} 50%{transform:translate(-50%,-50%) translateY(-7px);} }
+    #achievements .award-spot { position:absolute; transform:translate(-50%,-50%); border-radius:50%; border:2px dashed rgba(186,230,253,0.72); background:rgba(6,20,36,0.28); display:flex; align-items:center; justify-content:center; cursor:pointer; animation:award-float 4.2s ease-in-out infinite; }
     #achievements .award-spot.unlocked { border:2px solid rgba(125,211,252,0.9); }
     #achievements .award-spot.shelf-spot { width:5.2%; aspect-ratio:1/1; }
     #achievements .award-spot.pillar-spot { width:6.2%; aspect-ratio:1/1; }
     #achievements .award-spot.consecration-spot { width:7.8%; aspect-ratio:1/1; border:2.5px dashed rgba(245,185,66,0.85); }
+    #achievements .award-spot .streak-badge-chip { width:84%; height:84%; font-size:clamp(1rem,2vw,1.8rem); }
     #achievements .award-spot .spot-label { position:absolute; top:108%; left:50%; transform:translateX(-50%); font-size:clamp(0.48rem,0.72vw,0.66rem); font-family:var(--font-mono); color:#f0f6fc; white-space:nowrap; }
 
-    /* Social */
     .social-shell { max-width:820px; width:100%; margin:0 auto; display:flex; flex-direction:column; gap:16px; }
     .social-subnav { display:flex; gap:8px; padding:6px; border-radius:12px; background:var(--glass-bg-inner); border:1px solid var(--glass-border); }
     .social-tab-btn { flex:1; padding:10px 18px; border-radius:9px; border:1px solid transparent; background:transparent; color:var(--text-muted); font-weight:700; cursor:pointer; }
@@ -232,7 +228,6 @@
     .animal-pick-card:disabled { opacity:0.48; cursor:not-allowed; }
     .mini-action-btn { padding:6px 10px; border-radius:7px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--text-main); font-size:0.78rem; font-weight:600; cursor:pointer; }
 
-    /* Settings & Modals */
     .privacy-card, .settings-card { margin-top:16px; background:var(--glass-bg-inner); border:1px solid var(--glass-border); border-radius:10px; padding:18px; max-width:720px; }
     .settings-card { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; background:var(--neg-bg); border-color:var(--neg-border); }
     .settings-card.test-card { background:rgba(56,189,248,0.1); border-color:rgba(56,189,248,0.42); }
@@ -256,8 +251,9 @@
     .levelup-reward-box { margin:14px 0; padding:12px; border-radius:10px; background:var(--glass-bg-inner); border:1px solid rgba(56,189,248,0.4); text-align:left; }
     .levelup-reward-list { font-size:0.84rem; line-height:1.5; list-style:none; display:flex; flex-direction:column; gap:5px; }
     .hold-bar-outer { width:100%; height:28px; border-radius:99px; background:rgba(128,128,128,0.22); border:1px solid var(--glass-border); overflow:hidden; }
-    .hold-bar-fill { height:100%; width:0%; border-radius:99px; }
+    .hold-bar-fill { height:100%; width:0%; border-radius:99px; transition:width 0.04s linear; }
     .hold-fill-btn { width:100%; margin-top:14px; padding:14px; border-radius:10px; border:1.5px solid var(--pos-border); background:rgba(0,200,83,0.2); color:var(--text-main); font-weight:800; cursor:pointer; }
+    .hold-fill-btn.holding { background:linear-gradient(135deg,#00c853,#00e676); color:#06182c; }
     .log-manual-row { display:flex; align-items:center; gap:10px; margin-top:12px; padding-top:12px; border-top:1px solid var(--glass-border); }
     .log-manual-row input[type="range"] { flex:1; }
     .log-manual-row input[type="number"] { width:78px; padding:6px 8px; border-radius:6px; background:var(--glass-bg-inner); color:var(--text-main); border:1px solid var(--glass-border); text-align:center; }
@@ -369,7 +365,7 @@
       <section id="achievements" class="tab-panel">
         <div class="panel-card full-panel">
           <div class="store-top-bar">
-            <div><h2>TROPHY CASE &amp; ACHIEVEMENTS</h2><p class="placeholder-text">Hover over any award or dotted circle to see its tier.</p></div>
+            <div><h2>TROPHY CASE &amp; ACHIEVEMENTS</h2><p class="placeholder-text">Hover over any levitating award or dotted circle to see its tier.</p></div>
             <div class="status-tickers">
               <div class="ticker-pill ticker-highlight"><span class="ticker-label">CHECK-INS</span><span class="ticker-value" id="ach-total-days">0</span></div>
               <div class="ticker-pill"><span class="ticker-label">FREEZES</span><span class="ticker-value" id="ach-freezes">0 / 3</span></div>
@@ -532,7 +528,6 @@
     window.MULTIPLIER_MAX = MULTIPLIER_MAX;
 
     const PILLAR_ICONS = { physical: "🏋️", spiritual: "✦", social: "◈", intellectual: "📖" };
-    const PILLAR_DEFAULT_HEX = { physical: "#ffb780", spiritual: "#cba6f7", social: "#87cefa", intellectual: "#a6e3a1" };
     const STREAK_BADGE_TIERS = [
       { days:7, name:"Bronze Medal", cls:"metal-bronze", icon:"🥉" },
       { days:30, name:"Silver Medal", cls:"metal-silver", icon:"🥈" },
@@ -570,7 +565,6 @@
     const getProgressColor = p => `hsl(${(Math.max(0, Math.min(100, Number(p) || 0)) / 100) * 125}, 86%, 48%)`;
     const toDateKey = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
     const parseDateKey = k => { const [y,m,d] = String(k||"").split("-").map(Number); return new Date(y||2026,(m||1)-1,d||1); };
-    const formatShortDate = k => parseDateKey(k).toLocaleDateString([],{month:"short",day:"numeric"});
     const getTodayKey = () => toDateKey(new Date());
 
     window.getSceneInnerHtml = function(bgId) {
@@ -621,7 +615,7 @@
     let appState = loadState();
     window.appState = appState;
     let selectedDate = getTodayKey(), chartRangeDays = 7, editingHabitId = null, loggingHabitId = null, logDraftVal = 0, holdFrameId = null;
-    let selectedHabitId = null, previewThemeId = null, pendingLevelUpQueue = [], pendingCelebrationQueue = [], pendingMedalQueue = [];
+    let selectedHabitId = null, previewThemeId = null, pendingLevelUpQueue = [], pendingCelebrationQueue = [];
     const openCommentDrawers = new Set();
 
     const getHabitValue = (dk, hid) => (appState.dailyLogs[dk] && Number(appState.dailyLogs[dk][hid])) || 0;
@@ -647,15 +641,14 @@
     window.startThemePreview = id => { previewThemeId = id; applyTheme(id); document.getElementById("preview-banner-text").textContent = `Previewing ${id}`; document.getElementById("preview-banner").classList.add("active"); };
     window.exitThemePreview = () => { if (!previewThemeId) return; previewThemeId = null; applyTheme(appState.activeTheme); document.getElementById("preview-banner").classList.remove("active"); };
 
-    function spawnCoinBurst(count = 10, bonus = false) {
+    function spawnCoinBurst(count = 12, bonus = false) {
       const target = document.getElementById("total-points")?.getBoundingClientRect();
       if (!target) return;
       for (let i = 0; i < count; i++) {
         const coin = document.createElement("div");
         coin.className = `flying-coin ${bonus ? "bonus-coin" : ""}`;
-        const sx = window.innerWidth * 0.5 + (Math.random() - 0.5) * 140;
-        const sy = window.innerHeight * 0.5 + (Math.random() - 0.5) * 90;
-        coin.style.left = `${sx}px`; coin.style.top = `${sy}px`;
+        coin.style.left = `${window.innerWidth * 0.5 + (Math.random() - 0.5) * 140}px`;
+        coin.style.top = `${window.innerHeight * 0.5 + (Math.random() - 0.5) * 90}px`;
         document.body.appendChild(coin);
         setTimeout(() => {
           coin.style.transition = "all 0.55s cubic-bezier(0.22,1,0.36,1)";
@@ -704,16 +697,15 @@
     }
 
     function computeHabitStats(h) {
-      const today = parseDateKey(getTodayKey()), frozen = new Set(appState.frozenDates || []);
+      const frozen = new Set(appState.frozenDates || []);
       let best = 0, run = 0, daysMet = 0, totalPts = 0;
-      const keys = Object.keys(appState.dailyLogs).sort();
-      keys.forEach(k => {
+      Object.keys(appState.dailyLogs).sort().forEach(k => {
         const v = getHabitValue(k, h.id);
         totalPts = roundPts(totalPts + getHabitPts(h, v));
         if (v >= h.goal) { daysMet++; run++; if (run > best) best = run; } else if (!frozen.has(k)) run = 0;
       });
       const tier = [...STREAK_BADGE_TIERS].reverse().find(t => best >= t.days) || null;
-      return { currentStreak: run, bestStreak: best, daysMet, totalPts, tier };
+      return { currentStreak: run, bestStreak: best, daysMet, totalPts, tier, isGlistening: Boolean(tier && run >= best && best > 0) };
     }
 
     function renderTopBar() {
@@ -737,7 +729,7 @@
         const stats = computeHabitStats(h);
         return `<div class="habit-card pillar-${h.pillar} ${selectedHabitId===String(h.id)?"is-selected":""}" data-card="${h.id}">
           <div class="habit-card-actions"><button type="button" class="habit-edit-btn" data-edit="${h.id}">✎</button><span>${PILLAR_ICONS[h.pillar]||"◆"}</span></div>
-          <div class="habit-card-title"><span class="habit-color-dot" style="background:${h.color||"#5cc8ff"};"></span>${h.name}${stats.tier?`<span class="streak-badge-chip ${stats.tier.cls}">${stats.tier.icon}</span>`:""}</div>
+          <div class="habit-card-title"><span class="habit-color-dot" style="background:${h.color||"#5cc8ff"};"></span>${h.name}${stats.tier?`<span class="streak-badge-chip ${stats.tier.cls} ${stats.isGlistening?"is-glistening":""}">${stats.tier.icon}</span>`:""}</div>
           <div class="habit-card-meta">${val} / ${h.goal} ${h.unit} · <strong>${pct}%</strong></div>
           <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${getProgressColor(pct)};"></div></div>
           <button type="button" class="log-progress-btn ${h.polarity==="negative"?"neg-btn":""}" data-log="${h.id}">Log Progress</button>
@@ -793,25 +785,50 @@
 
     function renderAchievements() {
       const shell = document.getElementById("trophy-case-shell");
+      if (!shell) return;
       const stats = appState.habits.map(h => ({ h, s: computeHabitStats(h) }));
       document.getElementById("ach-total-days").textContent = stats.reduce((sum,x)=>sum+x.s.daysMet,0);
       document.getElementById("ach-freezes").textContent = `${appState.inventory.streakFreezes} / ${FREEZE_MAX}`;
+
       const rowY=[24.2,49.6,74.0], leftX=[9.2,16.0,22.8,29.6], rightX=[70.4,77.2,84.0,90.8];
       const html = [];
+
       for (let s=0;s<3;s++) for (let c=0;c<4;c++) {
-        const i=s*4+c, e=stats[i];
-        html.push(`<div class="award-spot shelf-spot ${e?.s.tier?"unlocked":""}" style="left:${leftX[c]}%;top:${rowY[s]}%;" data-tip="${e?`${e.h.name}: ${e.s.bestStreak}d best`:`Slot #${i+1}: Empty`}"><span class="spot-label">${e?e.h.name:"Empty"}</span></div>`);
+        const i=s*4+c, e=stats[i], delay=`-${((i*0.37)%3.2).toFixed(2)}s`;
+        if (e) {
+          const tier = e.s.tier;
+          html.push(
+            `<div class="award-spot shelf-spot ${tier?"unlocked":""}" style="left:${leftX[c]}%;top:${rowY[s]}%;animation-delay:${delay};" data-tip="${e.h.name}: ${tier?tier.name:"Locked"} (${e.s.bestStreak}d best)">` +
+              (tier ? `<span class="streak-badge-chip ${tier.cls} large ${e.s.isGlistening?"is-glistening":""}">${tier.icon}</span>` : `<span style="opacity:0.65;">${PILLAR_ICONS[e.h.pillar]||"◆"}</span>`) +
+              `<span class="spot-label">${e.h.name}</span>` +
+            `</div>`
+          );
+        } else {
+          html.push(`<div class="award-spot shelf-spot" style="left:${leftX[c]}%;top:${rowY[s]}%;animation-delay:${delay};" data-tip="Slot #${i+1}: Empty"><span style="opacity:0.5;">·</span><span class="spot-label">Empty</span></div>`);
+        }
       }
-      html.push(`<div class="award-spot consecration-spot" style="left:50%;top:22.2%;" data-tip="Consecration Award: Mirrors lowest pillar"><span class="spot-label">Consecration</span></div>`);
+
+      html.push(`<div class="award-spot consecration-spot" style="left:50%;top:22.2%;animation-delay:-0.4s;" data-tip="Consecration Award: Mirrors lowest pillar"><span style="color:#f5b942;">✦</span><span class="spot-label">Consecration</span></div>`);
+
       ["physical","spiritual","social","intellectual"].forEach((p,idx)=>{
         const x = idx<2 ? 44.3 + idx*11.4 : 44.3 + (idx-2)*11.4;
         const y = idx<2 ? 47.5 : 72.0;
-        html.push(`<div class="award-spot pillar-spot" style="left:${x}%;top:${y}%;" data-tip="${p} pillar award"><span class="spot-label">${p}</span></div>`);
+        const pHabits = appState.habits.filter(h=>h.pillar===p);
+        const bestP = pHabits.reduce((m,x)=>Math.max(m,computeHabitStats(x).bestStreak),0);
+        const tier = [...STREAK_BADGE_TIERS].reverse().find(t=>bestP>=t.days)||null;
+        html.push(
+          `<div class="award-spot pillar-spot ${tier?"unlocked":""}" style="left:${x}%;top:${y}%;animation-delay:-${(idx*0.6).toFixed(2)}s;" data-tip="${p} pillar: ${tier?tier.name:"Locked"}">` +
+            (tier ? `<span class="streak-badge-chip ${tier.cls} large is-glistening">${tier.icon}</span>` : `<span style="opacity:0.75;">${PILLAR_ICONS[p]}</span>`) +
+            `<span class="spot-label">${p}</span>` +
+          `</div>`
+        );
       });
+
       for (let s=0;s<3;s++) for (let c=0;c<4;c++) {
-        const i=s*4+c;
-        html.push(`<div class="award-spot shelf-spot" style="left:${rightX[c]}%;top:${rowY[s]}%;" data-tip="Milestone #${i+1}"><span class="spot-label">Award ${i+1}</span></div>`);
+        const i=s*4+c, delay=`-${((i*0.43)%3.2).toFixed(2)}s`;
+        html.push(`<div class="award-spot shelf-spot" style="left:${rightX[c]}%;top:${rowY[s]}%;animation-delay:${delay};" data-tip="Milestone #${i+1}"><span style="opacity:0.6;">◆</span><span class="spot-label">Award ${i+1}</span></div>`);
       }
+
       shell.innerHTML = html.join("");
       const tip = document.getElementById("award-tooltip");
       shell.querySelectorAll(".award-spot").forEach(spot => {
@@ -858,10 +875,12 @@
       document.getElementById("log-manual-range").max = h.goal;
       const update = () => {
         const pct = h.goal>0?Math.min(100,(logDraftVal/h.goal)*100):0;
+        const color = getProgressColor(pct);
         document.getElementById("log-modal-bigval").textContent = `${Number(logDraftVal.toFixed(1))} ${h.unit}`;
         document.getElementById("log-modal-pct").textContent = `${Math.round(pct)}%`;
+        document.getElementById("log-modal-pct").style.color = color;
         document.getElementById("hold-bar-fill").style.width = `${pct}%`;
-        document.getElementById("hold-bar-fill").style.background = getProgressColor(pct);
+        document.getElementById("hold-bar-fill").style.background = color;
         document.getElementById("log-manual-range").value = Math.min(h.goal,logDraftVal);
         document.getElementById("log-manual-number").value = Number(logDraftVal.toFixed(1));
       };
@@ -916,8 +935,28 @@
       document.getElementById("delete-habit-btn").addEventListener("click",()=>{ appState.habits=appState.habits.filter(h=>h.id!==editingHabitId); window.saveState(appState); window.renderAll(); document.getElementById("habit-modal").classList.remove("open"); });
 
       const holdBtn = document.getElementById("hold-fill-btn");
-      holdBtn.addEventListener("pointerdown",e=>{ e.preventDefault(); const h=appState.habits.find(x=>x.id===loggingHabitId); if(!h)return; let last=performance.now(); const step=now=>{ logDraftVal=Math.min(h.goal,logDraftVal+(h.goal/1.6)*((now-last)/1000)); last=now; document.getElementById("hold-bar-fill").style.width=`${(logDraftVal/h.goal)*100}%`; document.getElementById("log-modal-bigval").textContent=`${Number(logDraftVal.toFixed(1))} ${h.unit}`; if(logDraftVal<h.goal)holdFrameId=requestAnimationFrame(step); }; holdFrameId=requestAnimationFrame(step); });
-      window.addEventListener("pointerup",()=>{ if(holdFrameId){ cancelAnimationFrame(holdFrameId); holdFrameId=null; } });
+      const stopHold = () => { if(holdFrameId){ cancelAnimationFrame(holdFrameId); holdFrameId=null; } holdBtn.classList.remove("holding"); };
+      holdBtn.addEventListener("pointerdown",e=>{
+        e.preventDefault();
+        const h=appState.habits.find(x=>x.id===loggingHabitId); if(!h)return;
+        holdBtn.classList.add("holding");
+        let last=performance.now();
+        const step=now=>{
+          logDraftVal=Math.min(h.goal,logDraftVal+(h.goal/1.6)*((now-last)/1000)); last=now;
+          const pct=h.goal>0?Math.min(100,(logDraftVal/h.goal)*100):0;
+          const color=getProgressColor(pct);
+          const bar=document.getElementById("hold-bar-fill");
+          bar.style.width=`${pct}%`; bar.style.background=color;
+          document.getElementById("log-modal-pct").textContent=`${Math.round(pct)}%`;
+          document.getElementById("log-modal-pct").style.color=color;
+          document.getElementById("log-modal-bigval").textContent=`${Number(logDraftVal.toFixed(1))} ${h.unit}`;
+          document.getElementById("log-manual-range").value=Math.min(h.goal,logDraftVal);
+          document.getElementById("log-manual-number").value=Number(logDraftVal.toFixed(1));
+          if(logDraftVal<h.goal)holdFrameId=requestAnimationFrame(step); else stopHold();
+        };
+        holdFrameId=requestAnimationFrame(step);
+      });
+      window.addEventListener("pointerup",stopHold);
 
       document.getElementById("log-save-btn").addEventListener("click",()=>{
         const h=appState.habits.find(x=>x.id===loggingHabitId); if(!h)return;
