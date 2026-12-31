@@ -1,0 +1,460 @@
+/* =====================================================================
+   CONSECRATED — ITEM SHOP STYLES (HABITAT BACKDROPS + ATMOSPHERIC FX)
+   ===================================================================== */
+
+.store-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--glass-border);
+  flex-shrink: 0;
+}
+
+.store-subnav {
+  display: flex;
+  gap: 8px;
+  padding: 5px;
+  border-radius: 12px;
+  background: var(--glass-bg-inner);
+  border: 1px solid var(--glass-border);
+  flex-shrink: 0;
+  margin: 10px 0 8px;
+}
+
+.store-tab-btn {
+  flex: 1;
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.store-tab-btn:hover {
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.store-tab-btn.active {
+  color: var(--text-main);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(59, 130, 246, 0.15));
+  border-color: var(--pillar-spiritual);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
+
+.store-filter-bar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.store-filter-btn {
+  padding: 5px 12px;
+  border-radius: 99px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-inner);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.store-filter-btn:hover {
+  color: var(--text-main);
+  border-color: var(--pillar-spiritual);
+}
+
+.store-filter-btn.active {
+  color: #06182c;
+  background: var(--pillar-spiritual);
+  border-color: var(--pillar-spiritual);
+}
+
+.store-page {
+  display: none;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.store-page.active {
+  display: flex;
+}
+
+.shop-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  gap: 14px;
+  align-content: stretch;
+}
+
+.shop-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.shop-grid.cols-4 { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); }
+.shop-grid.cols-5 { grid-template-columns: repeat(5, 1fr); }
+
+@media (max-width: 1180px) {
+  .shop-grid.cols-3,
+  .shop-grid.cols-4,
+  .shop-grid.cols-5 {
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    grid-template-rows: auto;
+  }
+}
+
+/* Shared habitat backdrop sitting behind the avatar grid */
+.shop-grid.has-habitat-bg {
+  position: relative;
+  padding: 14px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  background-size: cover;
+  background-position: center;
+}
+
+.shop-grid.has-habitat-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(6, 16, 28, 0.25), rgba(6, 16, 28, 0.72) 82%),
+    linear-gradient(180deg, rgba(6, 16, 28, 0.35), rgba(6, 16, 28, 0.65));
+}
+
+.shop-grid.has-habitat-bg > * {
+  position: relative;
+  z-index: 1;
+}
+
+.shop-grid.habitat-river   { background-image: linear-gradient(180deg, #1b7b9c 0%, #38bdf8 48%, #d6c39e 82%, #9c7e54 100%); }
+.shop-grid.habitat-cats    { background-image: linear-gradient(180deg, #4b2e1e 0%, #b45309 48%, #d97706 78%, #78350f 100%); }
+.shop-grid.habitat-canines { background-image: linear-gradient(180deg, #1e293b 0%, #334155 52%, #64748b 82%, #1e293b 100%); }
+.shop-grid.habitat-bears   { background-image: linear-gradient(180deg, #143326 0%, #1f513b 52%, #2f6b4f 82%, #10241b 100%); }
+.shop-grid.habitat-birds   { background-image: linear-gradient(180deg, #1e3a5f 0%, #4a779d 50%, #cbd5e1 80%, #64748b 100%); }
+
+/* Subtle atmospheric drift for animated backgrounds */
+.avatar-scene-layer.atmos-scene {
+  opacity: 0.75;
+  filter: blur(0.4px);
+}
+
+.atmos-mist {
+  position: absolute;
+  inset: -25%;
+  background: radial-gradient(ellipse at 30% 50%, rgba(255, 255, 255, 0.16), transparent 60%);
+  animation: atmos-drift 14s ease-in-out infinite alternate;
+}
+
+@keyframes atmos-drift {
+  0%   { transform: translate(-4%, -2%) scale(1); }
+  100% { transform: translate(4%, 2%) scale(1.06); }
+}
+
+/* Rarity palettes */
+.rarity-common    { --r-color: #94a3b8; --r-bg1: #334155; --r-bg2: #0f172a; --r-glow: rgba(148, 163, 184, 0.45); }
+.rarity-uncommon  { --r-color: #4ade80; --r-bg1: #166534; --r-bg2: #052e16; --r-glow: rgba(74, 222, 128, 0.5); }
+.rarity-rare      { --r-color: #38bdf8; --r-bg1: #0369a1; --r-bg2: #082f49; --r-glow: rgba(56, 189, 248, 0.55); }
+.rarity-epic      { --r-color: #c084fc; --r-bg1: #6b21a8; --r-bg2: #2e1065; --r-glow: rgba(192, 132, 252, 0.58); }
+.rarity-legendary { --r-color: #fbbf24; --r-bg1: #b45309; --r-bg2: #451a03; --r-glow: rgba(251, 191, 36, 0.65); }
+
+.shop-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: linear-gradient(160deg, var(--r-bg1) 0%, var(--r-bg2) 100%);
+  border: 2px solid var(--r-color);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), inset 0 0 28px rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease, filter 0.18s ease;
+}
+
+.shop-card:hover:not(.is-locked) {
+  transform: translateY(-7px) scale(1.03);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5), 0 0 26px var(--r-glow);
+  z-index: 3;
+}
+
+.shop-card.is-selected {
+  transform: translateY(-6px) scale(1.025);
+  border-color: #ffffff;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.55), 0 0 0 2px var(--r-color), 0 0 32px var(--r-glow);
+  z-index: 4;
+}
+
+.shop-card::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 38%, transparent 66%);
+}
+
+.shop-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 55%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transform: skewX(-18deg);
+  transition: left 0.45s ease;
+}
+
+.shop-card:hover:not(.is-locked)::after {
+  left: 165%;
+}
+
+.shop-card.is-locked {
+  filter: grayscale(0.86) brightness(0.68);
+  opacity: 0.86;
+  border-color: color-mix(in srgb, var(--r-color) 42%, #475569);
+}
+
+.shop-card.is-locked:hover {
+  transform: translateY(-3px) scale(1.01);
+  filter: grayscale(0.75) brightness(0.74);
+}
+
+@keyframes shop-card-shake {
+  0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  15% { transform: translate(-6px, 2px) rotate(-2.4deg) scale(1.03); }
+  30% { transform: translate(6px, -3px) rotate(2.4deg) scale(1.04); }
+  45% { transform: translate(-7px, -2px) rotate(-2.8deg) scale(1.05); }
+  60% { transform: translate(7px, 2px) rotate(2.8deg) scale(1.06); }
+  75% { transform: translate(-4px, 1px) rotate(-1.5deg) scale(1.08); }
+  90% { transform: translate(4px, -1px) rotate(1.5deg) scale(1.1); }
+}
+
+@keyframes shop-lock-burst {
+  0% { transform: scale(1) rotate(0deg); opacity: 1; }
+  45% { transform: scale(1.38) rotate(-12deg); opacity: 1; }
+  100% { transform: scale(2.3) rotate(18deg); opacity: 0; }
+}
+
+@keyframes shop-shockwave {
+  0% { transform: scale(0.35); opacity: 0.95; }
+  100% { transform: scale(2.15); opacity: 0; }
+}
+
+.shop-card.is-unlocking {
+  animation: shop-card-shake 0.78s ease-in-out;
+  border-color: #ffffff;
+  box-shadow: 0 0 38px var(--r-glow);
+  z-index: 8;
+}
+
+.shop-card.is-unlocking .shop-lock-glyph {
+  animation: shop-lock-burst 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.shop-burst-ring {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 6;
+  border: 4px solid var(--r-color);
+  box-shadow: 0 0 28px var(--r-glow), inset 0 0 22px rgba(255, 255, 255, 0.55);
+  animation: shop-shockwave 0.78s ease-out forwards;
+}
+
+.shop-card-badges {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px 0;
+  gap: 6px;
+}
+
+.rarity-tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--r-color);
+  color: #06182c;
+}
+
+.lvl-tag {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.58);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.shop-card-stage {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  min-height: 92px;
+  overflow: hidden;
+}
+
+.shop-hero-icon {
+  font-size: 4.6rem;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.48));
+  transition: transform 0.2s ease;
+}
+
+.shop-hero-art {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.shop-card:hover:not(.is-locked) .shop-hero-art,
+.shop-card.is-selected .shop-hero-art,
+.shop-card:hover:not(.is-locked) .shop-hero-icon {
+  transform: scale(1.08);
+}
+
+.shop-bg-scene-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  min-height: 118px;
+  overflow: hidden;
+}
+
+.shop-lock-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, rgba(6, 16, 28, 0.28) 0%, rgba(6, 16, 28, 0.58) 100%);
+}
+
+.shop-lock-glyph {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  background: rgba(6, 16, 28, 0.82);
+  border: 1.5px solid color-mix(in srgb, var(--r-color) 65%, #cbd5e1);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+.shop-card-footer {
+  position: relative;
+  z-index: 4;
+  background: rgba(6, 16, 28, 0.9);
+  border-top: 2px solid var(--r-color);
+  padding: 9px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  clip-path: polygon(0 6px, 100% 0, 100% 100%, 0 100%);
+  margin-top: auto;
+}
+
+.shop-card-title {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #f8fafc;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shop-card-sub {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #cbd5e1;
+  text-align: center;
+  min-height: 1em;
+}
+
+.shop-btn-row { display: flex; gap: 6px; }
+.buy-btn {
+  flex: 1;
+  width: 100%;
+  padding: 8px;
+  border-radius: 7px;
+  border: 1.5px solid var(--pos-border);
+  background: var(--pos-green);
+  color: #06182c;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.buy-btn:disabled { opacity: 0.65; cursor: not-allowed; border-color: rgba(255,255,255,0.2); color: #e2e8f0; background: rgba(15,23,42,0.78); }
+.buy-btn.equip { border-color: rgba(56,189,248,0.75); color: #06182c; background: #38bdf8; }
+.buy-btn.equipped { border-color: rgba(255,255,255,0.25); color: #f8fafc; background: rgba(255,255,255,0.14); cursor: default; }
+.preview-btn { padding: 8px 10px; border-radius: 7px; border: 1.5px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.12); color: #f8fafc; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+
+.store-toast {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--pos-green);
+  min-height: 1.15em;
+  text-align: center;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atmos-mist,
+  .shop-card::after,
+  .shop-card.is-unlocking,
+  .shop-card.is-unlocking .shop-lock-glyph,
+  .shop-burst-ring {
+    animation: none !important;
+    transition: none !important;
+  }
+}
